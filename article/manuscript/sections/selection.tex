@@ -1,0 +1,327 @@
+\subsection{From the sign of the comparison to the selected orbit}
+\label{sec:selection}
+
+The distribution in \eqref{eq:normal} is for a deterministic
+number of periods after the crossing. The comparison in the
+population occurs at a random time. We show that one sign
+persists for enough updates near $n_N$ that later inputs cannot
+reverse the decision. The time left after that decision is
+sufficient to reach the appropriate starting region.
+
+\subsubsection{Which latch commits?}
+
+Set $D_n^*=|t_{1,n}^*|-|t_{0,n}^*|$ using actual
+differences. The error of replacing the nominal differences
+by these in a comparison is $O(e_N)=o(a_N)$ by
+\eqref{eq:actual}. We give a pathwise estimate that also
+allows a bound on the magnitude growing with $s_N$. We will
+use this extension to compare with the exponentially small
+loss of the modified priority.
+
+\begin{lemma}\label{lem:latch}
+Suppose the single-marker isolation in
+\cref{prop:wait}\textup{(3)}, \eqref{eq:smallinnov}, the
+startup bounds of \cref{lem:startup} and the clock window
+of \cref{cor:window} hold with fixed constants. Suppose
+that for fixed $0<c_{17}<1<C_{17}$,
+\begin{align}
+       \max_{n_c\le n\le n_{\rm end}}|D_n^*|
+                      &\le C_{17}s_N a_N,                \label{eq:whole}\\
+       \pm D_n^*&\ge 3c_{17}a_N
+           \quad\big(\hat n\le n\le
+             \min(n_N+\lceil\sqrt{n_N}\rceil,n_{\rm end})\big)
+                                                            \label{eq:onset}
+\end{align}
+for one fixed choice of sign. Then for all sufficiently large
+$N$ the state at $t_0+b_N$ is in $\Ap_1$ for the positive sign
+and $\Ap_0$ for the negative sign.
+\end{lemma}
+
+\begin{proof}
+Call the latch of the indicated sign the winner and the other
+one the loser. We first bound both inputs, then check the
+amplification and the subsequent alarm or suppression.
+
+\prstep{1}{A run of comparisons with one sign}
+The latches are zero through $n_N-k_0$, with fixed $k_0$
+from \cref{cor:window}. At any subsequent update to period
+$m'$ through $n_{\rm end}$, the inputs other than self-feedback
+equal
+\begin{equation}\label{eq:lastlag}
+   \min\{\clok_{m'-4}-\weight_{m'-4},\
+                                  \pm D_{m'-4}^*\}+O(e_N).
+\end{equation}
+Indeed $\rdy_*=1$, $\zgate=0$, the three comparison layers
+are followed by one latch update, and the power is full.
+Each input is bounded above by $C'a_N$ with
+$C'=2C_{17}s_N$. Consequently neither latch can exceed
+$0.05$ in $O(\log(s_N+2))$ updates from $n_N-k_0$.
+Even the iterated upper bound is then at most a polynomial
+in $s_N$ times $a_N$, which tends to zero. In particular
+the estimates through a first possible violation imply
+$n_{\rm end}$ exceeds this initial stretch.
+
+Let $j_0=n_N+k_0+4$. From $n_N-k_0+1$ to $j_0+j_1$, for
+any $j_1=O(\log(s_N+2))$, \eqref{eq:onset} keeps the
+losing copies at zero. From $j_0$ through $j_0+j_1$ the
+winning inputs in \eqref{eq:lastlag} are at least
+$2c_{17}a_N$, since $2^{-n_N}\gg a_N$ and \eqref{eq:open}
+holds. Thus at $j_0+j_1$ the minimum of the winning copies
+is at least $2c_{17}S^{j_1}a_N$.
+
+\prstep{2}{Amplification before the end of the window}
+For the remaining comparisons through $n_{\rm end}$, the
+absolute values in \eqref{eq:lastlag} are at most $C'a_N$
+by \eqref{eq:open} and \eqref{eq:whole}. Take $j_1$ to be
+the least nonnegative integer for which
+\begin{equation}\label{eq:ratio}
+       A'=2c_{17}S^{j_1}-C'/(S-1)>1,\qquad
+           \frac{C'}{(S-1)A'}<S^{-8}.
+\end{equation}
+This requires $O(\log(s_N+2))$ updates. After $l$ more updates
+the minimum of the winning copies is at least
+$\min(1,S^l A'a_N)$, and the maximum of the losing copies is
+at most $S^l C'a_N/(S-1)$. These bounds follow by iteration
+with the two extreme values of the input and with excluding
+averages between the extrema. The lower recursion stays at 1
+after reaching that level.
+
+The first threshold passage must occur by
+\begin{equation}\label{eq:bytime}
+      n_N+\frac{\log(1/\sigma)}{\log S}+O(\log(s_N+2))
+                            \le t_N-c_{18}\log N
+\end{equation}
+for a constant $c_{18}>0$ and all large $N$. Indeed the
+winning lower bound reaches 1 by the first time on the
+left. By \eqref{eq:gains},
+\[
+       \frac1{\log R}-\frac1{\log(2R)}-\frac1{\log S}
+                   =\frac1{2r_*(r_*+1)\log 2}>0 .
+\]
+Thus if no passage had occurred yet, the bounds would be
+valid up to this time, a contradiction. At the period just
+before the first passage the winning average is at most
+$0.05$, so the winning lower bound is at most $0.05$.
+By \eqref{eq:ratio} the losing maximum there is at most
+$0.05 S^{-8}$. At passage it is at most
+$0.05 S^{-7}+C'a_N<S^{-6}$ for all large $N$. Hence it is
+the winner that crosses.
+
+\prstep{3}{Activation of the alarm or suppression}
+At $\tau_{\rm b}$ the winning average exceeds $0.05$ and
+$\zgate$ is still zero. At the next update all winning
+copies are 1 by \eqref{eq:latches} and the copy margins.
+For the next two updates of the loser the pre-existing
+comparison inputs still have the upper bound $C'a_N$,
+apart from any additional negative suppression. Indeed
+the last layers producing them use $\zgate$ through at most
+$\tau_{\rm b}$ and compare dates at most $\tau_{\rm b}-2$.
+Thus the losing copies stay below $0.01$ over these updates,
+using the bound $S^{-6}$ at passage. The marker stays full
+over these dates, with $\alm=0$ up to the arrival of a
+winning negative latch.
+
+For a positive win $\zgate=1$ by $\tau_{\rm b}+2$, and
+$\lat_-$ is then strictly suppressed while $\alm$ stays
+zero. Thus $\lat_+=\zgate=1$ and the next negative
+latch value is zero. The clock saturates by
+\eqref{eq:clock}, and the single full history and strict
+clips give \eqref{eq:locked} up to vanishing state errors
+by \eqref{eq:lift} and \eqref{eq:smallinnov}.
+For a negative win $\alm=1$ by $\tau_{\rm b}+2$. From
+then on this alarm is independent of either latch as long
+as the marker is above $0.35$. Equations \eqref{eq:clear}
+and \eqref{eq:driftdown} give clearance in bounded time,
+and \eqref{eq:lift} gives proximity to $\pi$. In both
+cases the required further time is fixed and the strict
+patterns persist through $b_N$ by the same error bounds
+and the silence in \cref{prop:wait}.
+\end{proof}
+
+We can now apply the deterministic estimate at the original
+transition probabilities. The choice of word laws giving
+\eqref{eq:common} is in \cref{sec:calibration}.
+
+\begin{proposition}\label{prop:choose}
+Under the assumptions of \cref{prop:normal} and the conditional
+law \eqref{eq:visit},
+\begin{equation}\label{eq:choose}
+  \Prob_x\{M_{t_0+b_N}\in\Ap_1\}\longrightarrow\Phi(u),
+ \qquad
+  \Prob_x\{M_{t_0+b_N}\in\Ap_0\}\longrightarrow1-\Phi(u).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By \cref{prop:normal},
+\begin{equation}\label{eq:sign}
+             D_{\hat n}^*/a_N\ \Longrightarrow\
+                        u|Z_1|-(1-u)|Z_0|.
+\end{equation}
+The limit has no atom at zero since $\Sigma$ is positive
+definite, including when $u=0$ or $1$. Outside arbitrarily
+small probability we have $|D_{\hat n}^*|>4c_{17}a_N$ for
+a suitably small fixed $c_{17}>0$. The change over the
+interval of \eqref{eq:onset} is $o_{\Prob}(a_N)$ by
+\eqref{eq:tu} and \eqref{eq:maxsum}, since there are
+$O(\sqrt{n_N})$ updates. Those bounds also give
+\eqref{eq:whole} with probability tending to one. Taking
+the failure tolerance in \cref{cor:window} arbitrarily small
+and applying \cref{lem:latch} proves \eqref{eq:choose}
+by \eqref{eq:sign}.
+\end{proof}
+
+\subsubsection{Neither outcome can be too rare}
+
+The limit formula alone does not compare a vanishing
+Whittle gap to the much smaller hard-budget loss. We make
+this comparison without assuming a stable decoded program.
+The two fixed digits of each repetition in
+\cref{sec:machine} suffice. A small change of measure on
+the innovations of the first sum will favor one outcome at
+a time.
+
+\begin{proposition}\label{prop:both}
+There is a constant $C_{19}$ such that, uniformly in all
+$K/N\in J$, starts in $\Ap_0$, and $i\in\{0,1\}$, for large
+$N$,
+\begin{equation}\label{eq:both}
+     \Prob_x\{M_{t_0+b_N}\in\Ap_i\mid\mathcal V_N\}
+                        \ge \exp(-C_{19}s_N^2).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We condition on $\mathcal V_N$ throughout. We describe
+the change of measure, show how it affects the sums, and
+then return to the original probabilities.
+
+\prstep{1}{A drift in a single coordinate}
+Fix the desired $i$ and a constant $B_1>0$ to be chosen.
+Write $n=n_N$ in this proof. Starting after the initial
+$n_c$ periods, change the law of the transition producing
+each slot state in $\firstint_i^+$ in periods $n_c+1$
+through $\hat n$. At each such date add to every individual
+transition vector
+\begin{equation}\label{eq:shift}
+    \varepsilon\lambda\sigma v_N(e_{\rm h}-e_{\rm l}),\qquad
+                        v_N=B_1s_N/\sqrt n .
+\end{equation}
+All other transitions are unchanged and the allocation is
+the same function of counts throughout. Denote this auxiliary
+law by $\mathbb P'$ and the conditional original law by
+$\mathbb P$. For fixed $B_1$ all tilted vectors are positive
+for large $N$, since the original arm is fixed and positive.
+The chain rule for entropy and the quadratic single-row
+bound in Step~2 of the proof of \cref{lem:entrance} give
+\begin{equation}\label{eq:costshift}
+       D_{\rm KL}(\mathbb P'\Vert\mathbb P)
+                   \le C_{20} n N\sigma^2 v_N^2
+                   = C_{20} B_1^2 s_N^2
+\end{equation}
+on the segment through $t_0+b_N$. One can first keep labeled
+outcomes when computing the entropy and then project to
+counts. The original past through $t_0$ has the same law
+in the two experiments.
+
+Under $\mathbb P'$ continue to define $\zeta_t$ relative
+to the original $F_q$. It is the sum of a centered innovation
+and the prescribed shift when present. Since $v_N\to0$,
+\eqref{eq:smallinnov} holds with probability tending to one
+by the same conditional bounds on the centered innovations.
+The isolation and preparation through period $n_c$ have their
+original probabilities. After this time all errors are
+ordinary on \eqref{eq:smallinnov} by \eqref{eq:noise}.
+Thus the other residues stay zero by \eqref{eq:upper}
+from their preceding zero histories. Here regularity can
+be checked from the actual state history via
+\eqref{eq:delay} with its residual and the controller widths,
+without any future array conditions.
+
+The startup bounds continue to hold through $n_{\rm end}$
+by the same pathwise argument, including the working-value
+error bound relative to the ideal computation for each
+input. The clock estimates also hold with arbitrarily small
+fixed failure probability. In the proof of \cref{lem:clock}
+the prescribed finite blocks may use the same innovation
+balls since the conditional centers shift by $o(\sigma)$.
+The upper and tail estimates follow from the same bounds
+on centered innovations, enlarging the constants. Hence we
+can use \cref{cor:window}. None of these arguments uses a
+correct decoding.
+
+\prstep{2}{A lower bound for the selected difference}
+The absolute bounds proving interiority in
+\cref{lem:sumbounds} apply on \eqref{eq:smallinnov}.
+In \eqref{eq:un} the contribution of the shift is exactly
+$\sigma v_N$ in coordinate $i$ at each tilted period and
+zero in the other. Indeed $D_{j,k}$ annihilates the
+reservoir difference for $k>0$, and the current coefficient
+is 1 on that direction at every shifted slot by
+\eqref{eq:filter}. Averaging over all positive copies gives
+the stated drift. Thus uniformly through $n_{\rm end}$,
+\begin{align}
+ u_{i,k}^*&=(\min(k,\hat n)-n_c)\sigma v_N
+                           +O_{\Prob'}(\sigma\sqrt n), \nonumber\\
+ u_{1-i,k}^*&=O_{\Prob'}(\sigma\sqrt n)
+                       \qquad (n_c\le k\le n_{\rm end}). \label{eq:driftU}
+\end{align}
+Here the bounds on the centered maxima can be taken
+independently of $B_1$ for all sufficiently large $N$
+depending on $B_1$. The conditional variances of centered
+innovations have a common bound, so the maximal inequality
+used in \cref{lem:sumbounds} applies with the same constants.
+The $O(e_N)$ initial discrepancies are negligible.
+
+At every middle update, for either component $i'$, monotonicity
+and the unit Lipschitz bound for clipping give
+\begin{equation}\label{eq:middlebound}
+ \dist\big(g_{i',k+1}^*,\,
+       [\min(0,u_{i',k}^*),\max(0,u_{i',k}^*)]\big)
+                                               \le C_{21}e_N .
+\end{equation}
+Indeed up to these errors the two arguments have a common
+center plus and minus $u_{i',k}^*/2$. By
+\cref{lem:program}\textup{(2)} there are at least $c_{21}n/s_N$
+dates in $[n/2,3n/4]$ with the designated output
+$\out_i\ge c_1\chi^k$ in the ideal trajectory. The comparison
+with $\weight_k$ in \cref{lem:sumbounds} then gives
+$g_{i,k+1}^*=u_{i,k}^*+O(e_N)$ on these dates regardless of
+the other output. They all precede $\hat n-2$ for large $N$.
+
+Fix a small failure tolerance, say $1/20$, for the centered
+maxima in \eqref{eq:driftU}. Summing \eqref{eq:tu} through
+$\hat n$ and using \eqref{eq:middlebound}, on the retained
+event we obtain
+\begin{equation}\label{eq:driftT}
+      t_{i,\hat n}^*\ge(c_{22} B_1-C_{22})a_N,\qquad
+                 |t_{1-i,\hat n}^*|\le C_{22}a_N ,
+\end{equation}
+for constants independent of $B_1$. In fact each of the
+designated dates transmits a drift at least
+$(B_1/3)s_N\sigma\sqrt n$, and the drift is nonnegative
+at all other dates. The total possible adverse contribution
+is at most $n$ times the centered maximum plus $O(ne_N)$.
+For both components the maximum magnitude through
+$n_{\rm end}$ is at most $C_{23}(1+B_1)s_Na_N$ by the
+same argument. The change over the interval of
+\eqref{eq:onset} is $O((1+B_1)s_N a_N/\sqrt n)=o(a_N)$.
+
+\prstep{3}{Transfer back to the given arm}
+Choose $B_1$ large enough for a margin of at least $2a_N$
+in \eqref{eq:driftT}. For $i=1$ this gives the positive
+sign in \eqref{eq:onset} and for $i=0$ the negative sign.
+Using the clock bounds with failure tolerance $1/20$,
+all the hypotheses of \cref{lem:latch} hold with
+$\mathbb P'$-probability at least $1/2$ for large $N$.
+The probability of reaching $\Ap_i$ at the indicated date
+under $\mathbb P'$ is thus at least $1/2$. If the same
+event has probability $p$ under $\mathbb P$, its binary
+projection gives
+\[
+       \tfrac12\log(1/p)-\log 2
+                        \le D_{\rm KL}(\mathbb P'\Vert\mathbb P).
+\]
+Equation \eqref{eq:costshift} proves \eqref{eq:both} for
+the original fixed arm.
+\end{proof}

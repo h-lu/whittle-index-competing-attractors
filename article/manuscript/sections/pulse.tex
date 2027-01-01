@@ -1,0 +1,229 @@
+\section{The value and frequency of changes in priority}\label{app:cost}
+
+We establish the bias and intervention estimates of
+\cref{sec:recovery}, then the loss to the relaxation and
+the intervention frequency in \cref{sec:exponent}.
+
+\subsection{The bias and a change of rank on one date}\label{sec:pulse}
+
+A single change of allocation at a suitable phase realizes
+the difference between the two bias levels to first order.
+
+\subsubsection{Bias near each of the two attracting orbits}
+
+The first hit of $\Ap_0$ can precede the observation time
+$\tau$ of \cref{sec:mechanism}. We first control this possibility.
+
+\begin{proof}[Proof of \cref{lem:bias}]
+\prstep{1}{The return time}
+By \eqref{eq:boundsr}, $\Twait=\exp(\Theta(N))$ and
+\eqref{eq:entrance} gives $\sup_x\E_x\tau_{\Ap}=o(\Twait)$.
+Put $H_1=\sup_{\Ap_1}\E_x\tau_0^{\rm hit}$. From
+\eqref{eq:segment} and \eqref{eq:changes},
+\[
+  \Tret\le o(\Twait)+H_1,\qquad
+  H_1\le(a_1+o(1))\Twait+(1-a_1+o(1))H_1 .
+\]
+The hitting time may be shorter than the stop, which gives
+the direction of the second inequality. Thus
+$\Tret\le(1+o(1))\Twait$.
+
+For the lower bound let
+$v_N=t_{\rm in}+\min(S_1,\lceil\Twait\rceil)$, before
+any test or further wait. Uniformly from $\Ap_1$,
+\begin{equation}\label{eq:noearly}
+                 \Prob_x\{\tau_0^{\rm hit}\le v_N\}=o(1).
+\end{equation}
+Indeed the preparation stays away from $\Ap_0$ with
+probability $1-o(1)$ by the strict histories there.
+From the end of preparation through $v_N$, except with
+probability $o(1)$, the primary has a positive activation
+at every one of its samples. Indeed the boundary and interior
+estimates in the proof of \cref{prop:wait}\textup{(1)} bound
+the probability of a first primary descent on this horizon
+by $O(r_N(N-K)/r_N(K))+o(1)=o(1)$.
+At $v_N$ itself there is either an upward crossing or, on a
+timeout, the state is in $\Ap_1$ except with probability
+$o(1)$ by \eqref{eq:marginal}. A visit to $\Ap_0$ persists
+for the next $L$ dates with probability $1-o(1)$ by the
+one-step bound applied at the visit. This contradicts either
+the primary activation within $L$ dates or the state at
+$v_N$, since $\Ap_0$ has zero $\Cblk$ activity. This proves
+\eqref{eq:noearly}.
+
+The expected minimum of $\tau_0^{\rm hit}$ and $v_N$ is
+therefore $(a_1+o(1))\Twait$, by bounded truncation and
+\eqref{eq:exp}. With probability $1-a_1+o(1)$ there is a
+timeout in $\Ap_1$ without an earlier visit to $\Ap_0$.
+For $H_1'=\inf_{\Ap_1}\E_x\tau_0^{\rm hit}$ the Markov
+property yields
+\[
+    H_1'\ge(a_1+o(1))\Twait+(1-a_1+o(1))H_1'.
+\]
+This proves \eqref{eq:ret}.
+
+\prstep{2}{The two bias levels}
+In \eqref{eq:biasstop}, taking $T=\tau_0^{\rm hit}$
+gives
+$\operatorname{span}(h)\le C\Twait+\sup_{\Ap_0}|h|$.
+From any $x\in\Ap_0$ the law at $p+1$ is within
+$\exp(-cN)$ in total variation of the count law of $N$
+independent draws from $\pi$. Indeed we can follow the
+independent reference transitions up to the first exit,
+and $Q^{p+1}$ has all columns equal to $\pi$. Using
+\eqref{eq:biasstop} at $p+1$ from two starts in $\Ap_0$
+therefore gives
+\[
+       \sup_{\Ap_0}|h|\le C+2\ee^{-cN}\operatorname{span}(h)
+\]
+for fixed positive constants, adjusting $c$ if necessary.
+Hence the span is $O(\Twait)$ and the first bound
+in \eqref{eq:biasends} follows.
+
+For $x\in\Ap_1$ take $T=\tau$.
+By \eqref{eq:segment}, \eqref{eq:orbitcost} and
+\eqref{eq:changes},
+\[
+ \frac{h(x)}{\Twait}
+   =a_1(\cH-\bar c)
+      +\E_x\left(\frac{h(M_\tau)}{\Twait}
+                               \ind_{\{M_\tau\in\Ap_1\}}\right)+o(1).
+\]
+The probability in the second term is $1-a_1+o(1)$.
+Subtract $\cH-\bar c$ on both sides and take the supremum
+of the absolute difference over $\Ap_1$. It is at most
+$1-a_1+o(1)$ times itself plus $o(1)$. This proves
+\eqref{eq:biasends} by \eqref{eq:ret}. From all other starts,
+take $T=\tau_{\Ap}$ in \eqref{eq:biasstop}. The first
+term is $o(\Twait)$ uniformly. Since
+$\cH-\bar c\ge1/L-o(1)$ by \cref{thm:transfer}\textup{(2),(4)}, the two regions attain the bias range
+to relative error $o(1)$, proving \eqref{eq:biasspan}.
+\end{proof}
+
+\subsubsection{Forcing an alarm without a second change}
+
+The new order $\diamond$ interchanges $D_0$ and $C_1$.
+We need a phase at which the additional $C_1$ activation
+raises the prefix count at every alarm slot.
+
+\begin{proof}[Proof of \cref{lem:pulse}]
+\partproof{1} Use the full orbit of \eqref{eq:locked} at
+$\beta=0$. Choose a phase $a\in\{1,\ldots,b-1\}$ outside
+$\mathcal S-\mathcal S$ modulo $b$, possible by the reservation
+in \cref{sec:calendar}. In particular it is a blank, and
+\begin{equation}\label{eq:blank}
+           r-a\notin\mathcal S \pmod b\qquad(r\in\mathcal S).
+\end{equation}
+At this phase $y=4+A+O(C_*\lambda)$ and $D_0$ has width
+above 8. Thus the interchange activates all of $C_1$ in
+place of the same mass $\varepsilon/5$ in $D_0$. The latter
+has identical transition columns. This holds with strict
+room in the cutoff at all nearby states and budgets. We
+take this rational site as the center and the radius small
+compared with that of $\Ap_1$. By continuity of the labeled
+sites, after fixing the radius we can take $h_*$ large
+enough that the corresponding site for every $q\in J$ is
+within half that radius. We next verify that the radius can
+also meet part (2).
+
+\partproof{2} We work first at this center with $\beta=0$.
+Use the periodic history up to date $a$. The new activation
+gives the recursion \eqref{eq:delay} at every subsequent
+date with the sole substitution $v_a=1/5$ in its past.
+Indeed the $\Cblk$ actions constitute a prefix and the
+extra passive mass in $D_0$ has no effect. The later dates
+use the original ranking. For $a<t\le a+p$, the additional
+term in \eqref{eq:delay} at every marker and every slot of
+either marker equals
+\begin{equation}\label{eq:kick}
+                      s_*=\frac{2}{5m}
+\end{equation}
+by \eqref{eq:blank} and \eqref{eq:phitable}. Here the
+markers have residues 0 and $b$. On other dates the
+additional term lies between $-\alpha/5$ and $0.005$.
+
+We verify the recursion on these $p$ dates by induction.
+Only residue 0 is active in $\Cblk$ and only its own slots
+can use responsive $\Dblk$ states. At a primary sample
+$nL$ put $w_n=1-v_{nL}$, with $w_n=0$ for $n\le0$.
+By \eqref{eq:marker} with the additional term,
+\[
+ w_n\le \alpha\sum_{i=1}^m w_{n-i}+s_*+\lambda/4
+       \le(s_*+\lambda/4)(1+\alpha)^{n-1}<0.004
+                   \qquad(1\le n\le2m).
+\]
+The second bound follows by summing a geometric progression.
+For the last one use $(1+\alpha)^{2m}<8$ and take
+$\lambda<s_*/4$. Thus $H_n=1$. At the primary's slots
+the reading is at least $A+d_j+s_*-C_*\lambda$.
+Require
+\begin{equation}\label{eq:kicksize}
+       (C_*+2+\max_j c_j)\lambda<s_*/2,\qquad\delta<\lambda/20 .
+\end{equation}
+Every own interval is then fully passive, in particular
+every copy of $\alm$ and the output $\fir$ have value 1.
+At the opposite marker and its slots the baseline is between
+$A$ and $A+\eta$, with the additional $s_*$ and only
+nonnegative cross inputs, so $0<y<7$. At the blanks the
+contribution of the primary lies between $4(0.996)$ and 4.
+Including the extra term and all messages gives $0<y<7$.
+These bounds prove the induction using only the earlier
+dates for each update. Extra intervals passed at a slot
+can still send effects only to blanks.
+
+After date $a+p$ the extra term is gone. We justify the
+transition back to the unforced estimates. Let $J_0$ exceed
+the fixed margin of \cref{lem:window} plus $2R_0$. Its value
+can be chosen before $\lambda$ by the finite test following
+that lemma. Require in addition
+\begin{equation}\label{eq:afterkick}
+                     J_0(\delta+\lambda/4)<0.01 .
+\end{equation}
+For the next $J_0$ dates each new primary sample is at
+least the minimum of its last $m$ samples minus
+$(\delta+\lambda/4)$. It therefore exceeds $0.98$ throughout.
+The blank and opposite estimates still hold without the
+extra term, since $A>0$ and the cross inputs are nonnegative.
+At each primary slot $H_n=1$. The alarm and output remain
+1, since even a preceding $\inp=1$ contributes at worst
+$-1/2$ after compensation at $\beta=0$. In fact in
+\eqref{eq:control} the alarm's own term gives $16-8=8$
+before this shift and the output has $8-6=2$. Each slot
+has had $2m$ consecutive forced values, so this induction
+also covers a first unforced period split by phase $a$.
+
+For all later dates \cref{lem:window} applies. We continue
+to have activity only on the primary and responsive sources
+only at its own slots. To check this inductively, the
+opposite marker and slots have $0<y<7$ as before.
+Consider either a blank or a primary slot. If a responsive
+source occurs in the preceding $p$ dates, the window contains
+a primary value above $0.13$ by \cref{sec:localization}.
+All $2m$ contributing primary samples then exceed $0.12$
+by \cref{lem:window}. By \eqref{eq:phitable} the primary
+contributes at least $4(0.12)$ at a blank and at least
+$8.25g_1(0.12)=4.95$ at its own slot. Both bounds exceed
+$C_*\lambda$, so $y>0$. With no responsive source, $y\ge A$.
+At a blank we also have $y<7$. Thus only a primary slot can
+supply a responsive source, and the single-marker equations apply. While the primary remains
+above $0.35$ the alarm and output persist, so
+\eqref{eq:clear} gives a sample at most $0.35$ in bounded
+time. Thereafter \eqref{eq:driftdown} gives a zero string,
+since the only possible message to the marker has
+nonnegative sign. All responsive activity ceases, and
+\eqref{eq:lift} gives $\pi$ after a fixed further memory.
+
+Take $j_*$ large enough to have reached $\pi$. None of the
+states after the intervention through $j_*$ can equal the
+starting site. Otherwise the unmodified deterministic
+continuation would stay on $\Horb_{1/2}$. The finitely many
+distances from the site are positive. By continuity, on a
+small closed ball about it and for sufficiently small
+$\beta\ge0$ all the intermediate images avoid the ball
+with positive margins and the final image lies strictly
+inside $\Ap_0$. Choose a rational radius satisfying these
+and the earlier requirements, then $h_*$ as indicated.
+The choices are effective by the finite rational affine
+formulas, or by testing successively smaller balls and
+intervals using rational linear inequalities.
+\end{proof}

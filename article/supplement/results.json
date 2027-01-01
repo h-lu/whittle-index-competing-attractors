@@ -1,0 +1,233 @@
+{
+  "eight_age_covariance": {
+    "ages": 8,
+    "cases": [
+      {
+        "birth_shift_offsets_nonzero_later_shift": false,
+        "box_radius": "1/1280",
+        "determinant": "1/11664",
+        "epsilon": "0",
+        "remaining_three_entries": [
+          "0",
+          "0",
+          "0"
+        ],
+        "solution": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "birth_shift_offsets_nonzero_later_shift": true,
+        "box_radius": "1/1280",
+        "determinant": "8402085139672254710462205442107910494779337171985047/98079714615416886934934209737619787751599303819750539264",
+        "epsilon": "1/1048576",
+        "remaining_three_entries": [
+          "0",
+          "0",
+          "0"
+        ],
+        "solution": [
+          "720457201176297475/37776626019947948015616",
+          "-13508462520564224/1180231376725002502143",
+          "232142086016893474316828669/10137491548345842266332866281472"
+        ]
+      },
+      {
+        "birth_shift_offsets_nonzero_later_shift": true,
+        "box_radius": "1/1280",
+        "determinant": "37867786500281779807705677949871435971570081243781252383156550345367/441711766194596082395824375185729628956870974218904739530401550323154944",
+        "epsilon": "1/16777216",
+        "remaining_three_entries": [
+          "0",
+          "0",
+          "0"
+        ],
+        "solution": [
+          "47223178441998276493315/39613930141404716968125136896",
+          "-885434145414620094464/1237916427633109224574418943",
+          "3894252354098443080721503452659709/2722196628399413486326534886967258120192"
+        ]
+      }
+    ],
+    "pair_indices_zero_based": [
+      [
+        0,
+        1
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        2,
+        5
+      ]
+    ],
+    "reference_words": 16
+  },
+  "format": "competing-attractors-1",
+  "gates": {
+    "binary_stacks": 2047,
+    "decoder_probes": 244,
+    "launch_cases": 75,
+    "queue_steps": 1000,
+    "queue_targets_served": 6,
+    "routing": [
+      {
+        "blank_delays_checked": 1022,
+        "distinct_lags": 72,
+        "period": 1898,
+        "reserved_lags": 73,
+        "slots": 6
+      },
+      {
+        "blank_delays_checked": 20844,
+        "distinct_lags": 578,
+        "period": 40530,
+        "reserved_lags": 579,
+        "slots": 17
+      },
+      {
+        "blank_delays_checked": 303494,
+        "distinct_lags": 3528,
+        "period": 599930,
+        "reserved_lags": 3529,
+        "slots": 42
+      }
+    ],
+    "scaled_clip_cases": 752,
+    "size_checks": 363
+  },
+  "recovery": {
+    "marker": {
+      "deficit_upper_bound_rounded_up": "1983635849/1000000000000",
+      "geometric_envelope_below_0.004": true,
+      "pulse": "1/2500",
+      "samples": 2000
+    }
+  },
+  "scope": "Finite algebra and implementation checks, no population-limit claim.",
+  "short_memory_arm": {
+    "bellman_charges": [
+      "0",
+      "-5",
+      "-2",
+      "-1",
+      "-1/2",
+      "1/2",
+      "2",
+      "5",
+      "-4"
+    ],
+    "common_grid_population_decimal_digits": 149,
+    "controller_lag_projections": 80,
+    "decisions_checked_per_charge": 3934,
+    "fixed_point_reading": "31/800000",
+    "innovation_filter": {
+      "dates": 60,
+      "errors_if_omitted": {
+        "actual_D_widths": 28,
+        "current": 60,
+        "full_C_widths": 12,
+        "positive_lags": 8
+      },
+      "exact_preclips": 60
+    },
+    "minimum_prefix_margin": "12499/12500",
+    "rational_path_dates": 36,
+    "smallest_reset_mass": "35/514326528",
+    "states": 1967
+  },
+  "tables": {
+    "arrays_failing_if_ranks_not_rematched": 6720,
+    "cases_attaining_2r": 387,
+    "count_comparisons": 426927,
+    "crossing_comparisons": 48636,
+    "integer_reflections": 832000,
+    "two_date_arrays": 64000,
+    "unchanged_rank_cases": 567336
+  },
+  "three_state": {
+    "finite_chain": {
+      "K": 3,
+      "N": 7,
+      "bellman_policies": 3,
+      "feasible_pairs": 150,
+      "gap": "847880380075162453880973180581700047089672410837977689635800392931434991289682207505977/21798286941286152439259542638219969736061551691783151696336675108161420189555125672919040",
+      "grid_size": 36,
+      "inequalities_verified_at_optimum": 150,
+      "initial_gain_per_intervention": "32046668724854346895266075618687405693857/33934234715799431163664067468612753477373",
+      "loss_optimum": "44383099039997949707257044433957805596682295399221/664224818116652114306236976085122946764222596174320",
+      "loss_priority": "122398684210131885539020979410608935393131/1157806125746892711756501627250627557212160",
+      "loss_swapped": "1040615061676435765296544861760620820413/14811893019760723445249034828613071685120",
+      "maximum_slope_matches_single_edit": true,
+      "policies_tested": 122,
+      "single_state_edits": 114,
+      "trace": {
+        "geometric_visits_different_same_tree_law": true,
+        "points": [
+          [
+            3,
+            1,
+            3
+          ],
+          [
+            2,
+            1,
+            4
+          ],
+          [
+            5,
+            0,
+            2
+          ]
+        ],
+        "return_identity": true,
+        "tree_formula": true
+      },
+      "wrong_sign_disagreements": 121
+    },
+    "inequalities": {
+      "indices": [
+        "1",
+        "0",
+        "-1/3"
+      ],
+      "lower_window_exit_lower": "1/500000",
+      "second_iterate_minus_identity": [
+        [
+          "7/25",
+          "29/2500"
+        ],
+        [
+          "9/28",
+          "0"
+        ],
+        [
+          "5/14",
+          "-1/100"
+        ],
+        [
+          "11/28",
+          "0"
+        ],
+        [
+          "7/16",
+          "1/80"
+        ],
+        [
+          "17/36",
+          "0"
+        ],
+        [
+          "1/2",
+          "-1/100"
+        ]
+      ],
+      "small_jump_cost_upper": "1/76562500",
+      "upper_window_exit_lower": "1/1125000"
+    }
+  }
+}

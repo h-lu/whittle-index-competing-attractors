@@ -1,0 +1,292 @@
+\section{Implementing delayed effects by a ranked arm}\label{sec:arm}
+
+A movement of the budget cutoff changes the number of arms
+activated in a state. We use a short-lived state whose action
+affects the probability of high priority at several later dates.
+Many such states, each visited with a prescribed probability, give
+piecewise linear functions of one scalar cutoff. We first describe
+the transition law and then show how to select rewards for which
+the prescribed order is precisely Whittle's order.
+
+A fixed ranking allows at most one partly active state
+at each date. To perform several different updates we
+use the same cutoff rule at different dates. A finite
+memory lets us assign each update a place in a period
+and deliver its effect at a later place.
+The memory, including its position within a word of bits,
+will be part of the state of an individual arm. The policy
+will continue to use one fixed ranking at all dates.
+
+\subsection{Reading the cutoff}
+
+Let $m=1000$, let $L$ be an even positive integer to be specified,
+and put $p=2mL$. Choose small positive rational parameters
+$\delta,\varepsilon$ and set
+\begin{equation}\label{eq:params}
+ \delta<10^{-4},\qquad
+ \alpha=(1+2\delta)/m,\qquad
+ \rho=1-64\varepsilon,\qquad \rho^{p+1}>0.99 .
+\end{equation}
+For the moment let
+\begin{equation}\label{eq:budget}
+      q=\tfrac12+\varepsilon\beta,\qquad
+      0\le\beta\le\delta/20,\qquad A=\delta-\beta .
+\end{equation}
+Later $J$ will be a closed subinterval with $\beta>0$.
+The priority order consists of four consecutive blocks
+\begin{equation}\label{eq:blocks}
+          \Hblk,\qquad \Dblk,\qquad \Cblk,\qquad
+          \mathcal L_{\rm mem}.
+\end{equation}
+The first and last contain high and low memory states. The
+middle two contain states called \emph{controllers} because
+their actions determine later memory states. Every
+transition, under either action, sends mass $\varepsilon w_i$
+to controller $i$, where $w_i>0$ is its width. The widths in
+$\Dblk$ sum to 12, measured from the bottom of the block, and
+those in $\Cblk$ are $1/5,4/5$ in priority order. Write $H,D,C$
+for the indicator rows of the first three blocks.
+
+At a population vector $x$ define
+\begin{equation}\label{eq:reading}
+ y=\frac{(H+D)x-q}{\varepsilon},\qquad
+ u=\clb{-y}{Cx/\varepsilon},\qquad v=[u].
+\end{equation}
+The ranking activates the first $\varepsilon u$ of $\Cblk$
+and leaves the last $\varepsilon [y]_{Dx/\varepsilon}$ of
+$\Dblk$ passive, even if the marginal state is in a memory block.
+These equalities are exact on the count grid. On a mean trajectory
+the controller masses have their prescribed values from the first
+step on. In particular $u=v=[-y]$ then.
+
+For each lag $k=1,\ldots,p$ take two continuous rational piecewise
+linear functions $\phi_k$ on $[0,1]$ and $\psi_k$ on $[0,12]$,
+zero at zero, extended constantly beyond the endpoints. Use a
+common subdivision for each block so that the slopes are constant
+on the width intervals. For $\Cblk$ the only interior knot allowed
+is $1/5$. The slopes have absolute values at most $1/4$. We
+require
+\begin{align}
+ \phi_{iL}(v)&=-\alpha v\ (1\le i\le m),&
+ \phi_{iL}(v)&=0\ (m<i\le2m),\quad 0\le v\le1 ,
+                                                       \label{eq:neg}\\
+ \phi'_k&\ge0\ (L\nmid k),&
+                     1+\sum_{k=1}^p\phi'_k&>0
+             \quad\text{on both intervals},             \label{eq:sumc}\\
+ \psi_k(y)&=0\quad(y\le 7),&
+                     \sum_{k=1}^p\psi_k(y)&=0
+                     \quad\text{for every }y.            \label{eq:sumd}
+\end{align}
+Leave the interval from zero to the first responsive interval
+of $\Dblk$ undivided. Here a controller is \emph{responsive} if
+some slope on its interval is nonzero. Write $D_0$ for the bottom
+state of $\Dblk$ and $C_1,C_2$ for the states in $\Cblk$.
+
+\subsection{A finite memory with positive transitions}
+
+The reference actions are active in $\Dblk$ and passive in
+$\Cblk$. A memory state has the same transitions under both
+actions. Write $Q$ for the reference transition matrix acting on
+columns. The following construction specifies all its columns
+and those for the other actions.
+
+\begin{construction}\label{con:words}
+Independently at each step on each arm, reset with probability
+$1-\rho$. On a step without reset, a controller starts a word
+of $p$ bits. At lag $k$ its state has high priority if bit $k$
+is one and low priority otherwise. Use separate states for each
+word, its family and its current position. A nonfinal position
+advances deterministically on a step without reset. From the
+last position and from either of two reservoir states, a step
+without reset draws a fresh fair reservoir state, one high and
+the other low.
+
+The probabilities of a one in an unbroken word are as follows.
+The slopes refer to the particular controller's interval.
+\begin{equation}\label{eq:bits}
+\begin{array}{c|cc}
+ &\text{reference}&\text{other action}\\ \hline
+ \Cblk,\ k=iL,\ 1\le i\le m
+     &1/2+\alpha/(2\rho^k)&1/2-\alpha/(2\rho^k)\\
+ \Cblk,\ \text{all other } k
+     &1/2&1/2+\phi'_k/\rho^k\\
+ \Dblk &1/2&1/2+\psi'_k/\rho^k
+\end{array}
+\end{equation}
+All are strictly between zero and one by \eqref{eq:params}.
+For each $\Cblk$ birth take a common uniform variable and compare
+it with all these thresholds for both potential words. For
+$\Dblk$ use a common reference law invariant under complementation.
+Couple the other word to it so that a changed bit can move only
+in the direction of the change of its probability, and is unchanged
+when its probability is unchanged. A fair reference word and
+conditional flips suffice. We will choose the joint law more
+precisely in \cref{sec:calibration}.
+
+Use disjoint action-1 and action-0 word families for responsive
+controllers. A nonresponsive controller has identical laws on the
+same states under both actions. Include all words needed by the
+laws and their complements in each family. Add a low memory
+state with the same continuation as an active $\Dblk$ controller
+on a step without reset.
+
+The unconditional reset masses are $13\varepsilon$ on the
+controllers as specified, $12\varepsilon$ on this extra low
+state, and $2\varepsilon$ on each of a designated low position
+$\ell$ in an action-1 family and its high complement. Split the
+other $35\varepsilon$ uniformly among all word positions and the
+two reservoir states, counting every included word and its
+complement equally. Put $\ell$ first in the low block. Within
+each memory block put action-1 positions first, common positions,
+the extra state if present and reservoir states next, and
+action-0 positions last. Resolve the remaining choices by any
+fixed order.
+\end{construction}
+
+The reset masses sum to $64\varepsilon$ and are positive at
+every destination. Thus all the transitions are positive. Each
+law uses finitely many states and can be represented by rational
+probabilities. The uniforms in \cref{con:words} can be replaced
+by the finite partition at their thresholds. They specify
+randomness of transitions only.
+
+\begin{lemma}\label{lem:conv}
+The reference matrix satisfies $Q^{p+1}x=\pi$ for every
+$x\in\Delta$, where $\pi$ is its invariant distribution. On
+any mean trajectory of the order \eqref{eq:blocks}, after $p+2$
+steps,
+\begin{equation}\label{eq:delay}
+ y_t=A+\sum_{k=1}^p\{\phi_k(v_{t-k})+\psi_k(y_{t-k})\}.
+\end{equation}
+In fact, writing $\Delta_i$ for the other transition column minus the
+reference column at a controller, let $a_i(t)$ be the total mass
+in that controller receiving the other action. For
+$x_{t+1}=Qx_t+\sum_i \Delta_i a_i(t)+\zeta_{t+1}$ with zero-sum
+errors, one has
+\begin{equation}\label{eq:lift}
+ x_t=\pi+\sum_{k=1}^p Q^{k-1}\sum_i \Delta_i a_i(t-k)
+                 +\sum_{k=0}^p Q^k\zeta_{t-k}
+                    \qquad(t\ge p+1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+A reset erases the earlier state. Even without a reset every
+initial state reaches a fresh fair reservoir draw within $p+1$
+steps under the reference rule. This proves the assertion about
+$Q$. Also $Q^p \Delta_i=0$ since $\Delta_i$ is a zero-mass difference of
+first-position laws. Iteration gives \eqref{eq:lift}.
+
+Compute $(H+D)\pi-1/2$ by the most recent reset. A current
+$\Cblk$ reset contributes $-\varepsilon/2$. Current $\Dblk$
+and extra low-state resets cancel, and both have fair continuations.
+Other exogenous memory and reservoir draws are balanced. A
+$\Cblk$ birth $k$ dates earlier with no intervening reset has
+mass $\varepsilon\rho^k$. The excess in its reference bit is
+nonzero only at the first $m$ multiples of $L$. Hence
+\begin{equation}\label{eq:centering}
+             (H+D)\pi-\tfrac12
+              =-\varepsilon/2+\varepsilon m\alpha/2
+              =\varepsilon\delta .
+\end{equation}
+By \eqref{eq:bits}, $(H+D)Q^{k-1}\Delta_i$ is the slope of
+$\phi_k$ or $\psi_k$ on the interval of $i$, since survival
+through lag $k$ has probability $\rho^k$. At the prescribed
+controller masses, summing these slopes against the successive
+filled widths in \eqref{eq:reading} gives the two functions in
+\eqref{eq:delay}. This proves the formula.
+\end{proof}
+
+\subsection{Choosing rewards for strict indices}
+
+It is important that the large number of delayed effects in
+\eqref{eq:delay} does not require a priority rule specified from
+outside the bandit. We implement any distinct rational target
+indices $\nu_i$ decreasing in the prescribed order with
+$\nu_{D_0}=0$.
+
+\begin{proposition}\label{prop:price}
+Under \eqref{eq:neg}--\eqref{eq:sumd} the arm admits bounded
+rational rewards with these strict indices. For \eqref{eq:budget}
+the relaxation has a unique optimizer with state marginal $\pi$,
+and a unique neutral state $D_0$, in which both actions have
+positive mass. The map $F_q$ has $\pi$ as its only fixed point.
+In a common neighborhood of $\pi$ it equals $Qx$ and the
+finite one-step count law does not depend on $q$ at fixed $N$.
+\end{proposition}
+
+\begin{proof}
+Let $P^0$ be the all-passive matrix, and for each controller define
+\[
+     \theta_i=\sum_{k=0}^{p-1}(P^0)^k(P_i^1-P_i^0).
+\]
+The same finite forgetting holds for $P^0$. The vector $\theta_i$
+is supported on memory positions, nonnegative in action-1 families
+and nonpositive in action-0 families. It is zero for an
+unresponsive controller. From \eqref{eq:bits},
+\begin{equation}\label{eq:priceslope}
+     1+H\theta_i=
+       \begin{cases}
+          1+\sum_k\phi'_k>0,&i\in\Cblk,\\
+          1-\sum_k\psi'_k=1,&i\in\Dblk .
+       \end{cases}
+\end{equation}
+For every prefix $J'$ of the memory order,
+$1+\sum_{j\in J'}\theta_{i,j}>0$. Indeed the partial sums
+increase and then decrease in each of the two blocks. Their
+values at the block endpoints are $0,H\theta_i,0$.
+
+Take all passive rewards zero. In memory take active reward
+$\nu_j$. For controllers take
+\begin{equation}\label{eq:reward}
+      r_i^1=\nu_i-\sum_{j\in\Hblk}\theta_{i,j}(\nu_j-\nu_i).
+\end{equation}
+In any stationary single-arm occupation the active controller
+masses $z_i^1$ can vary independently in
+$[0,\varepsilon w_i]$, by randomizing there. The state marginal
+is the invariant vector of $P^0$ plus $\sum_i z_i^1\theta_i$,
+by the balance equations. After optimizing in memory at charge
+$\nu$, the coefficient of $z_i^1$ is
+\begin{equation}\label{eq:coefficient}
+         r_i^1-\nu+\sum_{j\ {\rm in\ memory}}
+                              \theta_{i,j}(\nu_j-\nu)_+ .
+\end{equation}
+It is strictly decreasing by the prefix inequalities and vanishes
+at $\nu_i$ by \eqref{eq:reward}. At equality either action in
+state $i$ occurs in a maximizing stationary rule. Every Bellman
+maximizing action extends to such a rule, and every action used
+by such a rule maximizes \eqref{eq:bellman}. This proves strict
+indexability.
+
+At zero charge the signed advantage of activity at a controller
+is $(1+H\theta_i)\nu_i$. Indeed use the optimal memory actions
+and vary only $z_i^1$ among controller activations. Summing
+\eqref{eq:bellman} at charge zero against the resulting
+stationary occupation gives the reward coefficient
+$c_i^0(0)-c_i^1(0)$, since controller masses are fixed and
+the memory actions have zero slack. Equation \eqref{eq:coefficient}
+gives the value. In particular the passive slack in
+$\Dblk$ is $\nu_i$ and the active slack in $\Cblk$ is
+$-(1+H\theta_i)\nu_i$.
+
+By \eqref{eq:centering}, at $\pi$ the passive amount of $D_0$
+is $\varepsilon A$, strictly inside its width, uniformly over
+\eqref{eq:budget}. This is the only departure from the reference
+controller actions and its two transition columns coincide.
+The resulting allocation attains $g_0$ in \eqref{eq:lp}. Any
+optimizer uses only zero-slack actions, hence has the same
+transition law $Q$ and state marginal $\pi$. The quota fixes
+the split of $D_0$. This proves uniqueness. The strict split
+persists in a common neighborhood. There the quota affects only the number
+activated in $D_0$. Its two transition columns coincide, so
+even the law of the next counts is unchanged. Since a stochastic matrix does not expand
+total variation, a small total variation ball is invariant and
+its image after $p+1$ steps is $\{\pi\}$.
+
+Finally, at a fixed point, \eqref{eq:delay} and
+\eqref{eq:sumd} give
+$y-\sum_k\phi_k([-y])=A$. The left side is strictly increasing by
+\eqref{eq:sumc}. The solution is $y=A$, hence the reference law
+applies, proving uniqueness of the fixed point.
+\end{proof}
+

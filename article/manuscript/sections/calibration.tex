@@ -1,0 +1,239 @@
+\section{A common covariance for all budgets}\label{sec:calibration}
+
+It remains to choose the joint laws of the words in
+\cref{con:words}. The deterministic equations use only
+one-bit marginals. The comparison in \eqref{eq:normal}
+also depends on correlations between bits of the same word.
+We will adjust three correlations on one controller state,
+keeping the marginals and the required signs of every bit
+change.
+
+\subsection{Where the budget enters the covariance}
+
+For a column probability $v$ put
+\[
+        \mathcal C_r(v)=A_r(\diag(v)-vv\trans)A_r\trans ,
+\]
+with subscripts taken modulo $L$ as in \eqref{eq:sumcov}.
+For the moment keep all word families and the reset law
+fixed. The reference matrix $Q$ and all $A_r$ are independent
+of the nonreference word probabilities in $\Dblk$.
+We use $\varepsilon^{-1}\partial_\beta S(q)$ with
+$q=1/2+\varepsilon\beta$, keeping $\varepsilon$ fixed
+in this derivative.
+
+In \eqref{eq:quiet} the only changes with $\beta$ in the
+allocations of controllers with different transition vectors
+for the two actions are as follows. At each $\inp$ slot its
+own passive mass is $\varepsilon(\lambda/2-\beta)$. At
+each $\tape$ slot it is $\varepsilon\beta$. Indeed the extra
+$-\inp$ in \eqref{eq:reader} supplies the second dependence,
+and the only direct use of $\tape$ in \eqref{eq:load} is in
+$[w-\tape]$, zero at $w=0$. In the other preclips the common
+input compensation cancels the shift. The disjoint slot
+neighborhoods imply unchanged status of all other responsive
+intervals there. The marker has full $\Cblk$ activation
+and the other residues have none. Choices in flat intervals
+and memory states affect no transition vector.
+
+Let $s_i=-1$ for $i\in\inp$ and $s_i=1$ for $i\in\tape$.
+At these $\Dblk$ states $\Delta_i=P_i^0-P_i^1$ as in
+\cref{lem:conv}. Let $\mathcal M$ denote all memory states,
+including the reservoirs and the extra low state. Then
+$S(q)$ is affine in $\beta$, with
+\begin{equation}\label{eq:deriv}
+\begin{split}
+ \varepsilon^{-1}\partial_\beta S(q)
+   =\sum_{i\in\inp\cup\tape}s_i\Big\{&
+       \mathcal C_{r_i+1}(P_i^0)-\mathcal C_{r_i+1}(P_i^1)\\
+   &+\sum_{k=1}^p\sum_{z\in\mathcal M}
+        (Q^{k-1}\Delta_i)_z\,\mathcal C_{r_i+k+1}(Qe_z)\Big\}.
+\end{split}
+\end{equation}
+The upper endpoint in \eqref{eq:actual} is the observed mass
+$M_t(j)$ in units of $\varepsilon\lambda$. By \eqref{eq:cov},
+the conditional covariance of $\sqrt N\zeta_t$ is
+$\Gamma_q(M_{t-1})$. Thus for phase $r$ of the intermediate
+orbit we use the state at phase $r-1$ in \eqref{eq:sumcov}.
+Differentiating the allocation weights at $r_i$ gives
+the direct terms at $r_i+1$ in \eqref{eq:deriv}.
+
+By \eqref{eq:lift}, an occurrence of slot $i$ contributes
+$\varepsilon s_i Q^{k-1}\Delta_i$ to the derivative of the state
+mass at $r_i+k$. This vector is supported on memory positions
+with action-independent transitions and vanishes for $k>p$.
+It enters the covariance derivative at phase $r_i+k+1$.
+Summing over successive occurrences gives \eqref{eq:deriv}.
+The right side has no $q$ in it. It applies for
+$0<\beta<\delta/20$ and will extend continuously to
+$\varepsilon=0$ as a formula in the transition vectors,
+without any orbit calculation at zero reset probability.
+
+\subsection{Adjusting the word correlations}
+
+The list of words is to be fixed before the reset probability
+is chosen. We can include words of zero birth probability,
+since their positions receive positive reset probabilities
+in \cref{con:words}. For the fair reference word
+$X=(X_1,\ldots,X_p)$ in $\Dblk$ and at the extra low state,
+it suffices to use a law invariant under complementation
+with three-wise independent fair bits. For example take a
+uniform binary vector of length $1+\lceil\log_2 p\rceil$
+and take its inner products modulo two with the vectors
+$(1,\operatorname{bin}(k-1))$, using fixed-width binary
+expansions. Any three distinct vectors are linearly
+independent over the binary field and changing the leading
+bit of the uniform vector complements the word.
+
+For an interval $i$ in $\Dblk$ write
+$\delta_k=\psi'_{k,i}/\rho^k$. The required nonreference
+bit mean is $1/2+\delta_k$. If $\delta_k>0$ allow a flip
+only at $X_k=0$ and if $\delta_k<0$ only at $X_k=1$.
+Call the corresponding event $E_k$, empty for $\delta_k=0$.
+For $i\notin\inp$ flip on $E_k$ with conditional probability
+$2|\delta_k|$, using for example one common additional
+uniform variable. For $i\in\inp$ flip at most one bit.
+Conditional on $X$, assign probability
+$2|\delta_k|\ind_{E_k}$ to flipping $k$ and use the remaining
+probability for no flip. The sum is less than $1/2$ by
+\eqref{eq:isize}. Denote the resulting word by $Y$. It has
+the prescribed bit means. For $i\in\inp$ and $k\ne l$,
+\begin{equation}\label{eq:pair}
+              \E[(Y_k-1/2)(Y_l-1/2)]=0 .
+\end{equation}
+In fact at most one factor changes, and the expected change
+for a flip at either position is zero by pairwise independence.
+
+Choose one particular $i\in\inp$. Among the lags from this
+slot to slots in $\mathcal U$ choose three ordered pairs
+$(k,l)$ with all six lags distinct. Use two receivers in
+$\firstint_0^+$ for the first pair, two in $\firstint_1^+$
+for the second, and one in each for the third. These copies
+exist and the lags are distinct by \eqref{eq:lags}. On
+each such lag $\psi'_{k,i}=-1/|\inp|$ by the input
+compensation. For each selected pair modify the conditional
+probability of flipping its first position $k$ by adding
+\begin{equation}\label{eq:tilt}
+                   x_{kl}\ind_{E_k}(2X_l-1).
+\end{equation}
+Take the three parameters in a fixed small rational box
+about zero, for example $|x_{kl}|\le1/(20|\inp|)$.
+The probabilities remain nonnegative with sum below one.
+The bit means do not change. For the indicated unordered
+pair the left side of \eqref{eq:pair} changes by
+$\sgn(\delta_k)x_{kl}/4$ since
+\[
+              \E[\ind_{E_k}(2X_l-1)(X_l-1/2)]=1/4 .
+\]
+For any different second position the change is zero by
+three-wise independence. Thus only the three selected
+products change. All signs and bitwise equalities in
+\cref{con:words} are preserved. In particular this choice
+does not affect the reflection or the concentration estimates.
+
+\paragraph{Finite support independent of the parameters still to be chosen.}
+Here is a choice using $O((1+n_*)p^3)$ states, where
+$n_*$ counts physical gates including copies. For $\inp$
+include each possible reference word and all its changes
+of one bit. There are at most $4p$ reference words, so
+$O(p^2)$ words suffice per family even after complementation.
+At any other $\Dblk$ state, conditional on a reference
+word the common uniform variable has at most $p$ thresholds.
+For $\Cblk$ there are at most $2p$ thresholds for the two
+actions together. The order of each of these finite lists
+is fixed for all sufficiently small positive $\varepsilon$.
+Indeed the thresholds are rational functions of $\varepsilon$
+with denominators positive near zero. For each difference
+use the sign of the first nonzero coefficient of its
+numerator at zero, or identity if all coefficients vanish.
+A rational upper bound on $\varepsilon$ preserving the signs
+is computable by bounding the higher terms. Include the
+outcomes of the intervals of these ordered thresholds and
+their complements. This again uses $O(p^2)$ words per
+family, with $p$ positions per word. The number of families
+is $O(1+n_*)$, proving the stated bound. The reset weights
+on the resulting list are fixed multiples of $\varepsilon$.
+Neither the list nor these multiples depend on the coded
+program.
+
+\subsection{Solving three rational linear equations}
+
+Write $\mathcal D(\varepsilon,x)$ for the right side of
+\eqref{eq:deriv} with the probabilities just chosen.
+We show it is affine in the three variables $x=(x_{kl})$,
+and that at $\varepsilon=0$ it is zero at $x=0$ with
+invertible linear part.
+
+For a word $Y$ started at slot $i$ let $e(Y,1)$ be its
+first-position unit vector in its family. At
+$\varepsilon=0$,
+\begin{equation}\label{eq:projword}
+          A_{r_i+1} e(Y,1)=b_i+\sum_{k=1}^p \alpha_{i,k}Y_k,\qquad
+ \alpha_{i,k}=
+ \begin{cases}
+  a_j,& r_i+k\equiv r_j\bmod L,\ j\in\mathcal U,\\
+  0,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+The constant $b_i$ here is a two-dimensional vector independent
+of the family and word. Indeed \eqref{eq:filter} follows
+the memory without reset up to the end and then uses the
+fair reservoir law. The direct $\Cblk$ coordinates are zero
+on a first-position vector. For positive $\varepsilon$ the
+same expansion holds with factors $\rho^{k-1}$ multiplying
+the coefficients, and a possibly different constant.
+The event of a reset before the indicated age contributes
+a term independent of the starting word and family.
+
+All $Q,A_r$ are independent of $x$, and only the designated
+passive word law changes. Its projected mean under
+$A_{r_i+1}$ is independent of $x$ by the expansion and the
+unchanged marginals. Therefore its projected covariance
+is affine in $x$. The propagated masses in \eqref{eq:deriv}
+are affine as well, and the individual memory covariances
+there are fixed in $x$. This proves affineness. All these
+coefficients are continuous down to $\varepsilon=0$.
+The bit thresholds and flip probabilities are continuous,
+the reference matrix on a fixed state space is continuous
+and only finitely many powers occur.
+
+We next compute $\mathcal D(0,0)$. The memory terms in
+\eqref{eq:deriv} vanish at zero reset probability. Indeed
+all advancing positions then have deterministic transitions
+and all final positions have identical transitions, with
+zero total signed change in occupation of those positions.
+For the direct terms from $\tape$ the two actions agree
+bitwise at each lag with $\alpha_{i,k}\ne0$, since there
+is no edge from $\tape$ to any $\firstint$ and a reserved
+lag cannot join those slots. For an $\inp$ slot there is
+just one nonzero change at a relevant lag for each receiver
+$j\in\mathcal U$, namely $-1/|\inp|$ at $L+r_j-r_i$.
+All other changes project to zero in \eqref{eq:projword}
+by slot separation. The change of projected mean is
+$-\sum_{j\in\mathcal U}a_j/|\inp|=0$. The projected second
+moments about the vector $b_i+\sum_k\alpha_{i,k}/2$
+are unchanged at $x=0$ by \eqref{eq:pair} and
+$(Y_k-1/2)^2=1/4$. Thus the direct covariance differences
+also vanish.
+
+Finally at $\varepsilon=0$ each of the three derivatives
+in $x$ is
+\begin{equation}\label{eq:basis}
+   \frac{s_i\sgn(\delta_k)}4
+       (\alpha_{i,k}\alpha_{i,l}\trans+
+                      \alpha_{i,l}\alpha_{i,k}\trans)
+\end{equation}
+by \eqref{eq:tilt} and \eqref{eq:projword}. The three
+matrices are nonzero multiples of the two diagonal basis
+matrices and the symmetric off-diagonal basis matrix.
+The linear part is thus invertible. For all sufficiently
+small positive $\varepsilon$ the unique solution of
+$\mathcal D(\varepsilon,x)=0$ tends to zero and lies inside
+the specified box. At rational $\varepsilon$ the equations
+are rational. Invertibility and the box constraints can
+be tested exactly, so a decreasing rational search satisfying
+also the earlier smallness requirements terminates.
+By \eqref{eq:deriv} this gives \eqref{eq:common}. Evaluating
+\eqref{eq:sumcov} at one rational quota gives the common
+positive definite rational matrix needed in
+\cref{thm:transfer}.

@@ -1,0 +1,32 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth,
+ route/.style={->,armblue,line width=.9pt},
+ cross/.style={->,armrust,dashed,line width=.9pt},
+ ret/.style={->,armteal,line width=.9pt},
+ pt/.style={circle,inner sep=1.5pt,fill=black},
+ name/.style={anchor=east}, when/.style={below=2.6pt,text=black,fill=white,inner sep=1.2pt}]
+\foreach \x/\date in {0/0,2/b,4/L,6/{L+b},8/{2L},10/{2L+b}}{
+  \draw[black!36,dotted] (\x,0.08) -- (\x,-4.05);
+  \node[above] at (\x,0.08) {$\date$};
+}
+\draw[->] (0,0.08) -- (10.45,0.08);
+\node[name] at (-.32,.09) {Date};
+\node[name] at (-.32,-.53) {Ordinary edge};
+\node[name] at (-.32,-1.49) {To the opposite};
+\node[name] at (-.32,-2.45) {From the opposite};
+\node[name] at (-.32,-3.41) {Output to marker};
+\draw[route] (.59,-.53) node[pt] {} node[when] {$r_i$} --
+   (5.42,-.53) node[when] {$L+r_j$};
+\draw[cross] (.59,-1.49) node[pt] {} node[when] {$r_i$} --
+   (7.42,-1.49) node[when] {$L+b+r_j$};
+\draw[cross] (2.59,-2.45) node[pt] {} node[when] {$b+r_i$} --
+   (9.42,-2.45) node[when] {$2L+r_j$};
+\draw[ret] (1.19,-3.41) node[pt] {} node[when] {$r_{\fir}$} --
+   (4,-3.41) node[when] {$L$};
+\end{tikzpicture}
+\caption{Transmission dates in \eqref{eq:lags} for $r_i<r_j$,
+with equal delays on the two dashed cross edges
+(schematic, slot offsets not to scale).}
+\label{fig:dates}
+\end{figure}

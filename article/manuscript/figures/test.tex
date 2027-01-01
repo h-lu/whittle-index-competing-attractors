@@ -1,0 +1,37 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth,
+ signal/.style={draw=armblue,fill=armblue!4,rounded corners=2pt,
+                minimum height=7mm,inner xsep=5pt,inner ysep=3pt},
+ choice/.style={draw=armrust,fill=armrust!4,rounded corners=2pt,
+                minimum height=7mm,inner sep=4pt},
+ path/.style={->,line width=.75pt,armblue},
+ setting/.style={->,line width=.75pt,dashed,armteal},
+ sign/.style={->,line width=.75pt,armrust}]
+\node[signal] (u) at (0,0) {$u_i^*$};
+\node[signal] (g) at (1.85,0) {$g_i^*$};
+\node[signal] (t) at (3.7,0) {$t_i^*$};
+\node[signal] (d) at (6.1,0) {$|t_1^*|-|t_0^*|$};
+\node[choice] (comp) at (8.4,0) {$l_\pm$};
+\node[signal] (y) at (1.85,1.38) {$\vartheta\ \longmapsto\ (\out_0,\out_1)$};
+\node[signal] (clock) at (8.4,1.38) {$\clok-\weight$};
+\node[choice] (plus) at (10.15,.73) {$\lat_+$};
+\node[choice] (minus) at (10.15,-.73) {$\lat_-$};
+\node[choice] (lock) at (12.38,.73) {$\zgate$};
+\node[choice] (alarm) at (12.38,-.73) {$\alm\ \to\ \fir$};
+\draw[path] (u) -- (g);
+\draw[path] (g) -- (t);
+\draw[path] (t) -- (d);
+\draw[setting] (y) -- (g);
+\draw[setting] (clock) -- (comp);
+\draw[path] (d) -- (comp);
+\draw[sign] (comp) -- (plus);
+\draw[sign] (comp) -- (minus);
+\draw[sign] (plus) -- (lock);
+\draw[sign] (minus) -- (alarm);
+\node[anchor=north] at (1.85,-.49) {$i=0,1$};
+\end{tikzpicture}
+\caption{Comparison at full power in
+\eqref{eq:signed}--\eqref{eq:latches} (schematic).}
+\label{fig:test}
+\end{figure}

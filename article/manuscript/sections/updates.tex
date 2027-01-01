@@ -1,0 +1,265 @@
+\section{A transient computation by priority cutoffs}\label{app:updates}
+
+We give the finite list of updates promised in
+\cref{sec:calendar} and prove that the budget determines
+how often the two running sums are transmitted. We first
+specify the feedback controlling an excursion, then the
+arithmetic that supplies its input frequencies.
+
+\subsection{The decision after a large activation}\label{sec:updates}
+
+We describe what a single marker will do once $H_n=1$. There are
+two possibilities after the marker rises. It can persist as a
+costly period, or a signal from $\fir$ can return the population
+to the fixed point. For each of two components the first sum
+accumulates centered fluctuations every period during the
+comparison. The budget selects which values are transmitted
+to the second sum. We give the updates here and the binary
+tape implementation in \cref{sec:machine}.
+
+Throughout these appendices sans serif letters denote groups of gates. An
+input from a group always means its average, with self-exclusion
+as in \cref{sec:calendar}. We write the intended updates, that
+is, the arguments in \eqref{eq:slots} without the common errors
+and shifts bounded in \eqref{eq:nominalerror}. All inputs are
+from the preceding period unless a delay is specified.
+
+\subsubsection{Starting and stopping a period of activity}
+
+In addition to the budget group $\inp$, the list uses an external
+group $\extg$, a power variable $\ppp$, a conflict detector $\cnf$,
+an alarm $\alm$, and the output $\fir$. The two groups
+$\lat_+,\lat_-$ will retain the outcome of the comparison.
+Use
+\begin{equation}\label{eq:control}
+\begin{aligned}
+ \extg_n&=[12E_n-9],&
+ \ppp'&=[8\ppp+2\extg-1],\\
+ \cnf'&=[8\ppp+8\ppp^{\rm opp}-14],&
+ \alm'&=[16\alm+16\lat_-+16\cnf-8],\\
+ \fir'&=[8\alm-6],&
+ \zgate'&=[8\lat_+-5].
+\end{aligned}
+\end{equation}
+The only cross edges are the $\ppp^{\rm opp}$ terms with the
+delays in \eqref{eq:lags}. Thus full power at both markers causes
+both alarms to rise. A large $\lat_-$ also raises the alarm.
+The variable $\zgate$ will switch off the comparison after a
+positive decision.
+
+For any group to be \emph{suppressed} we subtract $M_g\zgate$
+inside its clip, choosing $M_g$ larger by at least 3 than the
+sum of its positive coefficients. In particular its value is
+strictly clipped to zero at $\zgate=1$. None of
+\eqref{eq:control} is suppressed. Use two delays $\rdy,\rdy_*$
+of power from the chain
+\[
+  \rdy_1'=[4\ppp-2],\qquad
+  \rdy_{i+1}'=[4\rdy_i-2],\qquad
+  \rdy=\rdy_4,\qquad \rdy_*=\rdy_{20}.
+\]
+They give a positive initial value to a decaying variable
+$\weight$ and delay the comparison until the first readings
+are available. For a large integer $R$ use
+\begin{equation}\label{eq:clock}
+ \weight'=[\weight/2+3\ppp-2\rdy-1],\qquad
+ \clok'=[R\clok+(4R+10)(\ppp-1)+2\zgate].
+\end{equation}
+Suppress $\weight$ but not $\clok$. Once $\ppp=\rdy=1$ and
+$\zgate=0$, $\weight$ halves at each step. In the noiseless
+equations $\clok$ can stay zero. In the population it will
+amplify random errors. The comparison will begin when $\clok$
+overtakes $\weight$.
+
+\subsubsection{How often to use each fluctuation}
+
+We specify a sequence of outputs of an elementary machine and
+state how they are presented to the two sums. Put
+\begin{equation}\label{eq:rescale}
+     \xi=2^{h_*}\vartheta,\qquad
+     J=\tfrac12+\varepsilon\lambda 2^{-h_*}[3/5,4/5] .
+\end{equation}
+Here $h_*$ will be chosen \emph{after} the arm so that
+$\lambda 2^{-h_*}<\delta/20$. The machine will work without
+knowing $h_*$. It uses $\vartheta$ only at initialization, via
+\begin{equation}\label{eq:reader}
+                 \tape'=[\ppp/2-\inp+\ppp-1].
+\end{equation}
+This is the only direct use of $\inp$ in addition to the
+compensation in \eqref{eq:slots}. In particular the total
+coefficient from $\inp$ to $\tape$ in the physical list is $-2$.
+
+A \emph{powered start} is the following ideal input to the
+machine. Initially its working values are zero. At period $n_0$
+power first reaches $0.4$, possibly at any value in $[0.4,1]$.
+It is 1 thereafter. Before $n_0$ the start switch $\rdy_1$ has
+been zero. We use the exact input \eqref{eq:tapex} and no
+suppression. A bounded displacement of the period origin is
+allowed. In part~(3) below we take $D_{\rm c}$ to be a
+Lipschitz bound for the joint update of all computation gates,
+including $\tape$ and the outputs, together with the start
+chain and input delays.
+
+\begin{lemma}\label{lem:program}
+There is a finite list of rational clipped affine updates of form
+\eqref{eq:gate}, including \eqref{eq:reader}, with two outputs
+$\out_0,\out_1$ and a fixed integer $d\ge5$ having the following
+properties.
+\begin{claims}
+\item From a powered start, put $\chi=2^{-1/d}$. Fix $h_*$ and
+let $\xi$ range over a compact subset of
+$[3/5,4/5]\setminus B_{\xi}$. For a horizon $n\to\infty$ set
+\begin{equation}\label{eq:progfreq}
+ p_n=h_{\lfloor\sqrt{\log_2 n}\rfloor}(e(\xi)),\qquad
+             p_{1,n}=p_n,\quad p_{0,n}=1-p_n .
+\end{equation}
+Except on $o(n)$ periods $k\le n$, one output, of index
+$i(k)\in\{0,1\}$, is at least $c_1\chi^k$ and the other is zero,
+where $c_1>0$ is independent of $n$. On the remaining exceptional
+dates give $i(k)$ any value. Then for $i=0,1$,
+\begin{equation}\label{eq:freq}
+ \max_{0\le j\le n}
+ \left|\sum_{k=1}^j\big(\ind_{\{i(k)=i\}}-p_{i,n}\big)\right|=o(n).
+\end{equation}
+For a given $\xi$, one choice of the exceptional set and of
+$i(k)$ works for every initial power in $[0.4,1]$ and every
+offset in a prescribed bounded range. The estimates are uniform
+on the compact set.
+\item For every input in $[3/5,4/5]$ in the $\xi$ coordinate,
+including $B_{\xi}$, and each $i=0,1$, at least
+$c_2 n/\sqrt{\log_2 n}$ periods $k\in[n/2,3n/4]$ have
+$\out_i\ge c_1\chi^k$ for all sufficiently large $n$. The
+constants and dates work for all inputs and bounded starting
+offsets.
+\item All gates of the computation, including $\tape$ and the
+outputs, are suppressed by $\zgate$. The power delays
+$\rdy_i$ remain unsuppressed. With power fixed and suppression off,
+their maximum-norm update has a finite Lipschitz bound $D_{\rm c}$
+independent of $R$. The start chain and input delays can be
+included in this bound.
+\item On circular lists of updates with uniform errors tending
+to zero, suppose power tends uniformly to one of $0,1/7,1$,
+$\inp$ to a constant, and $\zgate$ to 0 or 1. Then the working
+values converge uniformly to constants determined by these
+inputs. Both outputs and all data returned around the computing
+cycle tend to zero.
+\end{claims}
+\end{lemma}
+
+In part (4) a circular list is repeated periodically and there
+is no bound on its length. The reason decay matters is that
+a long transient can be used to compute \eqref{eq:freq} even
+though no record of the computation is retained in a recurrent
+orbit. \Cref{sec:machine} proves the lemma by bounded simulation
+of the first $s$ steps of each of the first $s$ programs, followed
+by a long repetition of a binary word. The stage lengths grow as
+$2^{s^2}$ times polynomial factors. Each return of the data
+through $d$ layers halves their common scale.
+
+\subsubsection{Accumulating and comparing signed differences}
+
+For each $i=0,1$ use three pairs of groups
+$\firstint_i^\pm,\tog_i^\pm,\lastint_i^\pm$. Denote their
+differences of averages, positive copy group minus negative
+copy group, by $u_i^*,g_i^*,t_i^*$, respectively. All six groups for each $i$ are suppressed
+by $\zgate$. Each clip includes the power term $\ppp-1$,
+as in the following updates.
+\begin{equation}\label{eq:signed}
+\begin{aligned}
+ (\firstint_i^\pm)'&=[\weight/4\ \pm u_i^*/2+\ppp-1],\\
+ (\tog_i^\pm)'&=[\out_i/4-\weight/8\ \pm u_i^*/2+\ppp-1],\\
+ (\lastint_i^\pm)'&=[\weight/4\ \pm(t_i^*+g_i^*)/2+\ppp-1].
+\end{aligned}
+\end{equation}
+At full power without suppression the first difference
+has gain 1 whenever both signs are interior. The middle
+pair $\tog_i^\pm$ transmits $g_{i,k+1}^*=u_{i,k}^*$
+when both its preclips are interior. If $\out_{i,k}=0$ and
+$|u_{i,k}^*|\le\weight_k/4$, both preclips are nonpositive
+and $g_{i,k+1}^*=0$. In the interior the last pair adds the
+transmitted value at $k+2$, giving
+$t_{i,k+2}^*=t_{i,k+1}^*+g_{i,k+1}^*$.
+At $\weight=0$ the gain of the first difference in the
+noiseless equations is at most $1/2$, since only one sign can
+be positive. This change in gain will be useful in determining
+the recurrent set.
+
+The readiness gate $\rdy_*=\rdy_{20}$ controls when the
+comparison can begin. The signed difference $D^*=|t_1^*|-|t_0^*|$
+determines which sign it favors. The two inputs are
+\begin{equation}\label{eq:comparison}
+           l_\pm=\min\{\clok-\weight,\ \pm D^*\}.
+\end{equation}
+They are signed linear combinations of gate outputs with three
+periods of delay. For clarity, in layer one form $[\pm t_i^*]$
+and in layer two add the two parts to form $a_i=|t_i^*|$.
+Carry $\clok,\weight$ through both layers. In layer three carry
+$a_0,a_1$ and form
+\[
+             b_\pm=[(\pm(a_1-a_0)-\clok+\weight)/2].
+\]
+Then $\pm(a_1-a_0)-2b_\pm=l_\pm$. Every layer has the power
+term $\ppp-1$ and is suppressed by $\zgate$. The last linear
+combination, denoted by $\widetilde l_\pm$ at the date of its
+availability, is always between $-3$ and 1. At full power
+without suppression it equals \eqref{eq:comparison} from three
+periods earlier, up to a bounded multiple of the recent update
+errors.
+
+Choose an integer $r_*\ge8$ and fix the gains by
+\begin{equation}\label{eq:gains}
+         R=2^{r_*}>(2D_{\rm c}+2)^8+100,\qquad
+         S=2^{2r_*(r_*+1)} .
+\end{equation}
+The second gain allows time for the winning sign to be
+amplified before errors can obscure the decaying signals.
+The two decision groups, or latches, use
+\begin{equation}\label{eq:latches}
+\begin{aligned}
+   \lat_+'&=[S\lat_++\widetilde l_+ +10(\rdy_*-1)],\\
+   \lat_-'&=[S\lat_-+\widetilde l_- +10(\rdy_*-1)-2S\zgate].
+\end{aligned}
+\end{equation}
+Thus the latches stay at zero during initialization. When
+$\clok-\weight$ is sufficiently positive, they receive opposite
+inputs determined by the two accumulated magnitudes. A positive
+decision eventually gives $\zgate=1$ and suppresses $\lat_-$.
+A negative decision raises $\alm$ in \eqref{eq:control}.
+In \cref{fig:test} the dashed arrows indicate when to
+transmit and when to compare. The diagram omits delays
+and feedback. The transmitted values come from fluctuations
+of actual state counts.
+
+\input{figures/test}
+
+For a group with self coefficient $a\ne0$ use $k$ copies with
+$k\ge101$ and $k-1>4|a|$. Every sender must meet the $1/4$
+bound of \cref{sec:calendar}. The output $\fir$ has one copy.
+Writing $|\inp|$ and $|\tape|$ for the respective copy counts,
+choose $|\inp|$ last, with $|\inp|>2|\tape|$ and, for each
+$\inp$ interval $i$,
+\begin{equation}\label{eq:isize}
+       \sum_{k=1}^p 2|\psi'_{k,i}|/0.99<1/2 .
+\end{equation}
+This is possible before fixing any slots. Each ordinary
+coefficient from that group is divided by the group size, there
+are no edges within $\inp$, and balancing at reserved lags adds
+at most the original sum of absolute values.
+
+For individual preclip errors below $10^{-3}$ the following
+implications hold from group averages to every indicated copy.
+\[
+ \begin{aligned}
+ \ppp\ge0.4 &\ \Longrightarrow\ \ppp'=1,&
+ \lat_+>0.05 &\ \Longrightarrow\ \lat_+'=1,\\
+ \alm>0.6 &\ \Longrightarrow\ \alm'=\fir''=1,&
+ \lat_->0.05,\ \zgate=0 &\ \Longrightarrow\ \lat_-'=1,\\
+ \alm\le0.6 &\ \Longrightarrow\ \fir'=0.
+ \end{aligned}
+\]
+Here a double prime means two updates. These clips are strict
+by \eqref{eq:control} and \eqref{eq:latches}, even after
+excluding one copy from a self input. For example at either latch
+threshold the remaining average is at least $0.04$, and $0.04S-13>1$.
+These statements concern the nominal clips. The finite system
+will use the actual widths for the signed sums.

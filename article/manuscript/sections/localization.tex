@@ -1,0 +1,356 @@
+\section{Deterministic orbits and access to their neighborhoods}
+\label{app:orbits}
+
+We verify the orbit assertions of \cref{thm:transfer}.
+They require control of histories from arbitrary starts.
+We first bound the residues on which large activations can
+occur. This bound will also apply to the perturbations used
+to estimate passage times.
+
+\subsection{Exclusion of competing residues and recovery by reordering}
+\label{sec:localization}
+
+The calculation in \cref{sec:calendar} assumed that
+only two opposite markers could be active. To justify
+that restriction we first take a limit in which the
+activation at each residue cannot exceed a moving
+average of its own earlier values.
+
+\subsubsection{A bound on every recent history}
+
+Work with \eqref{eq:delay} including an error $e_t$ and write
+\begin{equation}\label{eq:capacity}
+            v_t=[-y_t]_{\min(1,c_t)},\qquad |c_t-c|\le 2\kappa.
+\end{equation}
+For Whittle's policy $c=1$ and $c_t=CM_t/\varepsilon$.
+Full activation means $u_t=c_t$ in \eqref{eq:reading}.
+The value $v_t=[u_t]$ alone cannot certify this when $c_t>1$.
+We also use $c=1/5$ for the alternative priority. Call a stretch
+\emph{regular} when \eqref{eq:capacity} holds, $|e_t|\le2\kappa$,
+and any cumulative $\Dblk$ width errors at that date in units of
+$\varepsilon$ are at most $2\kappa$. In the deterministic case
+the errors may all be zero. A conclusion \emph{after a fixed
+margin} discards a bounded number of initial dates from a stretch.
+The bound is independent of $N$, the history and
+$\beta$ in \eqref{eq:budget}. We may increase it by any fixed
+amount when applying several conclusions in sequence.
+
+Let $R_0=40(p+2)$ and $\tau_0=10^{-5}$. First we give a
+description to precision $\tau_0$, allowing small activations
+outside a pair. The parameters will be decreased in the order
+$\lambda,\kappa,\delta$.
+
+\begin{lemma}\label{lem:window}
+For all sufficiently small positive parameters, on every window
+of $R_0$ dates in a regular stretch after a fixed margin, $v,y$
+are within $\tau_0$ in maximum norm of the following $L$-periodic
+pattern. Two opposite residues have constant levels $c_1,c_2$
+in $[0,c]$ and all other levels of $v$ are zero. The readings
+$y$ at the two markers are $-c_1,-c_2$, those at their slots
+$r_j$ are $d_j g_1(c_1),d_j g_1(c_2)$ respectively, and those
+at the blanks are $4(c_1+c_2)$.
+\end{lemma}
+
+\begin{proof}
+Let $\lambda,\kappa,\delta$ tend to zero. In the limiting
+equations the $\Dblk$ effects vanish by
+\eqref{eq:smallmessages}. Each residue's next $v$ is at most the
+arithmetic mean of its $m$ previous samples, since the other
+residues only decrease activation. Consider a solution on all
+dates up to and including a given date. For a residue, let $v^n$
+be the vector of its last $m$ samples, newest first. If $P$ is
+the companion matrix with first row $1/m$ in all entries and
+ones on the subdiagonal, then
+\[
+            v^{n+1}=Pv^n-e_1 d_n,\qquad d_n\ge0 ,
+\]
+where $e_1$ is the first coordinate vector. A positive invariant
+row of $P$ applied to $v^n$ is nonincreasing. It has a backward
+limit and $d_n\to0$ as $n\to-\infty$. The coordinates converge
+backward to the same value. Indeed every translated limiting
+history there follows exact averaging, and a positive power of
+$P$ contracts the range of the coordinates by a fixed factor
+less than one. Iterating from the arbitrarily distant past gives
+range zero.
+
+A positive occurrence requires a positive backward limit.
+Between any two residues distinct modulo $b$, at least one
+direction in \eqref{eq:phitable} has strictly positive inhibition
+at every positive value, even in the limit. In particular the
+reverse of $b+r_j$ is $b-r_j$ modulo $L$, which is strongly
+inhibitory. Two positive backward limits in such residues would
+therefore contradict equality in the limiting average on at
+least one of them. Only an opposite pair can occur. On that
+pair the capped arithmetic average is the average itself.
+The contraction just used gives constancy through the last date.
+Substitution gives exactly the stated $y$ values.
+
+If the window assertion failed, we could take parameters tending
+to zero and violating windows with preceding lengths tending to
+infinity. All $v$ values are bounded and the scalar equation
+bounds $y$ uniformly for the fixed list. Translating each window
+to end at zero and taking a diagonal subsequence gives a limiting
+history of the kind just analyzed, a contradiction.
+\end{proof}
+
+The margin and a sufficient smallness bound can be found
+effectively. Use the limiting equations in the proof of
+\cref{lem:window} with errors of at most $1/h$ in $y$ and the
+clipped $v$ and with $h$ extra dates before the window. Start
+with arbitrary preceding $v$ in $[0,1]$. For each integer $h$
+the assertion that every such history is within $\tau_0$ of
+one of the stated patterns is a sentence of rational linear
+arithmetic. One can split into the finitely many affine branches
+and eliminate variables by projection, also allowing strict
+inequalities. The same compactness proof gives success for all
+large $h$. The errors due to nonzero parameters in the limiting
+equations are bounded by
+$4\delta+(C_*+13n_*)\lambda+4\kappa$ using
+\eqref{eq:phitable}, \eqref{eq:smallmessages} and clipping.
+Use a successful $h$ for both caps and decrease the parameters
+to meet this bound.
+
+\subsubsection{Exact silence and the sign of a message}
+
+A passive action in a responsive $\Dblk$ interval can occur
+only where $y$ reaches the first such interval up to the width
+error. This is above $8.1$ for small parameters. By
+\cref{lem:window}, any such source in a window must be at a
+slot of its indicated pair with the corresponding marker level
+greater than $0.14$. Indeed the blanks have limiting value at
+most 8, and $8.75g_1(0.14)<6.2$. The same assertion applies to
+any nonzero nominal $z_j(y)$. A date with $v_t\ge0.001$ is a
+marker of that pair. By \eqref{eq:lags} the only possible
+$\Dblk$ effect into this date is from its own $\fir$ and has
+nonnegative sign in $y$. In particular
+\begin{equation}\label{eq:back}
+          v_t\le\max_{1\le i\le m}v_{t-iL}+2\delta+2\kappa
+                  \qquad(v_t\ge0.001).
+\end{equation}
+We need the sign conclusion also at dates of much smaller activity.
+
+\begin{lemma}\label{lem:silence}
+Choose $\lambda$ sufficiently small, then $\kappa$ sufficiently
+small depending on $\lambda$, then $\delta$ sufficiently small
+depending on both. In a regular stretch after a fixed margin the
+following statements hold.
+\begin{claims}
+\item If the last $2p+2$ dates contain a value $v\ge0.02$,
+every activation outside its opposite pair is exactly zero
+over these dates.
+\item At any date with $v_t>0$, every effect of a passive
+$\Dblk$ action that can change the prefix count at that date
+has nonnegative sign, and can only be the aligned $\fir$
+effect. In particular, at all dates,
+\begin{equation}\label{eq:upper}
+        v_t\le\cl{-A+\alpha\sum_{i=1}^m v_{t-iL}+|e_t|}.
+\end{equation}
+The sign statement holds for nominal effects and for individual
+bit changes under the coupling of \cref{con:words}.
+\end{claims}
+\end{lemma}
+
+\begin{proof}
+\partproof{1} First suppose a particular marker has $v\ge0.01$
+at every one of its samples in a sufficiently long stretch.
+On interior windows containing these samples the approximating
+pair is fixed. Consider a date outside the pair with the needed
+memory inside the stretch. At a strongly inhibited residue
+relative to this marker the total contribution to $y$ from it
+is at least $4(0.009)$ by \eqref{eq:phitable}. Choose
+$C_*\lambda<0.005$. On a weakly inhibited slot the contribution
+is at least $0.009\eta$. If the other marker has approximating
+level at least $0.01$, its strong contribution again suffices.
+Otherwise no responsive source is possible from its slots.
+From slots of the first marker the only possible effects into
+this weak slot are the positive cross edges to $\cnf$.
+This last sign is where the distinction between ordinary and
+cross lags is needed.
+
+Take $2\delta+2\kappa<0.001\eta$. In either case
+\[
+       v_t\le\left(\max_{1\le i\le m}v_{t-iL}-0.005\eta\right)_+
+\]
+on each residue outside the pair. Its running maximum decreases
+to zero within $m(\lceil1000/\eta\rceil+1)$ samples. Thus it
+suffices to have the specified marker present for
+\[
+          H_* = 10R_0+mL(\lceil1000/\eta\rceil+10)
+\]
+dates to ensure silence in the final $2p+2$ dates.
+
+We now obtain this preceding stretch from one large value.
+By \cref{lem:window}, the latest sample of its residue up to
+the end of the window exceeds $0.019$. Starting there, follow a
+maximizing parent in \eqref{eq:back} backwards until at least
+$H_*+2R_0$ dates have been covered. Require
+\begin{equation}\label{eq:backsizes}
+        (H_*+5R_0)(2\delta+2\kappa)<0.001 .
+\end{equation}
+Every parent exceeds $0.018$. Gaps are at most $mL$, so
+\cref{lem:window} gives values above $0.01$ at all intervening
+samples of the same residue. The initial margin can include
+this whole preceding history. This proves the required silence.
+
+\partproof{2} If there is any possibly responsive source in
+the preceding $p$ dates, the window description implies a
+marker value above $0.13$ in the last $2p+2$ dates. By part (1)
+a positive $v_t$ must be on that pair. The slot property then
+allows only the aligned $\fir$ effect. Its slope in
+\eqref{eq:psitable} is nonnegative and by the coupling
+each changed bit can only increase the prefix count. With no responsive
+source the assertion is immediate. All $\Cblk$ contributions
+outside the selected residue are nonnegative in $y$. This
+proves \eqref{eq:upper} at positive values, and at zero it
+holds automatically.
+\end{proof}
+
+
+\subsubsection{Ascent, clearance and the first crossing}\label{sec:ascent}
+
+We collect the consequences for smaller errors. Call a time
+interval \emph{ordinary} for a marker if at its sample dates
+$|e_t|\le\delta/40$ and $|c_t-1|\le\delta/100$, in addition
+to regularity. We use the word for small errors at \emph{all}
+residues when no marker is indicated. Write
+$M=\max_{1\le j\le m}v_{t-jL}$ and
+$m'=\min_{1\le j\le m}v_{t-jL}$. For
+$|\beta|\le\delta/20$ the bounds
+\begin{align}
+   (1+2\delta)M-A+\delta/40&\le M-\delta/10
+                              &&(M\le0.4),\label{eq:driftdown}\\
+   (1+2\delta)m'-A-\delta/40&\ge m'+\delta/10
+                              &&(m'\ge0.62)                 \label{eq:driftup}
+\end{align}
+follow by substitution. The slightly extended range of $\beta$
+will also be used for a reflected one-residue process.
+
+If the latest value is at most $0.36$, the recent maximum is
+below $0.4$ by \cref{lem:window}. Under \eqref{eq:upper} and
+ordinary errors, \eqref{eq:driftdown} gives $m$ successive
+zero counts within a bounded number of samples and then keeps
+them zero. For an isolated marker governed by
+\eqref{eq:marker} without a firing effect, a latest value at
+least $0.64$ gives recent minimum above $0.62$. Under ordinary
+errors the minimum increases by at least $\delta/10$ every
+$m$ samples up to $1-\delta/100$. Once $m'\ge1-\delta/100$,
+the preclip satisfies
+$-y_t\ge m'+\delta/10\ge1-\delta/100+\delta/10>1+\delta/100\ge c_t$
+by \eqref{eq:driftup}. Hence $u_t=c_t$ and
+$v_t\ge1-\delta/100$. This gives a full string in another $m$
+samples and retains it. If $\alm$
+reaches 1 while the marker stays above $0.35$,
+its preceding $2m$ samples give $H_n=1$, by
+\cref{lem:window}. Hence $\alm$ stays 1 and $\fir$ reaches 1.
+For sufficiently small $\delta/\lambda$ the upper bound in
+\eqref{eq:marker} becomes
+\begin{equation}\label{eq:clear}
+                    v_t\le [M-\lambda/8]
+\end{equation}
+under ordinary errors. Within bounded time the marker falls
+to $0.35$ or below. Equation \eqref{eq:driftdown} completes
+clearance irrespective of any subsequent loss of power.
+
+In the population an upward crossing means that the activated
+count in $\Cblk$ is at least $0.65$ of its actual positive
+capacity. For a downward crossing use at most $0.35$ of that
+capacity, also required positive. We fix $\kappa$ so small that
+a first upward crossing from below has all recent values between
+$0.63$ and $0.67$, using \cref{lem:window} also at the preceding
+sample. These bounds persist for at least $p+3$ further raw
+dates on regularity. Analogous bounds about $0.35$ hold on the
+first descent. We may and do impose \eqref{eq:nominalerror} with
+$\kappa_0=2\kappa$, and $2\kappa<\lambda/10^4$. Thus a strictly
+negative nominal preclip below $-0.01$ means no action change
+in the associated responsive interval even with actual width
+errors.
+
+\paragraph{Ascent from silence.}\label{par:quiet}
+We rule out a premature $\fir$ term in the comparison with
+the isolated marker. Begin with a regular
+history with no $\Cblk$ activation and all responsive intervals
+unused for more than the fixed margins. Before the first upward
+crossing on any residue, no aligned gate other than $\inp$ can
+become positive. Indeed at a possible responsive slot the
+associated marker is above $0.13$ in the window description,
+so part (1) of \cref{lem:silence} applies over the required
+memory. In \eqref{eq:slots} the shift $-d_j(1-H_n)$ is
+nonpositive and the compensation from $\inp$ is nonpositive.
+Even without this compensation, the negative bias has magnitude
+at least $1/2$ before the small errors. At $\extg$ we use
+$12g_2(0.70)=7.5<9-1/2$. All ordinary inputs apart from
+$\inp$ are zero at a first attempted activation. To justify
+the last assertion when the visible pair changes with time,
+an incoming effect at such a slot must have come from the
+intended slot of the same pair by \eqref{eq:lags}. The
+preceding window of that source still contains the same marker
+above $0.13$ since the lag is at most $p$. Thus a nonzero
+ordinary predecessor would be an earlier aligned activation.
+This argument gives strict negative margins and applies also
+to actual uses of the intervals. A signal sent from an
+unintended slot can affect only a blank.
+
+\paragraph{Ascent opposite a persistent marker.}\label{par:opposite}
+Start with one persistent marker with full $\ppp,\lat_+,\zgate$ and zero $\lat_-,\cnf,\alm,\fir$.
+As long as this marker stays above the downward threshold and
+its opposite has not crossed upward, the same proof applies
+to the opposite. Its $\cnf$ can receive an input of 8 from
+the old power but has bias 14 and no power of its own. On the
+old side the strict margins in \eqref{eq:control} and
+\eqref{eq:latches} persist, since the opposite power is zero.
+Thus both $\fir$ terms are exactly absent until the first
+crossing. The argument also covers the $p+3$ dates just
+after an upward crossing on the rising side, while its
+values are below $0.70$.
+
+\subsubsection{One adjacent interchange}
+
+We can now identify a feasible alternative without analyzing any
+rare events. In \eqref{eq:blocks} interchange $C_2$ and the
+first low state $\ell$ of \cref{con:words}. The order within
+$\Cblk$ remains unchanged. The amount activated in this block is
+still a prefix and the passive amount of $\Dblk$ is still
+determined by $y$. Thus \eqref{eq:delay} holds on a mean
+trajectory with $v$ the actual activated $\Cblk$ mass divided
+by $\varepsilon$, although \eqref{eq:reading} for $u$ now
+requires modification.
+
+\begin{proposition}\label{prop:swap}
+For the parameters chosen in \cref{lem:silence}, the modified
+order reaches $\pi$ from every mean state in a common finite
+time. It satisfies \eqref{eq:adjacent} uniformly in
+\eqref{eq:budget}.
+\end{proposition}
+
+\begin{proof}
+After the initial memory has expired,
+\eqref{eq:neg}, \eqref{eq:phitable} and
+\eqref{eq:smallmessages} give
+\[
+              y_t\ge A-(1+2\delta)-C_*\lambda>-1.1 .
+\]
+State $\ell$ has mass at least $2\varepsilon$. Thus $C_2$
+cannot be reached by the cutoff and $v_t=[-y_t]_{1/5}$.
+Apply \cref{lem:silence} with this cap. Each residue clears by
+\eqref{eq:upper} and \eqref{eq:driftdown} in a common finite
+time, since $M\le1/5$. After $p$ more dates,
+$|y_t-A|\le C_*\lambda$, so no responsive $\Dblk$ action can
+be used. From then on all controllers use reference transitions,
+and $Q^{p+1}$ takes the state to $\pi$.
+
+By \eqref{eq:innovation} and uniform Lipschitz continuity
+the probability of missing a fixed neighborhood of $\pi$
+after this many steps is exponentially small.
+The modified order has zero slack near $\pi$ by the strict split.
+Apply the bound over the final common number of steps before
+each date. Bounded slack gives the upper bound in
+\eqref{eq:adjacent}.
+
+Conversely fix any high state with positive index. At each date
+after the first the conditional probability that all arms are
+there is at least $p_{\min}^N$, where $p_{\min}$ is the least
+transition probability of one arm. On this event a fraction
+$1-q$ must be passive with positive slack. Summing
+\eqref{eq:bellman} for any policy and using bounded bias
+gives the exponential lower bound in \eqref{eq:adjacent}.
+\end{proof}

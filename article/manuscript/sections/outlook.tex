@@ -1,0 +1,59 @@
+\section{Implications for priority decisions}\label{sec:outlook}
+
+An operator who knows the arm and the quota can compute
+the order and evaluate it at any fixed size for rational data
+and a rational initial law. Under the assumptions of
+\cref{sec:actions}, if the chain recurrent set of the mean
+map $F_q$ is finite, either strict comparison at a rational
+budget can also be certified whenever it holds. In particular, observing
+two basins of attraction need not settle which policy to
+use. The three-state calculation in \cref{sec:three}
+gives budgets with the same split state and the same
+local dynamics at the fixed point. At one budget the index
+policy is exponentially accurate. At another it loses
+a positive amount per arm in the limit.
+
+At a tie the question is how likely a rare excursion is
+to end at the costly orbit. In \cref{thm:range} this
+probability can depend on the population size in ways
+that preclude a general decision algorithm. On $J$ the
+permanent interchange swaps $C_2$ and $\ell$. Policy
+$\mathrm B$ instead swaps $D_0$ and $C_1$ on visits to
+$\Trig$. By \eqref{eq:crit} and \eqref{eq:drop} its gain
+per intervention is asymptotic to $(\cH-\bar c)\Tret$.
+On $I_*$ it recovers asymptotically the entire gap even
+though it acts exponentially less often than binomial
+shortages occur.
+
+The scale of the construction limits its direct use.
+In \eqref{eq:gains}, $r_*\ge8$ implies $S\ge2^{144}$.
+By the copy rule following \eqref{eq:latches}, even one
+latch uses more than $4S$ copies. Each needs a separate
+controller state (\cref{sec:calendar}), so this latch alone
+requires more than $2^{146}$ states. The intervals encoding
+different behaviors can also be very narrow.
+
+The supplementary calculations check all 150 feasible
+state and allocation pairs in the three-state example
+at $N=7$, $K=3$. The tests in \texttt{supplement/README.md}
+also cover a reduced arm with 1,967 states and $(m,L,p)=(5,2,20)$,
+reflection of finite arrays, selected routing and arithmetic
+operations, and an eight-age covariance calculation. The
+intervention check bounds the scalar deficit for the first
+$2m$ primary samples under the pulse \eqref{eq:kick}, with $m=1000$.
+\Cref{app:updates,app:orbits,app:waits,app:test,sec:calibration,app:cost}
+give estimates for the full arm without enumerating its
+state space.
+
+The impossibility result leaves open a classification of
+ties for small state spaces or under further restrictions
+on excursion paths. The general stationary comparison requires finite
+chain recurrence and positive transition probabilities.
+Without those two hypotheses, \cref{lem:match} still
+gives a necessary and sufficient condition under the
+single-arm assumptions of \cref{sec:generaltest}. It retains
+a limit over population sizes.
+The sharp recovery law measures dates on which the
+allocation changes. Finding the corresponding law with
+a separate cap on how many arms can be reassigned on
+each date is open.

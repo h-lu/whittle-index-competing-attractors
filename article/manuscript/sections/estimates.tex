@@ -1,0 +1,263 @@
+\section{Finite certificates and passage estimates}\label{sec:estimates}
+
+The tree comparison in \cref{sec:actions} uses three
+computations from the primitive data. We give the search
+for recurrent sites, the probability bound for a single
+transition and the bounds for a path of unprescribed length.
+
+\subsection{How to recognize a complete list of sites}
+
+A candidate list can be obtained from an iterate, but
+solving one periodicity equation alone need not find all
+chain recurrent points.
+
+\begin{proof}[Proof of \cref{prop:cert}]
+Each chain recurrent point lies on a complete trajectory
+of chain recurrent points. Indeed repeat its approximating
+lists in both directions and take a diagonal limit centered
+at the point. If the set is finite, $F_q$ therefore permutes
+it. Every trajectory then approaches the finite set by
+compactness, and the nearest sites eventually follow the
+permutation by continuity and separation.
+
+For each positive integer $k$ solve $F_q^k(x)=x$ on the
+finitely many rational affine branches. Retain the lists
+of nonempty finite solution sets, which have rational sites
+by linear elimination. A complete list will occur when the
+chain recurrent set is finite, by taking a common multiple
+of the periods. We describe two tests to recognize a complete
+finite list.
+
+Around the listed sites $a$ take disjoint closed balls of a
+small common rational radius $r$, interior to the simplex.
+Indeed every coordinate of $F_q(x)$ is at least
+$p_{\min}$ and all listed sites are periodic. Require that
+an image of a point in the ball at $a$ can meet the union
+of the balls only in the ball at $F_q(a)$. Also require
+\[
+       F_q(a+v)=F_q(a)+U_a(v)
+\]
+throughout each ball, with $U_a$ positively homogeneous.
+Such radii are available by continuity and \eqref{eq:priority}.
+Indeed nonzero prefix differences keep their sign when $r$
+is small, and any prefix difference zero at $a$ changes
+linearly in $v$. For the second requirement one need only check that each
+prefix difference nonzero at the center keeps its sign.
+Both tests use rational linear inequalities. We now check the list.
+
+\prstep{1}{Enclosure by the balls}
+Certify that every chain recurrent point is in the union
+of the open balls. For a finite rational mesh of covering
+radius $d$ draw an arrow from $x$ to $y$ when
+$\|y-F_q(x)\|_{\TV}\le(2+C)d$, using a rational Lipschitz
+constant $C$ in total variation. Require that no directed
+closed walk of positive length visits a vertex at distance
+at least $r-d$ from the list. Rounding a circular list of
+error at most $d$ proves sufficiency. If the enclosure holds,
+then a sufficiently fine mesh passes the test. Otherwise
+closed walks along meshes with $d\downarrow0$ would yield
+a chain recurrent point outside the open balls.
+
+\prstep{2}{Exclusion of other motions in the balls}
+For some integer $l$ require that every exact trajectory
+in the closed balls from time $-l$ to $l$ has its central
+point at distance less than $r/2$ from the list. This is
+a finite test by linear elimination on the branches.
+If both certificates hold, consider a complete trajectory
+of chain recurrent points. Write it as $a_t+v_t$ using the
+centers, which follow the permutation. If
+$s=\sup_t\|v_t\|_{\TV}>0$, the sequence
+$a_t+(r/s)v_t$ is an exact trajectory in the closed balls
+by homogeneity. Some point has displacement greater than
+$r/2$, a contradiction. Hence the list is complete.
+
+Conversely, for a complete finite list, failure for every
+$l$ gives a complete trajectory in the closed balls with
+central displacement at least $r/2$ by a diagonal limit.
+Its accumulation points in both directions are listed
+sites. The trajectory thus approaches the same periodic
+orbit in both directions, in the phases prescribed by the
+centers. Its central point is chain recurrent, since one
+can join the two ends of a long segment through the exact
+periodic orbit with arbitrarily small errors. This is a
+contradiction. Fix an enumeration of positive rational radii
+and a computable sequence of rational meshes with covering
+radii tending to zero. In round $s$ test all $k,l\le s$
+with the first $s$ radii and meshes. Each round is finite. Stopping at the first simultaneous success therefore
+gives exactly the claimed termination condition.
+\end{proof}
+
+\subsection{Rounding one transition}
+
+Minimizing over real tables in \eqref{eq:action} gives
+the rate for an exact count because both margins can be
+preserved in rounding.
+
+\begin{proof}[Proof of \cref{lem:onestep}]
+Use the table $t_{ia,j}=z_i^a v_i^a(j)$ with row totals
+$z_i^a$ and column totals $y_j$. With $s(u)=u\log u$
+and $s(0)=0$, the objective in \eqref{eq:action} equals
+\begin{equation}\label{eq:tableentropy}
+       \sum_{ia,j}s(t_{ia,j})-\sum_{ia}s(z_i^a)
+                       -\sum_{ia,j}t_{ia,j}\log P_i^a(j),
+\end{equation}
+which is continuous with a computable square-root
+modulus in the entries and margins by $|s'(u)|\le3/\sqrt u$
+on $(0,1]$. Grouping the entries by destination in the log-sum
+inequality gives $I_q(x,y)\ge D_{\rm KL}(y\Vert F_q(x))$.
+Grouping again according to the sign of $y_j-F_q(x)_j$
+gives \eqref{eq:discrepancy} by the second derivative
+bound 4 for binary relative entropy. At the mean use
+$v_i^a=P_i^a$. With positive transitions we can rematch
+a table to new margins at total variation cost at most
+the sum of the two changes. Couple each old index to
+the new one retaining common mass, and apply both
+conditional replacements to a draw from the table.
+This proves the modulus using \eqref{eq:priority}.
+
+For a feasible grid step multiply a minimizing table by
+$N$. There is an integer table with each entry rounded
+to its floor or ceiling and both margins unchanged.
+Indeed in the bipartite graph of fractional entries
+each nonisolated vertex has degree at least two, by the
+integer margins. Along a cycle add and subtract the same
+amount alternately until an entry becomes integral, and
+repeat. The change of normalized
+entries in sum is at most $2|\mathcal X|^2/N$. Since
+$|s(u)-s(v)|\le d'(2+\log(1/d'))$ for $d'=|u-v|>0$,
+the change in \eqref{eq:tableentropy} is $O(\log(N+1)/N)$.
+For each row the log of its multinomial probability
+differs from $-N$ times its entropy contribution by at
+most a computable multiple of $\log(N+1)$. This follows
+by bounding $\log n!$ between the integrals of $\log t$
+from 1 to $n$ and from 1 to $n+1$, treating zero separately.
+Use the rounded table for a lower probability bound and
+sum over at most $(N+1)^{2|\mathcal X|^2}$ integer tables
+for an upper bound. This proves \eqref{eq:steplog}.
+\end{proof}
+
+\subsection{Controlling the number and length of path segments}
+
+We now allow the hitting time to range from a constant to
+a small exponential in the population size. Here $M$ is the
+one-step bound after \cref{def:action}.
+
+\begin{proof}[Proof of \cref{lem:boundedpaths}]
+We bound lengths, estimate the probabilities and control
+the effect of rounding the paths. Take $0<\eta<1$, decreasing the tolerance if necessary.
+
+\prstep{1}{Visits near the recurrent points}
+Let $m_*$ be the total number of sites. Take disjoint
+open balls about them of a common rational radius $r>0$.
+Any two points in the same ball can be joined at cost
+less than $\eta/(16m_*)$ for small $r$, by following one
+full period of the center with the two endpoints changed,
+using \cref{lem:onestep}. This includes periods of length
+one. All choices can be uniform by compactness and
+the specified affine list, since the sites are distinct.
+There are an integer $n_1$
+and a rational $u>0$ such that each path of $n_1$ steps
+with all vertices outside these balls has some step of
+discrepancy $\|y-F_q(x)\|_{\TV}>2u$. Otherwise by
+compactness there is a parameter and an infinite trajectory
+of its mean map outside all the balls, contradicting
+\cref{prop:cert}. Search for $n_1,u$ by rational linear
+inequalities using the closed complement and discrepancies
+at most $2u$. Take $\delta_0$ small enough that
+$\|F_{q_N}(x)-F_q(x)\|_{\TV}\le u$ for all $x$.
+By \eqref{eq:discrepancy} each such segment costs at
+least $2u^2$ under either quota.
+
+For any path, consider visits to the balls only at
+\emph{interior} times. Keep the segment to the first
+visit, omit the portion from that visit through the last
+visit to the same ball, and continue from this last
+visit. Repeat until the endpoint is reached. At most
+$m_*+1$ segments remain, each of positive length without
+interior visits. At each deletion
+use the short connection within a ball described above.
+If the two visits coincide no deletion is necessary. With endpoints fixed,
+including when $x=y$, the action is at most the sum on
+the retained segments plus $\eta/8$.
+
+For the infimum defining $D_q$, consider paths of action
+at most $M+1$. Every retained segment has bounded length
+by counting disjoint blocks of $n_1$ steps among its
+interior vertices. For example, each retained length is at
+most $2+n_1(1+(M+1)/(2u^2))$, and at most $m_*$
+connections of length at most $m_*$ are needed. Thus
+we obtain a computable $n_0$ such that restricting \eqref{eq:quasi}
+to lengths at most $n_0$ increases it by at most $\eta/8$.
+This holds also for a return to the starting point because
+we retained both the first and last steps, or the single
+step for a path of length one.
+
+\prstep{2}{A union bound over retained segments}
+By \eqref{eq:innovation} the chance that a specified block
+of $n_1$ steps stays outside all the balls, conditionally
+on its initial history, is at most $\exp(-cN)$ for some
+effective $c>0$ and all sufficiently large $N$. Choose
+$\gamma\le1$ with $2(m_*+1)\gamma<\eta/4$. Iterating
+the block bound and taking a union over at most $H_N$
+starting dates shows that, except with probability
+$\exp(-(M+1)N)$ or less, every segment without interior
+visits has length at most a fixed computable $n_2$.
+For example use enough consecutive interior blocks that
+their number times $c$ exceeds $M+3$.
+
+On the remaining paths ending at $y$ by $H_N$, enumerate
+the times and grid trajectories of all retained segments.
+There are at most
+\[
+        C(H_N+1)^{2(m_*+1)}(N+1)^{|\mathcal X|(n_2+1)(m_*+1)}
+\]
+choices, with computable $C$. Restrict to choices with
+the required endpoints, joins and order. For each, the
+probability is at most the product of the retained transition
+probabilities by the Markov property. The time intervals
+have disjoint sets of steps and we may drop any restrictions
+in the gaps. By Step 1 the retained
+action at $q$ is at least $D_q(x,y)-\eta/8$. At $q_N$
+it is at least $D_q(x,y)-\eta/4$ by
+\cref{lem:onestep} for small enough $\delta_0$, since
+the total number of retained steps is bounded. Thus \eqref{eq:steplog}
+gives the last bound of \eqref{eq:shortpath}. All size
+thresholds here follow from the fixed constants and bounds
+on $\log(N+1)/N$.
+
+\prstep{3}{The fixed-length lower bound and computability}
+For grid endpoints round the intermediate points of a
+bounded minimizing path at $q$ to within $|\mathcal X|/N$.
+The change in total action including the change to $q_N$
+is at most
+\[
+     n_0\,\Omega\big(2|\mathcal X|/N+|q_N-q|\big)
+\]
+with the modulus in \cref{lem:onestep}. Using
+\eqref{eq:steplog} on this single path gives the lower
+bound in \eqref{eq:shortpath} for large $N$ and small
+$\delta_0$.
+
+For rational margins the minimum of \eqref{eq:tableentropy}
+is computable by rational nets on the transportation
+polytope. For example, subdivide convex combinations of
+its rational vertices and use the entrywise modulus in
+\cref{lem:onestep}. For bounded lengths minimize sums of
+one-step costs on rational nets of the intermediate
+simplexes, using $\Omega$ again. The resulting bounded
+minima are computable with a joint modulus also for
+changes of the budget and endpoints. Step 1 gives a
+uniform computable approximation to $D_q$ by such
+minima, proving the claimed joint continuity and
+computability.
+
+At the same quota, changing only the first or last
+point in any path costs at most $\Omega$ of the change,
+regardless of the length. Under mean motion every
+starting point approaches an orbit, by \cref{prop:cert}.
+Changing the end of a long mean path to a nearby site
+therefore proves $\min_i D_q(x,E_i)=0$. Sites on an orbit
+communicate at zero cost. Changing a terminal site to its
+grid representative proves the first estimate in
+\eqref{eq:anchored}.
+\end{proof}

@@ -1,0 +1,306 @@
+\section{From a stationary loss formula to the decision problem}
+\label{sec:transfer}
+
+At a tie both the optimal fixed point and a costly cycle
+can have stationary probabilities of order $\exp(-o(N))$
+in small neighborhoods. We shall prescribe their relative
+weights on different population scales by choosing the budget.
+We first describe how a budget specifies a sequence of
+targets. Moving slowly between targets will allow for
+random variation in the date at which the population
+selects an orbit.
+
+\subsection{Rational targets and budget intervals}
+
+Enumerate finite binary descriptions of tape programs with
+an output tape in order of length and then lexicographically,
+starting with the empty description at $e=1$. Each program
+receives its own index $e$ as input. The descriptions are
+transition tables as in \cref{sec:machine}, with at most one
+output bit per step. Invalid descriptions do nothing. A
+program ignoring its input can be assigned arbitrarily large
+indices by adding unreachable instructions.
+
+Use a self-delimiting binary representation of rational targets
+in $[0,1]$. For example, encode the numerator followed by the
+positive denominator, with each binary string preceded by
+its length in unary and a zero delimiter. Check that the
+numerator does not exceed the denominator. We retain completed targets in order. We stop
+parsing at the first malformed word. A simulation for a given finite
+number of steps always specifies a finite list.
+
+\begin{construction}\label{con:queue}
+Start with $h_0(e)=0$. At step $s\ge1$ append any newly completed
+targets from the first $s$ steps of program $e$ to a queue. If
+the queue is empty set $h_s(e)=h_{s-1}(e)$. Otherwise, with $v$
+the first target, put
+\begin{equation}\label{eq:queue}
+ h_s(e)=h_{s-1}(e)+
+        \sgn(v-h_{s-1}(e))\min\{1/s,\abs{v-h_{s-1}(e)}\}.
+\end{equation}
+Remove this target on equality $h_s(e)=v$. Also set $h_s(0)=0$
+at all steps.
+\end{construction}
+
+Every completed target reaches the head of the queue and is
+attained in finite time. This follows by induction, since a
+remaining positive distance decreases by $1/s$ until the last
+step and $\sum_s1/s=\infty$. For an infinite target sequence
+the lower and upper limits of $h_s(e)$ equal those of the targets.
+Indeed the motion between two targets is monotone, including
+possible waits. Moreover
+\begin{equation}\label{eq:speed}
+  |h_{s+1}(e)-h_s(e)|\le 1/(s+1)
+\end{equation}
+even for a program that stops emitting targets. Thus the set of
+subsequential limits is the entire interval between the two
+extremes.
+
+We assign the program numbers to open intervals with irrational
+endpoints. The program number is then locally constant at every
+rational input in the allowed range. Put
+\[
+ b_e=2^{-1/2}-2^{-e-4}\quad(e\ge0),\qquad
+ B_{\xi}=\{b_e:e\ge0\}\cup\{2^{-1/2}\}.
+\]
+For $\xi\in[3/5,4/5]\setminus B_{\xi}$ define
+\begin{equation}\label{eq:coding}
+ e(\xi)=e\quad\text{if } b_{e-1}<\xi<b_e\ (e\ge1),\qquad
+ e(\xi)=0\quad\text{otherwise}.
+\end{equation}
+For rational $\xi$ this function is computable by comparison with
+the limit and successive endpoints. For each $e\ge1$ we can find
+a closed rational interval of positive length strictly between
+$b_{e-1}$ and $b_e$ by rational approximation. The rescaling
+$\xi=\xi(q)$ below is affine with rational coefficients.
+
+\subsection{The formula to be proved}
+
+Let $Z=(Z_0,Z_1)$ be a centered Gaussian with positive definite
+rational covariance matrix $\Sigma$. For a positive integer $L$
+define
+\begin{equation}\label{eq:profile}
+ \Phi(u)=\Prob\{u|Z_1|>(1-u)|Z_0|\},\qquad
+ f(u)=\frac{(L+1)\Phi(u)}{1+L\Phi(u)},\qquad 0\le u\le1 .
+\end{equation}
+Both functions are strictly increasing homeomorphisms of $[0,1]$
+onto itself. In fact, writing
+$d_0=\Sigma_{10}/\Sigma_{00}$ and
+$d_1=\sqrt{\det\Sigma}/\Sigma_{00}>0$, the ratio $Z_1/Z_0$
+has the law of $d_0+d_1 C$, where $C$ is standard Cauchy.
+This follows by representing the residual as an independent
+normal and using polar coordinates for the two standard normals.
+The density of the ratio is positive everywhere. In particular
+the functions in \eqref{eq:profile} can be evaluated effectively
+to any prescribed accuracy at rational arguments by the
+arctangent formula for the Cauchy distribution. Their inverses
+can also be approximated effectively. At an interior target one
+can enumerate pairs of rational arguments at the desired distance
+or closer, refining all function values until a strict bracket
+is found. Endpoints are known.
+
+The stage used at size $N$ is
+\begin{equation}\label{eq:stage}
+                s_N=\left\lfloor\sqrt{\log_2\log_2 N}\right\rfloor
+                     \qquad(N\ge4).
+\end{equation}
+We construct one arm and a closed budget interval $J$.
+One adjacent pair serves for the permanent interchange
+in \eqref{eq:adjacent} throughout $J$ (\cref{prop:swap}).
+We also specify the budget scale $\xi$, the period $L$ of
+the costly orbit and the covariance $\Sigma$. The function $\Phi$
+describes selection of that orbit after a large excursion
+from the fixed point.
+
+\begin{theorem}\label{thm:transfer}
+One can construct a finite strictly indexable arm with positive
+rational transition probabilities, bounded rational rewards
+and distinct indices, a closed interval $J\subset(0,1)$, a
+rational increasing affine bijection
+$\xi:J\to[3/5,4/5]$, an integer $L$ and a matrix $\Sigma$ as in
+\eqref{eq:profile}, all effectively, with the following properties.
+\begin{claims}
+\item For all real $q\in J$ the relaxation has a unique optimal
+occupation measure with the same state marginal $\pi$ and value
+$V$. The only fixed point of $F_q$ is $\pi$, and it splits
+one state strictly. A common iterate is
+constant near $\pi$, and the one-step count kernel there is the
+same for all admissible $K$ at a given $N$. A second attracting
+orbit $\Horb_q$ has period $L$. The chain recurrent set is finite
+and equals $\{x:F_q^L(x)=x\}$. Every trajectory approaches a
+periodic trajectory. The list of periods, sites, allocations and
+rewards can be computed exactly for rational $q$.
+\item The same adjacent transposition satisfies \eqref{eq:adjacent}
+on all of $J$.
+\item Uniformly for $K/N$ in any compact subset of
+$J\setminus\xi^{-1}(B_{\xi})$,
+\begin{equation}\label{eq:transfer}
+         \gap=f\big(h_{s_N}(e(\xi(K/N)))\big)+o(1).
+\end{equation}
+\item For some $C'>0$ and all sufficiently large $N$, the
+two bounds on $\gap$ in \eqref{eq:recover} hold on all of
+$J$, including without a separation from $\xi^{-1}(B_{\xi})$.
+\end{claims}
+\end{theorem}
+
+We can choose the budgets for \cref{thm:range,thm:decision}
+so that the local behavior of every periodic point is fixed.
+\begin{proposition}\label{prop:local}
+For the arm in \cref{thm:transfer} there is an effectively obtainable
+closed rational interval $I_*$ in the interior of $J$ with
+$q_\circ=\xi^{-1}(2^{-1/2})$ in its interior such that the
+following holds. For real $q\in I_*$ the chain recurrent
+points are distinct rational affine functions $x_j(q)$ of
+$q$, with a fixed permutation $\iota$ of their indices.
+For every sufficiently small zero-sum $v$,
+\begin{align}
+ F_q(x_j(q)+v)&=x_{\iota(j)}(q)+U_j(v),\nonumber\\
+ z(x_j(q)+v,q)&=z(x_j(q),q)+W_j(v), \label{eq:local}
+\end{align}
+where $U_j,W_j$ are independent of $q$, vanish at zero and
+are piecewise linear. The radius can be taken common to all
+$j,q$.
+\end{proposition}
+
+\begin{proof}
+The solution set of $F_q^L(x)=x$ in $\Delta\times J$ is
+a finite union of rational polytopes. Each polytope has at
+most one point in any fiber over $q$ since that fiber is
+convex and finite. A nonempty polytope is thus a point or
+the graph of a rational affine function on a rational
+interval. Subdivide the parameter interval at all endpoints
+and at all isolated coincidences of graphs. These cuts are
+rational. In each remaining open interval, identify graphs
+that agree. The action of $F_q$ on their sites is a fixed
+permutation by continuity and $F_q^L(x)=x$.
+
+On each graph further split at the isolated zeros of
+$q-\sum_{i\le k}x_{j,i}(q)$ for every prefix $k$. The cuts
+are again rational. Since $q_\circ$ is irrational we can
+take a rational closed neighborhood $I_*$ of $q_\circ$
+inside one remaining open interval. All nonzero prefix
+differences are then uniformly separated from zero and
+all state coordinates are uniformly positive by positivity
+of the columns. In \eqref{eq:priority}, a prefix difference
+identically zero changes by just $-\sum_{i\le k}v_i$.
+Thus the change in each allocation is independent of $q$
+for all small $v$, proving \eqref{eq:local}. The subdivisions
+and the choice of $I_*$ use finite rational calculations
+and comparison with a quadratic irrational.
+\end{proof}
+
+In particular, the reductions below use budgets at which
+there is no change in the local maps, even at points on
+more than one affine branch.
+
+\begin{proof}[Proof of \cref{thm:range} from \cref{thm:transfer}]
+Use $I_*$ of \cref{prop:local}. The assertion about the
+two minimizing orbits follows from \cref{cor:tie} below,
+proved from the same construction independently of the
+reduction. The split and finiteness assertions are verified
+in the proof of \cref{thm:transfer}\textup{(1)}.
+
+\partproof{1} Fix a
+rational $q\in I_*$. Since $\xi(q)$ is rational and $B_{\xi}$
+is closed with only irrational points, the same program number $e$
+applies in \eqref{eq:transfer} throughout a compact
+neighborhood of $q$ in $J$.
+For $K(N)/N\to q$ all sufficiently large sizes have
+their budget fraction in that neighborhood. All sufficiently large values of $s$ occur in
+\eqref{eq:stage} even on multiples of a fixed denominator,
+since the size interval for stage $s$ is
+$[2^{2^{s^2}},2^{2^{(s+1)^2}})$. Now use \eqref{eq:speed}
+and continuity of $f$.
+
+\partproof{2} The endpoints in part (1) are the lower and upper
+limits of a computable rational sequence obtained by approximating
+$f(h_s(e))$ within $1/s$. Conversely, given a program for $(a_j)$,
+form a program emitting rational approximations to $f^{-1}(a_j)$
+in $[0,1]$ within $1/j$ in succession. This uses only the fixed
+$L,\Sigma$. The new program ignores its input. Insert
+unreachable instructions until its index $e$ is large enough
+that $\xi^{-1}([b_{e-1},b_e])$ is inside $I_*$. This succeeds
+since the endpoints approach $q_\circ$. Choose a closed
+rational interval $I$ of positive length in the interior of
+this region. By
+\cref{con:queue}, monotonicity and continuity of $f$, and
+\eqref{eq:transfer}, the accumulation set for any such
+sequence of quotas is $[\liminf_j a_j,\limsup_j a_j]$. The error is uniform
+over the integer quotas at each size.
+
+\partproof{3} The inequality is \cref{thm:transfer}\textup{(2)}.
+
+\partproof{4} Use \cref{thm:transfer}\textup{(4)} for the
+bounds on $\gap$. Divide
+$0\le\Vopt-\Vr\le\ee^{-cN}$ by the lower bound on $\gap$.
+\end{proof}
+
+For example, there is a rational budget at which the limiting
+gap exists and is a noncomputable real number. To see this, let
+$H$ be the set of programs that halt on their own index and
+approximate $\sum_{i\in H}2\,4^{-i}$ from below by running the
+first $j$ programs for $j$ steps. The real determines each bit
+of $H$ by successive comparisons with a strict margin, since the
+tail after $i$ is at most $(2/3)4^{-i}$. Decidability of $H$
+would give the usual contradiction on running a program that
+halts exactly when the proposed decider says that its input
+does not halt on itself.
+
+\subsection{The three quantifiers}
+
+For membership in $\PiThree$ we compute $\Vw$ at each size
+as in \cref{sec:comparison}. The positive count kernel has
+a unique stationary law and the constant $V$ is rational
+and computable by \eqref{eq:lp}. By \cref{thm:transfer}\textup{(2)} the sequence
+$V-\Vw$ has the same subsequential limits as $\gap$, since
+even for $q$ at an endpoint of $I_*$ every $K(N)/N\to q$
+is eventually in $J$. In particular, vanishing can be tested
+by the predicate
+\begin{equation}\label{eq:pi}
+     \forall l\ge1\quad \exists n\quad \forall N\ge n
+                    \qquad V-\Vw\le 1/l .
+\end{equation}
+Here and below the size quantifier is restricted to admissible
+sizes for the specified rule. For convergence use the Cauchy
+test on every pair of sizes past $n$, encoding the pair by a
+single integer. This proves the upper bounds in
+\cref{thm:decision}.
+
+\begin{proof}[Proof of the lower bounds in \cref{thm:decision}]
+We use a common reduction for the two tests. Consider the predicate
+\begin{equation}\label{eq:predicate}
+                 \forall i\ \exists n\ \forall k\ D(e,i,n,k)
+\end{equation}
+from the definition of $\PiThree$. At stage $v$, for $i\le v$,
+compute the least $n\le v$ passing all tests $k\le v$, taking
+$v+1$ if none pass. For each $i$ whose estimate changes, including
+a first estimate, emit $1/(i+1)$. Then emit zero. All work in
+one stage is finite. For a fixed $i$ the estimate stabilizes
+precisely when a witness exists. The least witness eventually
+passes while all smaller candidates have been excluded. In the
+absence of a witness every bounded set of candidates is
+eventually excluded.
+
+\partproof{1} The emitted sequence tends to zero exactly when
+\eqref{eq:predicate} holds. Using \cref{thm:range}\textup{(2)}
+choose the midpoint of the resulting rational interval. The
+gap tends to zero in the first case. Otherwise its upper limit
+is positive.
+
+\partproof{2} On the negative branch the lower limit is also
+zero by the final emission at every stage. Since
+$\Vw=V-\gap+o(1)$, convergence of the reward distinguishes
+the same two cases. Both reductions work for every sequence of integer quotas
+whose fractions tend to the chosen midpoint. No bound on
+the size at which the fractions stay in the interval is needed.
+
+For the promise, instead emit zero until a specified computation
+halts and one forever after halting. Reversing zero and one gives
+a second reduction. A recognizer for either alternative, applied
+to the appropriate reduction, would recognize nonhalting.
+Running it alongside the original computation would then decide
+halting. Both alternatives in these reductions hold uniformly
+over the corresponding closed intervals.
+\end{proof}
+
+

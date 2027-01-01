@@ -1,0 +1,139 @@
+\subsection{Estimating the unavoidable loss}\label{sec:budgetcost}
+
+Here we establish the comparison with the binomial
+shortfall in \eqref{eq:bin}. We keep $q=K/N\in I_*$ and
+use the uniform estimates for both interchanges.
+
+\begin{proof}[Proof of \cref{thm:cap}]
+We first isolate a neighborhood in which service of the
+shortfall has only a small effect on the next distribution.
+Then we prove a lower bound by coupling with reference
+transitions and an upper bound by counting entrances to
+the complement of this neighborhood.
+
+\prstep{1}{A neighborhood extending across the cutoff}
+Let $r_q=(1+\varepsilon)(a-q)$ and set
+$\mathcal G_q=\{x:\|x-\pi\|_{\TV}\le r_q\}$.
+We take the ball $\Ap_0$ inside every $\mathcal G_q$.
+On $\mathcal G_q$, the mass above $D_0$ is less than $q$
+since $w_{D_0}>8$. A shortage
+$(q-h_+x)_+$ is at most $\varepsilon(a-q)$, less than the
+available mass in $C_1$ since $\pi(C_1)=\varepsilon/5$.
+The trigger ball is disjoint from $\mathcal G_q$ by its
+reading $4+A+O(C_*\lambda)$ at the center, taking its
+radius sufficiently small. Thus all three rankings used by
+$\mathrm W,\mathrm R,\mathrm B$ incur exactly the cost
+$\sigma_*(q-h_+x)_+$ on $\mathcal G_q$. Their mean updates
+differ from $Qx$ in total variation by at most $(q-h_+x)_+$.
+
+The common reset gives
+$\|Qx-\pi\|_{\TV}\le\rho\|x-\pi\|_{\TV}$. Consequently the
+reference mean and all three means on $\mathcal G_q$ have
+distance from $\pi$ at most
+\begin{equation}\label{eq:interior}
+       (\rho(1+\varepsilon)+\varepsilon)(a-q)
+                      \le(1-60\varepsilon)(a-q).
+\end{equation}
+Call a date clean if $M_t\in\mathcal G_q$ and $h_+M_t\ge q$.
+On clean dates the three rules have reference transitions
+and zero cost. From any state in $\mathcal G_q$, under any
+of these rules or the reference law, the next date is clean
+except with probability at most $\ee^{-cN}$ by
+\eqref{eq:interior} and \eqref{eq:innovation}. All positive
+constants in exponential bounds may be decreased below.
+
+Write $\Pi_N$ for the law of the empirical distribution of $N$
+independent draws from $\pi$. Under $\Pi_N$ the probability
+of a shortage has order $N^{-1/2}\ee^{-NI_{\rm cap}(q)}$,
+and $E_{N,K}$ has the order asserted in the theorem. Indeed
+$\Prob(X=K)$ has the former order by Stirling's formula and
+\[
+       \frac{\Prob(X=j-1)}{\Prob(X=j)}
+            =\frac{j(1-a)}{(N-j+1)a},\qquad j\le K .
+\]
+These ratios are bounded away from one on the lower side,
+and at $j=K$ also away from zero. Moreover
+\begin{equation}\label{eq:outside}
+  \Pi_N(\mathcal G_q^c)
+       \le 2^{|\mathcal X|}\exp(-2Nr_q^2)
+       \le\exp\{-N(I_{\rm cap}(q)+c)\}
+\end{equation}
+for all large $N$. The first inequality follows by applying
+Hoeffding's inequality to each subset of states. For the second,
+Taylor's formula gives
+\[
+ I_{\rm cap}(q)
+    \le 2(a-q)^2/(1-4\varepsilon^2\delta^2)<2r_q^2 ,
+\]
+with a uniform strict margin by \eqref{eq:params}.
+
+\prstep{2}{A lower bound for the loss $V-\Vopt$}
+Use an optimal stationary rule of \cref{lem:finite} in
+stationarity, and let $l=V-\Vopt$ denote its mean cost.
+A date at which some arm incurs positive slack has probability
+at most $Nl/c_{\min}$, where $c_{\min}>0$ is the smallest
+positive action slack at charge zero. Independently of the
+actual rule's future decisions, we can generate a reference
+process $Y_t$ of proportions from the same initial counts,
+using independent $Q$ transitions on the labeled arms.
+Couple the transitions up to the first decision incurring
+positive slack. This works since every zero-slack action
+has the reference law. At that decision and thereafter the
+reference process may use fresh draws.
+
+Put $j_0=p+2$. Both $Y_{j_0-1}$ and $Y_{j_0}$ have law
+$\Pi_N$ by \cref{lem:conv}. By \eqref{eq:outside},
+\[
+ \E\big[(q-h_+Y_{j_0})_+\ind_{\{Y_{j_0-1}\in\mathcal G_q\}}\big]
+                 \ge E_{N,K}-\exp\{-N(I_{\rm cap}(q)+c)\}.
+\]
+On paths with no earlier positive slack, this integrand times
+$\sigma_*$ is bounded by the actual cost at $j_0$, since any
+shortage requires serving arms below $D_0$. For a first such
+slack at any $t<j_0$, the conditional probability of a nonzero
+integrand, given the history and action through that decision,
+is at most $\ee^{-cN}$. Indeed at the last reference step
+either the predecessor is outside the ball or the shortage
+probability satisfies the bound from \eqref{eq:interior}.
+Hence
+\[
+    l\ge \sigma_*\left(E_{N,K}-\ee^{-N(I_{\rm cap}(q)+c)}
+                    -j_0\ee^{-cN}Nl/c_{\min}\right).
+\]
+This gives the desired relative lower bound.
+
+\prstep{3}{The two upper bounds}
+Fix either $\mathrm R$ or $\mathrm B$ and work in stationarity.
+The maximum mean time to reach $\mathcal G_q$ is at most
+$\exp(o(N))$ by \cref{prop:swap} and \eqref{eq:innovation}
+for $\mathrm R$, and by the proof of \cref{lem:trig} for
+$\mathrm B$. Let $u$ be the probability of a date that is
+not clean, $v_0$ the mass outside $\mathcal G_q$ and $j$
+the probability of a transition from inside to outside this ball.
+We have
+\begin{align*}
+ j&\le\Pi_N(\mathcal G_q^c)+(p+1)u\ee^{-cN},\\
+ u&\le\Pi_N(\mathcal G_q^c)+\Prob(X<K)
+                      +(p+1)u\ee^{-cN}+v_0 .
+\end{align*}
+Indeed, with $p+1$ preceding clean dates the terminal law
+restricted to such histories is dominated by $\Pi_N$, by
+running reference draws from the beginning of this stretch.
+If some preceding date in this stretch was not clean but
+the final predecessor lies in $\mathcal G_q$, use the
+conditional estimate after \eqref{eq:interior}. A predecessor
+outside contributes only to the second bound.
+
+By stationarity applied to the mean hitting time of
+$\mathcal G_q$, as in \cref{lem:trig},
+$v_0\le j\exp(o(N))$. Substitution and \eqref{eq:outside}
+give $u=O(\Prob(X<K))$ and $v_0\le\ee^{-N(I_{\rm cap}(q)+c')}$ for some $c'>0$.
+On the histories with $p+1$ preceding clean dates and
+terminal state in $\mathcal G_q$, the expected cost with
+the event indicator is at most $\sigma_* E_{N,K}$. All
+other contributions are at most a fixed constant times
+$2v_0+(p+1)u\ee^{-cN}$, since the cost is zero on clean
+dates. These error terms are exponentially small even relative
+to $E_{N,K}$. This proves both upper bounds and completes
+\eqref{eq:hardloss} by feasibility.
+\end{proof}

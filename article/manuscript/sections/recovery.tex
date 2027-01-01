@@ -1,0 +1,306 @@
+\section{Optimal recovery by infrequent changes of priority}
+\label{sec:recovery}
+
+The time spent near the costly period has two effects. It
+determines the loss under the index policy and also how much
+one can gain by leaving that period early. We quantify the
+second effect by the bias of the original count chain. We
+then exhibit a change on a single date whose effect on the
+bias is asymptotic to its full range. Throughout this section
+we use $q=K/N\in J$, with uniform estimates. The extra smallness conditions on $\lambda$ and on
+the interval of $\beta$ are included in \cref{con:parameters}.
+
+Let $\Tret$ be the maximum, over initial counts, of the
+mean time to hit $\Ap_0$ under Whittle's policy, including
+time zero. Recall the gain $\gain(d)$ in \eqref{eq:gain}
+and the average cost $\cH=1+1/L$ on $\Horb_q$ in
+\eqref{eq:orbitcost}. Put
+\begin{equation}\label{eq:crit}
+          \bar c=V-\Vw,\qquad \crit=(\cH-\bar c)\Tret .
+\end{equation}
+
+\begin{theorem}\label{thm:rare}
+For the arm of \cref{thm:range}, we can choose $\Ap_0$
+about $\pi$ as in \cref{sec:recurrence} and another fixed closed
+ball $\Trig$, both with rational centers and positive
+rational radii, so that the following statements hold
+uniformly for $K/N\in J$.
+\begin{claims}
+\item We have $\Tret=\exp(\Theta(N))$ and, uniformly in $0\le d\le1$,
+\begin{equation}\label{eq:rare}
+          \gain(d)=(1+o(1))\min\{\gap,d\crit\}.
+\end{equation}
+\item A stationary policy that interchanges two adjacent
+priorities on $\Trig$ and follows Whittle's policy elsewhere
+has reward $\Vb$ and intervention frequency $\freqb$ satisfying
+\begin{equation}\label{eq:freqb}
+        V-\Vb\le\ee^{-cN},\qquad
+        \freqb=(1+o(1))\gap/\crit
+\end{equation}
+for some $c>0$ and all large $N$.
+\item Use the same interchange on $\Trig$ whenever it would
+leave the number of interventions in the first $t$ dates at
+most $\lfloor td\rfloor$, counting the current date as the
+$t$th. Otherwise use Whittle's policy. This rule attains
+\eqref{eq:rare} to relative error $o(1)$ uniformly for
+$0<d\le1$, with the stated count bound on every sample path.
+\end{claims}
+\end{theorem}
+
+\subsection{The time to return and the bias of the original policy}
+
+Let $P_{\rm W}$ be the transition operator on functions of
+counts under Whittle's rule. For a feasible allocation $z$
+at grid point $x$ (so $Nz$ consists of integer counts),
+write $P_z$ for its law of the next state and
+$c(z)=\sum_{i,a}z_i^a c_i^a(0)$ for its cost. In particular
+$c_q(x)$ in \eqref{eq:cost} is the cost of the original
+ranking. Let $h$ solve the Poisson equation
+\begin{equation}\label{eq:poisson}
+            h-P_{\rm W}h=c_q-\bar c,\qquad
+                         \min_{\Ap_0\cap\Delta_N}h=0 .
+\end{equation}
+A solution exists and is unique by positivity and
+\eqref{eq:cost}. All suprema and infima over regions in
+this section are over grid points. For the finitely many
+sizes at which $\Ap_0$ contains none, normalize $h$ at any
+one state.
+
+Use the balls of \cref{sec:recurrence}. In particular on
+$\Ap_0$ the transitions are the reference ones and the cost
+is zero. Since the columns of $Q$ share a positive reset
+probability, $Q$ contracts total variation by a factor at
+most $\rho<1$. Hence by \eqref{eq:innovation} the probability
+of leaving $\Ap_0$ on the next date from any point in it
+is at most $\exp(-cN)$ for some $c>0$. Write $\tau_0^{\rm hit}$
+for the first hitting time of $\Ap_0$, including time zero.
+Summing \eqref{eq:poisson} up to any integrable stopping time
+$T$ of the original chain gives
+\begin{equation}\label{eq:biasstop}
+ h(x)=\E_x\sum_{t<T}(c_q(M_t)-\bar c)+\E_x h(M_T).
+\end{equation}
+Indeed first stop at $T\wedge n$ and use boundedness at
+each fixed population size to pass to the limit. We
+will apply this identity at returns to $\Ap$ and compare
+the means with $\Twait$ in \eqref{eq:timeT}.
+
+\begin{lemma}\label{lem:bias}
+Under Whittle's policy, as $N\to\infty$,
+\begin{align}
+  \Tret=\max_x\E_x\tau_0^{\rm hit}
+       &=(1+o(1))\Twait,\qquad
+      \inf_{x\in\Ap_1}\E_x\tau_0^{\rm hit}=(1+o(1))\Twait,
+                                                    \label{eq:ret}\\
+  \sup_{\Ap_0}|h|&=o(\Twait),\qquad
+             \sup_{\Ap_1}|h-\crit|=o(\Twait),       \label{eq:biasends}\\
+  \operatorname{span}(h)&=(1+o(1))\crit .           \label{eq:biasspan}
+\end{align}
+\end{lemma}
+
+In the proof in \cref{sec:pulse}, the expected time to
+return from $\Ap_1$ is obtained by restarting the
+truncated observations of \cref{sec:mechanism}. We
+exclude earlier visits to $\Ap_0$ before the crossing.
+Inside $\Ap_0$ the count laws from any two starts almost
+coincide after $p+1$ steps, since $Q^{p+1}$ has equal
+columns. This controls differences of biases even though
+the times to return from outside can be exponentially large.
+
+\subsection{One intervention on the costly orbit}
+
+The permanent interchange of $C_2$ and $\ell$ in
+\cref{prop:swap} restricts service below $C_1$. To act only
+occasionally we use the adjacent pair $D_0,C_1$.
+Activating $C_1$ on a
+date when it usually receives no service has an effect over
+$p$ subsequent dates. We select the date so that the effect
+reaches every alarm slot before the marker can decrease
+appreciably. Write $\diamond$ for the priority order that puts
+$C_1$ immediately ahead of $D_0$ and is otherwise unchanged.
+
+\begin{lemma}\label{lem:pulse}
+There exist a fixed closed ball $\Trig$ with rational center
+and positive rational radius and an integer $j_*>0$ with
+the following properties on $J$.
+\begin{claims}
+\item $\Trig$ lies in $\Ap_1$ and contains one site of
+$\Horb_q$ in its interior, with a uniform margin. On $\Trig$
+the order $\diamond$ changes the allocation.
+\item From any $x\in\Trig$ one mean update with $\diamond$
+followed by $j_*-1$ updates with Whittle's policy takes the
+state into the interior of $\Ap_0$ without revisiting
+$\Trig$ at any positive time through $j_*$. These conclusions
+hold with uniform positive margins.
+\end{claims}
+\end{lemma}
+
+The pulse acts at a date outside the marker and all
+the slots. In the sum \eqref{eq:delay} its effect at
+the marker and each slot is positive for an entire
+memory. The marker remains close to full long enough
+for the alarm to be activated. Once on, the alarm
+clears the marker even under the original priority.
+\Cref{sec:pulse} verifies the signs and margins that
+permit a single fixed ball for all the budgets.
+
+\subsection{Optimal gain at a given intervention frequency}
+
+Let policy $\mathrm B$ use $\diamond$ on $\Trig$ and the index
+order elsewhere. This stationary policy depends only on the empirical state.
+Its count chain is positive, so its reward and intervention
+frequency are limits independent of the initial law.
+
+\begin{lemma}\label{lem:trig}
+For the policy $\mathrm B$, $V-\Vb\le\exp(-cN)$ for some
+$c>0$. Uniformly at grid points $x\in\Trig$, if $z$ is the
+allocation of $\diamond$, then
+\begin{equation}\label{eq:drop}
+                h(x)-P_z h+\bar c-c(z)=(1+o(1))\crit .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Under Whittle's policy the worst expected time to hit
+$\Ap_0\cup\Trig$ is at most $\exp(o(N))$.
+Indeed the expected time to hit $\Ap$ satisfies
+\eqref{eq:entrance}. From $\Ap_1$ the mean motion visits
+the site in the interior of $\Trig$ in a bounded number
+of dates by the finite agreement in \cref{sec:recurrence}.
+By \eqref{eq:innovation} over these dates the probability
+of missing $\Trig$ is at most $\exp(-cN)$ for some $c>0$.
+Restarting from any miss gives the asserted bound by a
+geometric sum.
+
+Before hitting $\Ap_0\cup\Trig$, policy $\mathrm B$ uses
+Whittle's order. From $\Trig$ it reaches $\Ap_0$ within
+$j_*$ steps with probability at least $1-\exp(-cN)$, by
+\cref{lem:pulse} and \eqref{eq:innovation}. Indeed following
+the prescribed one switch and then the unmodified order
+within a sufficiently small fixed error over these dates
+entails no further visit to $\Trig$. A second geometric sum
+therefore gives $\sup_x H(x)\le\exp(o(N))$, where
+$H(x)=\E_x^{\mathrm B}\tau_0^{\rm hit}$. Write $P_{\rm B}$
+and $\mu_{\rm B}$ for the transition operator and invariant
+law under this rule. Since $H-P_{\rm B}H=1$ off $\Ap_0$
+and $H=0$ on $\Ap_0$, stationarity gives
+\[
+        \mu_{\rm B}(\Ap_0^c)
+             =\int_{\Ap_0}P_{\rm B} H\,\dd\mu_{\rm B}
+             \le \ee^{-cN}\sup_x H(x).
+\]
+The cost vanishes on $\Ap_0$ and is bounded everywhere,
+which proves the reward estimate.
+
+For \eqref{eq:drop} use a single allocation $z$ followed
+by the original order for $j_*-1$ dates. At the final
+date the state is in $\Ap_0$ except with exponentially
+small probability. Thus by \eqref{eq:biasstop} starting
+after the intervention, $P_z h=o(\Twait)$ using
+\eqref{eq:biasends} and \eqref{eq:biasspan}. Since
+$h(x)=\crit+o(\Twait)$ and $\crit$ is bounded below by a
+positive multiple of $\Twait$, the bounded one-step cost
+does not affect \eqref{eq:drop}.
+\end{proof}
+
+For two stationary rules on the count space, the gain of the
+second over the first equals the mean one-step advantage
+relative to the first. The mean uses the second rule's stationary
+law of counts and allocations \cite[Section~2.1 and Lemma~4.1]{EKM}.
+At fixed $N,K$ the kernels of all such rules contract total
+variation in one step by a common factor less than one, since
+all their entries are at least $p_{\min}^N$. For general
+nonanticipating policies we derive the comparison directly by summing
+\eqref{eq:bellman} and \eqref{eq:poisson} along the process.
+
+\begin{proof}[Proof of \cref{thm:rare}]
+\partproof{1} The order of $\Tret$ follows from
+\eqref{eq:ret} and \eqref{eq:boundsr}. For any feasible
+allocation $z$ at $x$ put
+\[
+                     b(x,z)=h(x)-P_z h+\bar c-c(z).
+\]
+This vanishes on Whittle's allocation by \eqref{eq:poisson}.
+For every choice of $z$ it is at most
+$\operatorname{span}(h)+\bar c=(1+o(1))\crit$ by
+\cref{lem:bias}. For any policy $\sigma$ with actual
+allocations $z(t)$,
+\begin{equation}\label{eq:performance}
+ V^\sigma_{N,K}-\Vw
+     =\limsup_{T\to\infty}\frac1T
+                 \E_\sigma\sum_{t=0}^{T-1}b(M_t,z(t)).
+\end{equation}
+Indeed the terms with $h$ telescope in expectation. The
+single-arm biases in \eqref{eq:bellman} also telescope,
+giving $V$ minus the average cost for the average reward,
+up to a vanishing endpoint term. All biases are bounded
+at each fixed size. Thus the supremum in \eqref{eq:gain}
+is at most the smaller of $\gap$ and $(1+o(1))d\crit$.
+
+For a lower bound, the allocation differs on exactly
+$\Trig$ under policy $\mathrm B$. By \eqref{eq:drop}
+and \eqref{eq:performance} its gain per intervention is
+$(1+o(1))\crit$. Its total gain per date is
+$(1+o(1))\gap$ by \cref{lem:trig} and the lower bound in
+\cref{thm:transfer}\textup{(4)}. Choose this policy once at initialization
+with probability $\min(1,d/\freqb)$, using Whittle's policy
+otherwise. Both component policies have limiting expected
+averages. The resulting gain is the minimum of the gain
+of policy $\mathrm B$ and $d$ times its gain per intervention.
+This proves \eqref{eq:rare}, with errors independent of $d$.
+At $d=0$ the upper bound gives zero gain exactly.
+
+\partproof{2} The exponential estimate is \cref{lem:trig}.
+Dividing the two gain estimates in part (1) gives the
+frequency in \eqref{eq:freqb}.
+
+\partproof{3} Let $C_t$ count interventions up to but excluding
+date $t$. The rule uses $\diamond$ at $M_t\in\Trig$ if
+$C_t+1\le\lfloor(t+1)d\rfloor$. Therefore $C_t\le\lfloor td\rfloor$
+on every path. For any horizon $T$, let $s$ be the first date
+after the last refusal for lack of allowance before $T$, taking
+$s=0$ if there was no refusal. Then
+\[
+ C_s=\lfloor sd\rfloor,\qquad
+ C_T=C_s+\sum_{t=s}^{T-1}\ind_{\Trig}(M_t).
+\]
+All decisions in this suffix agree with policy $\mathrm B$.
+
+To handle the random choice of suffix let $g-P_{\rm B}g
+=\ind_{\Trig}-\freqb$ and define the martingale under the
+actual rule by
+\[
+       Z_j=\sum_{t<j}
+        \big(g(M_{t+1})-\E(g(M_{t+1})\mid\mathcal F_t)\big).
+\]
+Such a $g$ exists by stationarity and positivity. On each
+path we have
+\[
+ C_T=\lfloor sd\rfloor+(T-s)\freqb
+                    +g(M_s)-g(M_T)+Z_T-Z_s .
+\]
+At fixed $N,K$, the increments are bounded, so
+$\E\max_{j\le T}|Z_j|=O_{N,K}(\sqrt T)$ by the martingale
+maximal inequality. Thus $\liminf_T \E C_T/T\ge\min(d,\freqb)$.
+Applying \eqref{eq:performance} and the uniform lower bound
+in \eqref{eq:drop} at each intervention gives a gain of at
+least $(1-o(1))\crit\min(d,\freqb)$. Parts (1) and (2)
+complete the proof.
+\end{proof}
+
+At fixed size the right derivative of $\gain$ at zero is exactly
+$\max_{x,z} b(x,z)$. Indeed \eqref{eq:performance} bounds
+the gain by $d$ times this maximum. If the maximum is positive,
+using a maximizing allocation only at its maximizing state gives
+a positive intervention frequency, by positivity, and attains
+the bound there. Mixing with Whittle's rule at initialization
+gives equality at all smaller frequencies. This also shows why
+\eqref{eq:drop} suffices for arbitrarily small $d$.
+
+If $\Ap_0\cap\Delta_N\ne\varnothing$, as holds for all large $N$,
+the mean times to hit $\Ap_0$ are finite by positivity.
+Linear equations for these times and the stationary law of the
+original count chain give both factors of $\crit$. The rule in
+\cref{thm:rare}\textup{(3)} needs neither of them. It can
+change a positive fraction of all assignments on a date when
+it acts. A cap on the number of individual reassignments at
+every date would pose a different optimization problem.

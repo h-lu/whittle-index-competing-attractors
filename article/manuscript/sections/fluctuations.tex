@@ -1,0 +1,397 @@
+\subsection{The two accumulated fluctuations}\label{sec:fluctuations}
+
+We next calculate the distribution seen by the comparison
+in \eqref{eq:comparison}. Its scale is
+\begin{equation}\label{eq:tscale}
+                         a_N=\sigma n_N^{3/2}.
+\end{equation}
+The first difference in \eqref{eq:signed} sums centered
+fluctuations at scale $\sigma$. The last difference sums
+selected values of this first sum. For the first summation,
+a per-period bound of order $\sigma$ on the error would be
+too large. We need the exact centered error, including the
+fluctuations in controller widths.
+
+\subsubsection{An exact increment formula}
+
+For a physical gate $j$ let $G_j$ be the indicator row of
+$\Hblk$ and the $\Dblk$ states from the top down to and
+including the width interval of $j$. We use $j$ also for
+that controller state. At date $t=t_0+nL+r_j$ the nominal
+reading $z_{j,n}=[(y_t-l_j)/\lambda]$ in \eqref{eq:ramps}
+uses the prescribed interval boundaries. The actual
+reading $X_{j,n}$ is the passive mass in state $j$
+divided by the nominal mass $\varepsilon\lambda$.
+Clipping the observed prefix excess at the observed
+state mass gives
+\begin{equation}\label{eq:actual}
+ X_{j,n}=\clb{\frac{G_j M_t-q}{\varepsilon\lambda}}
+                   {1+\zeta_t(j)/(\varepsilon\lambda)}.
+\end{equation}
+Here $M_t(j)=\varepsilon\lambda+\zeta_t(j)$. In the subsequent
+stochastic calculations $u_{i,n}^*,g_{i,n}^*,
+t_{i,n}^*$ denote differences of the two corresponding
+averages of these \emph{actual} readings in \eqref{eq:signed}.
+Their nominal counterparts differ by $O(e_N)$ under
+\eqref{eq:smallinnov} since the width errors are of this
+order. Other group symbols continue to denote nominal averages.
+
+We write the exact preclip at a first summation gate $j$
+after the full marker history has been established. For
+$a\in\Cblk$ write $\phi'_{k,a}$ for the slope on its interval,
+and $e_a$ for the state unit vector. Define rows
+\begin{equation}\label{eq:filter}
+ \begin{split}
+   D_{j,0}&=G_j,\\
+   D_{j,k}&=H Q^k+\ind_{\{r_j-k\equiv0\bmod L\}}
+                    \sum_{a\in\Cblk}\phi'_{k,a}e_a\trans
+                                         \qquad(1\le k\le p),\\
+   \mathcal E_{j,n}&=\sum_{k=0}^p D_{j,k}\zeta_{t_0+nL+r_j-k}.
+ \end{split}
+\end{equation}
+For $j$ in any group $\firstint_i^\pm$ let $a_j$ be the
+two-dimensional column equal to the $i$th coordinate vector
+times the sign, divided by the number of copies in that
+sign group. Index the two coordinates by 0 and 1. Denote the
+set of these slots by $\mathcal U$.
+
+\begin{lemma}\label{lem:increment}
+On the full single-marker history of \cref{lem:startup}
+from $n_c$ through $\min(\tau_{\rm b},t_N)$, the preclip
+in \eqref{eq:actual} for $j\in\mathcal U$ is
+\begin{equation}\label{eq:actualinput}
+  \sum_i a'_{ji}X_{i,n-1}-c_j+1/2-\beta/\lambda
+                         +\mathcal E_{j,n}/(\varepsilon\lambda).
+\end{equation}
+If all the first summation gates are interior at period $n$,
+the two-dimensional vector $u_n^*=(u_{0,n}^*,u_{1,n}^*)\trans$
+satisfies
+\begin{equation}\label{eq:un}
+ u_n^*=u_{n-1}^*+\nu_n,\qquad
+ \nu_n=\frac1{\varepsilon\lambda}
+                         \sum_{j\in\mathcal U}a_j\mathcal E_{j,n}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Expand $G_j M_t$ by \eqref{eq:lift}. At positive lags the
+$\Dblk$ part of $G_j$ annihilates $Q^k\zeta_{t-k}$ since
+all controller rows of $Q$ are constant across columns.
+Controller action differences have zero controller coordinates.
+The $\Cblk$ actions are full at every marker in the memory
+and zero elsewhere. Their nominal contribution to $G_j M_t$
+is $\varepsilon d_j$, since $j$ is not external. The error
+in each such controller mass is $\zeta_{t-k}(a)$ exactly,
+giving the second term of $D_{j,k}$. For the $\Dblk$
+contributions only the aligned edges into $j$ are possible,
+by \eqref{eq:lags} and the single-marker history. Each uses
+the actual passive mass $\varepsilon\lambda X_{i,n-1}$,
+including all earlier width errors. No cross edge ends at
+a gate of $\mathcal U$. Finally
+$G_j\pi-q=\varepsilon(A-l_j)$, and \eqref{eq:ramps} gives
+\eqref{eq:actualinput}.
+
+In the interior take averages within each sign and subtract.
+The common terms, including the extra $-\inp$, have identical
+averages. The suppression input $\zgate$ is zero even for
+actual counts, since the preceding positive latch was at most
+$0.05$ and its output to $\zgate$ has a strict negative margin. Each excluding average gives
+the full group average after averaging over its receivers.
+The first row of \eqref{eq:signed} thus gives exactly
+\eqref{eq:un}.
+\end{proof}
+
+\subsubsection{Interior summation and the transmitted terms}
+
+We now check the interior condition over the required time
+interval. In the rest of the proof, uniform probability bounds
+refer to \eqref{eq:visit} and $K/N$ in any compact subset of
+$J\setminus\xi^{-1}(B_{\xi})$, unless specified otherwise.
+Write $n_{\rm end}=\min(\tau_{\rm b},t_N)$.
+
+\begin{lemma}\label{lem:sumbounds}
+With probability tending to one, for $n_c<n\le n_{\rm end}$
+the $\firstint$ and $\lastint$ copies are interior. The estimates below hold on this interval, with $n_c$
+also included in the two maxima.
+\begin{align}
+ \max_n |u_{i,n}^*|&=O_{\Prob}(\sigma\sqrt{n_N}),&
+ \max_n |t_{i,n}^*|&=O_{\Prob}(a_N),                      \label{eq:maxsum}\\
+       t_{i,n}^*&=t_{i,n-1}^*+g_{i,n-1}^*+O(e_N),&
+              |g_{i,n}^*|&\le |u_{i,n-1}^*|+O(e_N).
+                                                               \label{eq:tu}
+\end{align}
+There are deterministic choices $i(k)$, depending on the
+quota and $N$, such that except on $o(n_N)$ periods $k$
+in $[n_c,n_{\rm end}-1]$,
+\begin{equation}\label{eq:gu}
+           g_{i,k+1}^*=\ind_{\{i(k)=i\}} u_{i,k}^*+O(e_N).
+\end{equation}
+On $1\le k\le\hat n$ their prefix discrepancies as in
+\eqref{eq:freq} are $o(n_N)$ with fractions
+\begin{equation}\label{eq:fractions}
+       p_{1,N}'=h_{s_N}(e(\xi(q))),\qquad p_{0,N}'=1-p_{1,N}'.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first check interiority by absolute bounds and then use
+centering for the sharper estimates. Work on the startup and
+small innovation events. For every group in \eqref{eq:signed}
+the range of the copies is $O(e_N)$ throughout the powered
+part. In nominal variables its next range is at most
+$1/4$ of its current range plus $O(e_N)$, since only
+self-exclusion can distinguish the inputs apart from
+preclip errors. The same bound on the range follows for
+actual variables by \eqref{eq:actual}. The groups start at
+zero, and large errors from the crossing have expired before
+power is available.
+
+In each sign pair the two inputs before clipping have the
+same central value and opposite half differences, up to
+$O(e_N)$ including the replacement of any excluding average.
+By the Lipschitz bound for clipping this gives, even with
+a lower clip,
+\[
+ |u_{i,n}^*|\le |u_{i,n-1}^*|+C_{15}e_N,\qquad
+ |g_{i,n}^*|\le |u_{i,n-1}^*|+C_{15}e_N,\qquad
+ |t_{i,n}^*|\le |t_{i,n-1}^*|+|g_{i,n-1}^*|+C_{15}e_N .
+\]
+Thus these differences are $O(e_N)$ at $n_c$, and
+$O(n_N^2 e_N)$ through $n_{\rm end}$. The latter is
+$o(2^{-t_N})$ by \eqref{eq:scales}. The centers of the
+first and last pairs after $n_c$ are $\weight_{n-1}/4$
+up to $O(e_N)$ and the upper clips are $1+O(e_N)$.
+By \eqref{eq:weight} both pairs are interior, proving
+\eqref{eq:tu} and permitting \eqref{eq:un}.
+
+The variables $\nu_n$ in \eqref{eq:un} are defined by the
+filter on all paths after $n_c$, even when they cease to
+describe the first pair. For any fixed $j,k$ in
+\eqref{eq:filter} the partial sums over periods of the
+indicated innovations are martingales in the observed
+filtration at their successive dates. All these dates are
+after $t_0$. Their maximum partial sums through $t_N$ are
+$O_{\Prob}(\sigma\sqrt{n_N})$ by \eqref{eq:cov} and the
+second-moment maximal inequality. There are finitely many
+terms in the filter. This proves the first maximum bound in
+\eqref{eq:maxsum} and \eqref{eq:tu} gives the second.
+
+For the transmission statement use \cref{lem:program} at
+horizon $t_N$, allowing all the bounded starting offsets.
+By \cref{lem:startup} the nominal output errors are
+$o(2^{-t_N})$. At a nonexceptional date with $k$ sufficiently
+large the designated output is greater than $2\weight_k$,
+since $2^{-1/d}>1/2$. The other output is $o(\weight_k)$.
+In the second row of \eqref{eq:signed} the designated pair
+is therefore interior and the other pair has strictly negative
+preclips, by the preceding absolute bounds. This proves
+\eqref{eq:gu}, allowing a fixed initial exception. The same
+choice of $i(k)$ applies to every fractional start. Assign
+any deterministic values on exceptional dates. Since
+$t_N$ and $n_N$ are proportional to $\log N$ up to bounded
+factors, the indices $\lfloor\sqrt{\log_2 t_N}\rfloor$ and
+$s_N$ differ by $O(1)$. Equations \eqref{eq:speed} and
+\eqref{eq:freq} give the last assertion.
+\end{proof}
+
+\subsubsection{The covariance along an intermediate periodic orbit}
+
+An intermediate orbit will specify the conditional variances
+in the comparison. Use a single full marker with
+\begin{equation}\label{eq:quiet}
+ \begin{gathered}
+ \extg=\ppp=\rdy_i=1,\qquad
+ \inp=1/2-\beta/\lambda,\qquad \tape=\beta/\lambda,\\
+ \weight=\clok=\lat_+=\lat_-=\zgate=\alm=\fir=\cnf=0 .
+ \end{gathered}
+\end{equation}
+The signed pairs and comparison wires are zero, as are all
+returned computing values, injections and outputs. The
+nonreturning wires take their constant values, including
+the delays of the switch. In particular \eqref{eq:load} in
+\cref{sec:machine} has zero input from the start pulses and
+zero output. This is consistent with the updates, including
+the lower clips at zero. Reconstruct the $L$ states
+$x^{\rm o}_r(q)$, $0\le r<L$, as for \eqref{eq:locked}, taking
+the marker as residue 0. Define
+\begin{equation}\label{eq:sumcov}
+ \begin{split}
+ A_r&=\sum_{j\in\mathcal U}
+      \sum_{\substack{0\le k\le p\\ r_j-k\equiv r\bmod L}}
+                                       a_jD_{j,k},\\
+ \Gamma_r^{\rm o}(q)&=\Gamma_q(x^{\rm o}_{r-1\bmod L}(q)),\\
+ S(q)&=\sum_{r=0}^{L-1}A_r\Gamma_r^{\rm o}(q)A_r\trans,\qquad
+ \Sigma(q)=\frac{S(q)}{3(\varepsilon\lambda)^2}.
+ \end{split}
+\end{equation}
+In $A_r$ we collect all terms of the first summation to
+which an innovation at residue $r$ contributes, including
+its uses in later periods. The predecessor in
+$\Gamma_r^{\rm o}$ is the phase of the action producing
+that innovation.
+
+The matrix $\Sigma(q)$ is positive definite. In fact,
+\[
+ A_{r_j}(e_{\rm h}-e_{\rm l})=a_j\qquad(j\in\mathcal U)
+\]
+by \eqref{eq:filter}. All positive-lag terms vanish on this
+direction and the slots are distinct. Since the $a_j$ span
+the plane and each row covariance mixture in \eqref{eq:sumcov}
+is positive on the zero-sum subspace, the conclusion follows.
+In \cref{sec:calibration} we choose the word laws so that
+\begin{equation}\label{eq:common}
+                      \Sigma(q)=\Sigma\qquad(q\in J)
+\end{equation}
+for one rational matrix. This choice will permit the same
+inverse function in \eqref{eq:profile} over an entire
+budget interval.
+
+We use this orbit at deterministic periods $j_N\to\infty$
+with $j_N\le\hat n$, before the comparison starts with high
+probability by \cref{cor:window}. No rate of approach is needed.
+
+\begin{lemma}\label{lem:middle}
+For every deterministic sequence of period numbers
+$j_N\to\infty$, $j_N\le\hat n$, the distance of each state
+of period $j_N$ from the corresponding $x_r^{\rm o}(q)$
+tends to zero in probability under \eqref{eq:visit}.
+\end{lemma}
+
+\begin{proof}
+Use \cref{lem:startup,lem:clock,cor:window}. The full marker
+history, power and readiness hold, the latches are zero
+and the clock tends to zero since $\sigma R^{\hat n}\to0$.
+The same is true over any fixed preceding memory. The
+variable $\weight$ tends to zero. The computing values
+converge to the constants in \eqref{eq:quiet} and its
+description by \cref{sec:machine}. Indeed the injections
+have ceased, the scale halves every $d$
+periods and all returned values are bounded by it on the
+ideal calculation. The absolute errors tend to zero by
+\cref{lem:startup}. The signed readings tend to zero by
+\cref{lem:sumbounds} and \eqref{eq:signed}, and so do the
+comparison wires. Thus at slots the preclips converge to the
+prescribed ones. This gives all controller amounts by
+continuity, including the effects at other intervals at the
+same slots. At the remaining dates only these known sources
+enter \eqref{eq:delay}. Use \eqref{eq:lift} and
+\eqref{eq:smallinnov} for the state vectors.
+\end{proof}
+
+\subsubsection{A weighted sum of martingale differences}
+
+We prove convergence along subsequences on which the
+deterministic fractions in \eqref{eq:fractions} converge. This will also handle programs whose
+targets do not have an ordinary limit.
+
+\begin{proposition}\label{prop:normal}
+Assume \eqref{eq:common} and take any sequence as in
+\cref{lem:sumbounds} with $p'_{1,N}\to u\in[0,1]$.
+Under \eqref{eq:visit},
+\begin{equation}\label{eq:normal}
+          a_N^{-1}(t_{0,\hat n}^*,t_{1,\hat n}^*)
+                   \ \Longrightarrow\ ((1-u)Z_0,uZ_1)
+\end{equation}
+with $Z$ as in \eqref{eq:profile}. For each fixed integer $k$
+the change in either coordinate from $\hat n$ to any date
+between $\hat n$ and $\min(n_N+k,n_{\rm end})$ is
+$o_{\Prob}(a_N)$ before division.
+\end{proposition}
+
+\begin{proof}
+First collect the weights given by the computing outputs.
+Then combine all terms multiplying a single innovation and
+pass to the Gaussian limit.
+
+\prstep{1}{Weights of the first sum}
+We may work through $\hat n$ by \cref{cor:window}. Sum
+\eqref{eq:tu} and \eqref{eq:gu}. The error from exceptional
+dates is $o(n_N)O_{\Prob}(\sigma\sqrt{n_N})=o_{\Prob}(a_N)$
+by \eqref{eq:maxsum}. The other errors, including use of the
+initial values at $n_c$, cost $O(n_N e_N)=o(a_N)$ on the
+events already specified. Hence
+\begin{equation}\label{eq:triangular}
+ t_{i,\hat n}^*=
+   \sum_{\ell=n_c+1}^{\hat n}
+        \left(\sum_{k=\ell}^{\hat n-2}\ind_{\{i(k)=i\}}\right)
+                                 \nu_{i,\ell}+o_{\Prob}(a_N),
+\end{equation}
+where an empty sum is zero. The upper limit $\hat n-2$
+accounts for the two updates from $\firstint$ through
+$\tog$ to $\lastint$ in \cref{fig:test} and \eqref{eq:signed}. The inner sum in \eqref{eq:triangular} is deterministic
+and, by \eqref{eq:freq} with \eqref{eq:fractions}, differs
+from $p'_{i,N}(\hat n-\ell)$ by $o(n_N)$ uniformly. Replacing it by this expression costs
+$o_{\Prob}(a_N)$. Indeed by \eqref{eq:filter} and orthogonality
+of innovations, a linear combination with deterministic
+weights $w_\ell$ of the $\nu_{i,\ell}$ has second moment at
+most $C_{16}\sigma^2\sum_\ell w_\ell^2$. This follows for each
+lag and slot by the martingale property after $t_0$ and then
+for their fixed finite sum by Cauchy--Schwarz. The bound
+is on the full innovation sum, with no further conditioning
+on the events where it represents the readings.
+
+\prstep{2}{Weights of the raw innovations}
+The vector sum
+$\sum_{\ell=n_c+1}^{\hat n}(\hat n-\ell)\nu_\ell/a_N$
+differs by $o_{\Prob}(1)$ from
+\begin{equation}\label{eq:mart}
+  \frac1{\varepsilon\lambda}
+     \sum_{j=n_c+1}^{\hat n}\sum_{r=0}^{L-1}
+        \frac{\hat n-j}{n_N^{3/2}}\,A_r
+                       \frac{\zeta_{t_0+jL+r}}{\sigma}.
+\end{equation}
+Indeed \eqref{eq:filter} shifts period numbers by a bounded
+amount. Replacing any shifted weight by the unshifted one
+changes its unnormalized coefficient by $O(1)$. Only a fixed
+number of end terms can be missing or extra, each with
+unnormalized coefficient $O(n_N)$. The second-moment bound
+in Step 1, or the same bound directly on innovations, proves
+the assertion after division by $n_N^{3/2}$.
+
+\prstep{3}{The limiting distribution}
+At each date in \eqref{eq:mart} the scaled innovation
+$\zeta/\sigma$ has zero conditional mean and uniformly bounded
+third absolute moment by \eqref{eq:innovation}. For each
+fixed linear projection of \eqref{eq:mart}, the coefficient
+of a scaled innovation is $O(n_N^{-1/2})$. We can replace
+its conditional covariance by $\Gamma_r^{\rm o}(q)$ in the
+characteristic function expansion, with total expected
+absolute error $o(1)$. In detail, the sum of errors is
+bounded by a constant times
+\begin{equation}\label{eq:covreplace}
+     \frac1{n_N}\sum_{j=n_c+1}^{\hat n}\sum_{r=0}^{L-1}
+       \E\big\|\Gamma_q(M_{t_0+jL+r-1})
+                      -\Gamma_r^{\rm o}(q)\big\|.
+\end{equation}
+This tends to zero by \cref{lem:middle}, boundedness and
+uniform continuity. Otherwise some sequence $j_N\to\infty$
+would have error bounded away from zero, since a fixed
+initial part contributes $o(1)$.
+
+For clarity, for a deterministic row $w$ multiplying a
+scaled innovation, its conditional characteristic function
+at argument one is
+\[
+       1-\tfrac12 w\Gamma_q(M_{t-1})w\trans+O(\norm w^3).
+\]
+Replacing this by $\exp(-w\Gamma_r^{\rm o}(q)w\trans/2)$
+costs the corresponding covariance error plus $O(\norm w^3)$
+in expected absolute value. Apply conditional expectation
+from the last date to the first, one factor at a time.
+All earlier complex exponentials have modulus one and all
+substituted factors are deterministic of modulus at most one.
+The total remainder is $O(n_N^{-1/2})$ in addition to
+\eqref{eq:covreplace}. Since
+\[
+           \frac1{n_N^3}\sum_{j=n_c+1}^{\hat n}(\hat n-j)^2
+                                    \longrightarrow\frac13 ,
+\]
+the limiting covariance in \eqref{eq:mart} is \eqref{eq:common}
+by \eqref{eq:sumcov}. This proves \eqref{eq:normal} using
+the two deterministic fractions from Step 1.
+
+Finally the number of extra periods in the statement is
+$O(\sqrt{n_N})$. Apply \eqref{eq:tu} and \eqref{eq:maxsum}
+to bound the change by
+$O_{\Prob}(\sqrt{n_N}(\sigma\sqrt{n_N}+e_N))=o_{\Prob}(a_N)$.
+\end{proof}

@@ -1,0 +1,173 @@
+\subsection{Computing the intervention exponent}\label{sec:passages}
+
+We compare the two times in \eqref{eq:exponents} with
+passages between representatives of the two attracting
+orbits. We can work with unrestricted paths because the
+remaining recurrent points have paths of arbitrarily
+small cost into one of these orbits.
+
+For each $i=0,1$ choose a grid point $x_i$
+within $|\mathcal X|/N$ of one prescribed site of $E_i$,
+using the marker site in $E_1$. Each such point depends on
+$N,q$. Write $\tau_Y$ for the first time in $Y$, allowing
+zero, and $\tau_Y^+$ for the first positive time in $Y$.
+
+\begin{lemma}\label{lem:pass}
+Let $Y$ be the singleton $\{x_{1-i}\}$, or take $Y=\Trig$
+if $i=0$ and $Y=\Ap_0$ if $i=1$. Use Whittle's policy.
+For these destinations,
+\begin{align}
+  -\frac1N\log\Prob_{x_i}(\tau_Y<\tau_{x_i}^+)
+       &=B_i(q)+o(1),                              \label{eq:exitprob}\\
+  \frac1N\log\E_{x_i}\tau_Y
+       &=B_i(q)+o(1),\qquad
+  \frac1N\log\max_x\E_x\tau_Y=B_i(q)+o(1).
+                                                     \label{eq:exitmean}
+\end{align}
+The errors are uniform on $I_*$ with computable size bounds.
+\end{lemma}
+
+\begin{proof}
+From every $x$ we have $\min_{j\in\{0,1\}} D_q(x,E_j)=0$. Indeed the paths
+in the proof of \cref{lem:entrance} have arbitrarily small total
+action by the entropy bound there. In the final region they
+continue deterministically to $E_j$ in bounded time. Along
+either orbit all phases communicate at zero cost.
+Consequently, uniformly over the grid,
+\begin{align*}
+ \min_j D_q(x,x_j)&\le o(1),&
+                  D_q(x,Y)&\le B_i(q)+o(1),\\
+ D_q(x_i,Y)&=B_i(q)+o(1),&
+        \min\{D_q(x,x_i),D_q(x,Y)\}&\le o(1).
+\end{align*}
+Here $Y$ is intersected with the grid. For the closed regions
+each contains a site of $E_{1-i}$ with a uniform interior
+margin, and from every point of the region the deterministic
+continuation reaches that orbit. For singletons use the
+choice of grid representatives. Changing the first or last
+site of a path changes its cost by at most $\Omega$ of
+the change, so all errors here have effective bounds.
+
+Apply \cref{lem:boundedpaths} with arbitrarily small $\eta$
+and repeat the fixed-length lower bound in successive blocks.
+This gives $\max_x\E_x\tau_Y\le\exp(N(B_i(q)+o(1)))$.
+For the union $\{x_i\}\cup Y$ the maximum mean hit time
+is at most $\exp(o(N))$. Its first \emph{positive} hit
+has a tail at $H_N$ bounded by $\exp(-(M+1)N)$ for all
+large $N$. To see this, take $\gamma$ from
+\eqref{eq:shortpath} and use the fixed-length lower bound
+again with tolerance less than $\gamma/4$. After one step
+each such block has conditional success probability at
+least $\exp(-\gamma N/2)$. All bounds are effective.
+
+Let $p_i(Y)=\Prob_{x_i}(\tau_Y<\tau_{x_i}^+)$. The tail
+estimate and the upper bound of \eqref{eq:shortpath},
+summed over at most $(N+1)^{|\mathcal X|}$ destinations,
+give the upper bound on $p_i(Y)$. For the reverse estimate,
+\[
+       \Prob_{x_i}(\tau_Y\le n_0)\le n_0 p_i(Y)
+\]
+by summing over the last visit to $x_i$ before the hit.
+Use the lower bound of \eqref{eq:shortpath} for a minimizing
+grid destination in $Y$. This proves \eqref{eq:exitprob}.
+Under $\Prob_{x_i}$ the number of visits
+$\sum_{0\le t<\tau_Y}\ind_{\{M_t=x_i\}}$ includes time zero
+and counts consecutive visits separately. At each visit the
+probability of hitting $Y$ before the next visit is $p_i(Y)$
+by the strong Markov property. Thus the count is geometric
+with mean $1/p_i(Y)$. Since the count is at most $\tau_Y$,
+we obtain $\E_{x_i}\tau_Y\ge1/p_i(Y)$, completing
+\eqref{eq:exitmean}.
+\end{proof}
+
+Starting in $\Trig$, policy $\mathrm B$ changes the initial
+allocation and follows Whittle's rule until the first positive
+return. This return occurs at time one if the next state
+is still in $\Trig$. We use this convention in
+\eqref{eq:exponents}.
+
+\begin{proof}[Proof of \cref{thm:barrier}]
+\partproof{1} By \eqref{eq:exitmean} for $i=1$ and $Y=\Ap_0$,
+\begin{equation}\label{eq:directions}
+ \frac1N\log\Tret=B_1(q)+o(1),\qquad
+             -\frac1N\log\freqb=B_0(q)+o(1),
+\end{equation}
+where we now justify the second estimate. Starting at any
+$x\in\Trig$ the mean time under $\mathrm B$ to return to
+$\Trig$ is at most $1+\max_y\E_y^{\rm W}\tau_{\Trig}$.
+For the lower bound there is probability at least
+$\exp(-o(N))$ of visiting $x_0$ before returning. Indeed
+follow the trajectory of \cref{lem:pulse}, continue from
+$\Ap_0$ to $\pi$ in $p+1$ steps and round the resulting
+trajectory to the grid, using $x_0$ at the end. The
+intermediate points avoid $\Trig$ by a uniform margin.
+The first transition uses $\diamond$ and all others the
+original order. Each has cost $o(1)$ by the effective
+continuity in \cref{lem:onestep}, which
+applies to either order, and \eqref{eq:steplog} applies
+as well. By \eqref{eq:exitmean} from $x_0$ the return
+mean from every $x\in\Trig$ is $\exp(N(B_0(q)+o(1)))$.
+Stationarity gives
+\[
+             1=\sum_{x\in\Trig}\mu_{\rm B}(x)
+                                \E_x^{\rm B}\tau_{\Trig}^+ .
+\]
+Indeed apply stationarity to the mean time to hit $\Trig$
+allowing zero, which vanishes there and is one plus its
+one-step expectation elsewhere. Since $\mu_{\rm B}(\Trig)=\freqb$,
+this proves \eqref{eq:directions} with effective error
+bounds for both estimates.
+
+By \eqref{eq:crit}, \eqref{eq:recover} and \eqref{eq:freqb}
+we have $N^{-1}\log(\Tret\freqb)\to0$. Taking exact multiples
+gives $B_0(q)=B_1(q)$ at every rational $q\in I_*$. Equality
+extends to all of $I_*$ by continuity, with computability
+of both functions supplied by
+\cref{lem:boundedpaths,prop:local}.
+
+To see the strict gap above $I_{\rm cap}$, consider a path
+from $\pi$ to $E_1$ up to its first exit from $\mathcal G_q$.
+Such an exit occurs since the marker has $y< -1$ and we
+can continue around $E_1$ at zero cost. On each step from
+a state in $\mathcal G_q$ with $h_+x\ge q$, the transitions
+are the reference columns. Thus for any destination $y'$,
+\begin{equation}\label{eq:entropyflow}
+ D_{\rm KL}(y'\Vert\pi)\le D_{\rm KL}(x\Vert\pi)+I_q(x,y').
+\end{equation}
+Indeed group the optimizing table by state, forgetting the
+action, and apply the log-sum inequality to the column
+totals against the table with entries $\pi_i Q_{ji}$.
+If the path exits without any earlier shortage, its cost
+is at least $2r_q^2$ by \eqref{eq:entropyflow}. Otherwise,
+up to its first shortage it costs at least $I_{\rm cap}(q)$,
+by the same inequality grouping the terminal coordinates
+according to $h_+$. The exit step still costs at least
+$2(60\varepsilon(a-q))^2$ by \eqref{eq:interior} and
+\eqref{eq:discrepancy}. Both cases
+give a uniform strict gap by \eqref{eq:outside}.
+
+Finally, take rational $q<q'$ in $I_*$ on common multiples.
+The proof of \cref{lem:strict} compares the tests at
+$K_-=Nq$ and $K=Nq'$, with any replacement probability
+$\theta=c_1(q'-q)$ for a sufficiently small fixed $c_1>0$.
+Indeed all it uses of the two quotas is
+$2(2m+2)\theta<q'-q$ and $2\theta<\varepsilon/2$.
+The background bounds are common. Dividing \eqref{eq:entropy}
+and the binary lower bound following it by $N$ and using
+\eqref{eq:timeT}, \eqref{eq:ret} and \eqref{eq:directions}
+gives
+\[
+      B(q')-\omega\varepsilon^2
+           \le(1-\theta)(B(q)-\omega\varepsilon^2).
+\]
+By \eqref{eq:boundsr}, $B(q)-\omega\varepsilon^2\ge
+\delta^2\varepsilon^2/10$. This proves \eqref{eq:strictB}
+on the rationals and hence everywhere.
+
+\partproof{2} Equation \eqref{eq:exponents} follows from
+\eqref{eq:directions}. The thresholds there are obtained from
+\cref{lem:boundedpaths,lem:pass} and the finite margins
+in \cref{lem:pulse}. In using the equality of the two rates
+we need only the identity itself. No rate for convergence
+of the gap at an individual budget enters the computation.
+\end{proof}

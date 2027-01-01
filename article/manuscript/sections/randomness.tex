@@ -1,0 +1,323 @@
+\section{Passage times between the two regions}\label{app:waits}
+
+Here we prove \eqref{eq:twowaits} and estimate the
+probability of a return to the fixed point after a
+crossing opposite an active marker. We use exact counts
+for an isolated residue, then compare the crossings with
+those of the original policy.
+
+\subsection{Integer counts and reflection at complementary budgets}
+\label{sec:randomness}
+
+The estimates in \eqref{eq:innovation} are sufficient for a
+fixed number of dates. To compare probabilities on exponentially
+long intervals we use a different representation, keeping the
+cutoffs as integer counts. It has two features. The isolated
+evolution of a single residue admits an exact reflection, and
+different residues use independent reservoir draws conditional
+on a common collection of word and reset variables.
+
+\subsubsection{The array of potential transitions}
+
+For each arm label and date take independent entries consisting
+of reset data, random variables for choosing potential words,
+and a fair reservoir coin. We assign the word variables at the
+date of a controller reset and use them on a next step without
+reset. The extra low state uses the reference $\Dblk$ law.
+All unused variables are ignored. In the actual process a
+potential word is not observed at its assignment. The new state
+after the action reveals the actual word if it starts then.
+Use increasing label order within any controller state. This
+realizes the original count process with the transition law of
+\cref{con:words}.
+
+After $p+2$ dates the lists of labels in $\Cblk,\Dblk$ at
+each date are the fresh controller reset lists. The number in
+the prefix $\Hblk\cup\Dblk$ is a function of the entries in
+the last $p+2$ dates and of the past controller decisions.
+Indeed, absent a reset in $[t-p,t]$, a label uses a fresh
+reservoir coin at $t$. With such a reset the contribution
+follows from the most recent one, using its word or a fresh
+reservoir coin if needed. Start with the prefix count under
+reference actions. For each lag and controller cohort we can
+tabulate the change in this count for every integer cutoff,
+retaining only the words surviving without reset. These
+changes add exactly, since each label uses at most one such
+word at a date. The table entries, including their dependence
+over time, are defined on a two-sided array if desired.
+
+Fix a residue and consider its sampled dates, spaced $L$ apart.
+For an auxiliary experiment keep all $\Dblk$ actions at
+reference and allow $\Cblk$ activation only on this residue.
+Write $n_t=NCM_t$ for the $\Cblk$ capacity, which depends
+only on current resets. At a sampled date $t$ let $B_t(k)$
+be the resulting prefix count with
+$k=(k_1,\ldots,k_m)$ activations at dates $t-iL$ in the given
+order. Only these lags matter for the change from reference
+by \eqref{eq:bits}. The \emph{isolated recursion} at quota $K$
+is
+\begin{equation}\label{eq:table}
+ U_t=G_t^K(U_{t-L},\ldots,U_{t-mL}),\qquad
+ G_t^K(k)=\clb{K-B_t(k)}{n_t}.
+\end{equation}
+An initial zero string means substituting zeros at the $m$
+input dates. A full string means substituting the actual
+capacities there. In both cases use the same underlying table
+variables at the input dates. Each table is nondecreasing in
+each argument and in $K$, pathwise, by the negative sampled
+slopes and the coupled thresholds. The auxiliary experiment
+is used only to study counts at sampled dates.
+
+Here is the comparison with the actual number
+$U_t^{\rm W}$ of $\Cblk$ activations. On a regular stretch
+after the margins of \cref{lem:silence},
+\begin{equation}\label{eq:dominate}
+ U_t^{\rm W}\le G_t^K(U_{t-L}^{\rm W},\ldots,U_{t-mL}^{\rm W}).
+\end{equation}
+At a positive actual count all changes from other residues
+in $\Cblk$ can only increase the prefix count, bit by bit.
+Every possible $\Dblk$ change has the same sign by
+\cref{lem:silence}\textup{(2)}. At zero the inequality is
+automatic. There is equality, including at zero, when only the
+chosen and opposite residues have $\Cblk$ activations in
+the memory and no $\Dblk$ effect reaches the chosen date.
+In fact the opposite residue has identical sampled bits for
+both actions. At a persistent marker or at the opposite
+marker in its pair, the only possible responsive effect into
+the marker is the aligned $\fir$ term, as long as the
+corresponding slots are the only responsive sources. At a
+date with all other residues silent and no large recent value,
+there is no responsive source at all. We will use the strict
+pre-crossing margins in \cref{sec:ascent}, both
+\hyperref[par:quiet]{from silence} and
+\hyperref[par:opposite]{opposite a persistent marker}, to
+obtain equality when it is needed.
+
+\subsubsection{A joint symmetry of the tables}
+
+The rank order within a cohort and its survival at later dates
+are dependent after one conditions on the future reset lists.
+The reflection below acts on the product variables before any
+such conditioning.
+
+\begin{lemma}\label{lem:reflect}
+On any finite interval sampled in one residue,
+\begin{equation}\label{eq:reflect}
+ \big(n_t,\ k\mapsto n_t-G_t^K((n_{t-iL}-k_i)_{i=1}^m)\big)_t
+          \ \stackrel{\rm law}=\ \big(n_t,G_t^{N-K}\big)_t .
+\end{equation}
+This includes the capacities at the initial input dates.
+\end{lemma}
+
+\begin{proof}
+We construct a second array with the same product law.
+Begin sufficiently far before the interval to include the
+memories of all the tables. At each date pair the original
+labels to the new labels by a permutation determined by earlier
+entries, initially the identity. With this pairing keep the
+reset flags. On reset keep $\Cblk$ and its type, interchange
+the $\Dblk$ block and the extra low state, and complement every
+other reset destination at the same position in its family
+or in the reservoir. The interchange is possible since the
+two total masses agree. On replacing the extra state by a
+$\Dblk$ reset draw a type in proportion to the widths using
+independent randomness. These operations preserve the reset law.
+
+At each sampled date, after assigning the resets, change the
+pairing on just the labels resetting into $\Cblk$. Match the
+original ordered list there to the reverse of the new ordered
+list, regardless of the two types. Use this pairing for their
+new word variables and from then on, until further changes.
+A change of pairing affects no earlier word still in use, since
+these labels have reset. Conditional on all assignments so far,
+the new word variables and the future columns are still fresh
+and identically distributed across labels.
+
+Complement the uniform for each $\Cblk$ word, the reference
+word for each $\Dblk$ or extra-state birth, and the fresh
+reservoir coins. Complete unused variables with their original
+conditional laws. These transformations preserve the required
+product law by the sequential construction and the symmetry of
+the reference word. At unsampled $\Cblk$ births every relevant
+future sampled bit under passivity is fair with threshold $1/2$.
+At sampled births all relevant thresholds are independent of
+type, and the two actions have complementary thresholds,
+including the later fair bits. A prefix of size $n_{t-iL}-k_i$
+in the old list is the complement of the prefix of size $k_i$
+in the new list under the pairing. Thus every paired label
+outside the current $\Cblk$ has opposite prefix indicators in
+the two experiments, simultaneously for every input tuple.
+An old prefix of size $z$ gives a new prefix of size $N-n_t-z$.
+Now
+\[
+   \clb{N-K-(N-n_t-z)}{n_t}=n_t-\clb{K-z}{n_t},
+\]
+as asserted.
+\end{proof}
+
+\subsubsection{Errors on the long and short time scales}
+
+Let the \emph{background} consist of all array variables other
+than the independent reservoir coins. Let $n_t^{\rm R}$ count
+the labels needing those coins at $t$, a background function.
+Write
+\begin{equation}\label{eq:coins}
+       Z_t^{\rm R}=\frac1{N\varepsilon}
+                 \sum_{\text{fresh at }t}(\text{coin}-1/2).
+\end{equation}
+Conditional on the background the variables $Z_t^{\rm R}$ are
+independent across all dates. We require simultaneous estimates
+for all entries of the tables so that adaptive cutoffs can be
+substituted later.
+
+\begin{lemma}\label{lem:bg}
+For each fixed $0<\gamma<1/4$ there are effective constants
+$C_3,c_3>0$ independent of sufficiently small $\varepsilon$.
+At each date after the initial memory there is a good
+background event, with exceptional probability at most
+\begin{equation}\label{eq:bgfail}
+              C_3(N+1)^{C_3}\exp(-c_3\varepsilon N).
+\end{equation}
+On this event $n_t^{\rm R}\ge N/2$ and all controller width
+errors, including cumulative errors within each block, are
+at most $\gamma$ in units of $\varepsilon$. Uniformly for all
+past cutoffs in the memory, \eqref{eq:delay} holds for Whittle's
+policy with $e_t=Z_t^{\rm R}+e_t^{\rm b}$, $|e_t^{\rm b}|\le\gamma$.
+For the isolated recursion at quota $K$ let
+$v_t=[U_t/(N\varepsilon)]$. Then, with the same error bounds,
+\begin{equation}\label{eq:isolate}
+ \frac{U_t}{N\varepsilon}
+   =\clb{-A+\alpha\sum_{i=1}^m v_{t-iL}
+                  -Z_t^{\rm R}-e_t^{\rm b}}{n_t/(N\varepsilon)} .
+\end{equation}
+The errors $e_t^{\rm b}$ can depend on the substituted cutoffs.
+The events use only a fixed number of background dates.
+\end{lemma}
+
+\begin{proof}
+Let $h_c$ be the number of controller states and take
+$\gamma'=\gamma/(100(p+2)(h_c+1))$.
+A label fails to use a fresh coin only if it had a reset in
+$[t-p,t]$, of probability at most $64(p+1)\varepsilon$.
+Under reference actions the sum over nonfresh labels of their
+prefix indicators minus $1/2$ each has mean
+$N\varepsilon\delta$ by \eqref{eq:centering}. The summands
+including zero for fresh labels are independent across labels,
+with variance at most $64(p+1)\varepsilon$. Use tolerance
+$N\varepsilon\gamma'$ for this sum, for the number of nonfresh
+labels, and for every controller count in the memory, including
+the current date. Each failure has probability at most
+$2\exp(-\gamma'^2\varepsilon N/(200(p+2)))$ by the bounded
+variance inequality of Bernstein. Indeed the centered summands
+have absolute value at most 1 and we may use
+$2\exp(-t^2/(2(V_0+t/3)))$ for total variance at most $V_0$.
+The bound on the number of fresh coins follows for small
+$\varepsilon$.
+
+For each past date condition just on that date's controller
+lists. For each lag and each integer prefix of $\Cblk$ or
+suffix of $\Dblk$, the changes in bits on surviving words
+(counting zero on reset) are independent across the labels
+and belong to $[-1,1]$. Their means are the slopes in
+\eqref{eq:bits} multiplied by the survival factor, that is,
+$\phi'_k$ or $\psi'_k$ for the difference. On lists of length
+at most $14N\varepsilon$ the probability of an error above
+$N\varepsilon\gamma'$ is at most
+$2\exp(-\gamma'^2\varepsilon N/28)$ by Hoeffding's inequality.
+Take the union over all choices, without conditioning on the
+other count bounds.
+
+In units of $N\varepsilon$ these means integrate the
+nominal slopes over the traversed lengths at the empirical
+widths. For widths $w$ in traversal order and distance $d\ge0$
+let
+\[
+   f_i(w,d)=\clb{d-\sum_{\ell<i}w_\ell}{w_i}.
+\]
+If $w\ge w'$ coordinatewise, then
+$f_i(w,d)-f_i(w',d)\le w_i-w_i'$ and
+$\sum_i f_i(w,d)=\min(d,\sum_i w_i)$ is nondecreasing in
+$w$. Hence the sum of absolute differences is at most
+$2\sum_i(w_i-w_i')$. For arbitrary widths compare each
+vector with their coordinatewise minimum. This gives
+\begin{equation}\label{eq:widthbound}
+    \sum_i|f_i(w,d)-f_i(w',d)|\le 2\sum_i|w_i-w_i'|.
+\end{equation}
+In $\Cblk$ take $d=u$ as in \eqref{eq:reading}, already
+capped at the empirical capacity. At nominal widths this
+traverses $[u]=v$ in total. In $\Dblk$ take $d=y_+$,
+so the nominal traversal ends at $[y]_{12}$. In a table
+take the prescribed count divided by $N\varepsilon$.
+In each comparison the two traversals use the same $d$.
+Replacing empirical widths by nominal widths changes each
+integral by at most $2h_c\gamma'$. Summing over the two
+blocks and $p$ lags gives the assertions by
+\eqref{eq:centering} and \eqref{eq:neg}. The union bounds
+have the form \eqref{eq:bgfail}.
+\end{proof}
+
+In \eqref{eq:isolate} a full sample means $U_t=n_t$ before
+clipping again at one to obtain $v_t$. Under the ordinary
+ascent conditions of \cref{sec:ascent} the preclip eventually
+exceeds $1+\delta/100\ge n_t/(N\varepsilon)$.
+
+Given the background, Hoeffding's inequality gives
+\begin{equation}\label{eq:hoeff}
+   \Prob\{|Z_t^{\rm R}|>z\mid\text{background}\}
+              \le 2\exp(-2z^2\varepsilon^2 N).
+\end{equation}
+Conversely, when $n_t^{\rm R}\ge N/2$ and $\varepsilon<1/16$,
+for fixed $d'>0$ and $|z|\le1$,
+\begin{equation}\label{eq:coinlower}
+   \Prob\{|Z_t^{\rm R}-z|<d'\mid\text{background}\}
+      \ge (N+1)^{-2}\exp(-32z^2\varepsilon^2 N)
+\end{equation}
+for all sufficiently large $N$. In fact take the closest
+integer to $n_t^{\rm R}/2+N\varepsilon z$. Its mass is bounded
+below by $(n_t^{\rm R}+1)^{-1}$ times the exponential of minus
+the sample size times the binary relative entropy to the fair
+law. This follows by using the empirical parameter for which
+this integer is a mode. At parameter $1/2+h$ this entropy is
+at most $4h^2$ by $\log x\le x-1$. Rounding is absorbed in
+\eqref{eq:coinlower}.
+
+After a stopping time for the real process we use the actual
+innovations of \eqref{eq:innovation}. This avoids any assumption
+that an already observed word still has random future bits.
+Write
+\begin{equation}\label{eq:cov}
+ \Gamma_q(x)=\sum_{i,a} z_i^a(x,q)
+      \big(\diag(P_i^a)-P_i^a(P_i^a)\trans\big) .
+\end{equation}
+The conditional covariance of $\sqrt N\zeta_{t+1}$ given
+the observed history through $t$ is $\Gamma_q(M_t)$. It
+is uniformly positive definite on the zero-sum subspace by
+strict positivity of the transition vectors. For any fixed
+radius $d'>0$ the conditional probability that $\sqrt N\zeta_{t+1}$
+is in a ball of radius $d'$ about a specified zero-sum vector
+in a compact set is bounded below by a positive constant
+for all sufficiently large $N$. Indeed on a subsequence with
+converging allocations and centers, the characteristic function
+of the sum of the centered categorical draws converges to
+that of the centered Gaussian with the limiting covariance.
+Taylor expansion for each factor has error $O(N^{-3/2})$
+at fixed arguments, and the limiting ball has positive Gaussian
+measure. Compactness gives the uniform bound.
+
+By \eqref{eq:lift}, after $p+2$ dates we also have
+\begin{equation}\label{eq:noise}
+  |e_t|+\max_i |M_t(i)/\varepsilon-w_i|
+      \le C_4 \max_{t-p-1\le j\le t}\|\zeta_j\|,
+\end{equation}
+where the maximum on the left is over controllers.
+Indeed their errors are exactly current innovation coordinates
+before division by $\varepsilon$, and clipping the past
+actions at perturbed widths changes them by at most a constant
+times these errors. In particular we can prescribe, over any
+fixed length, scaled innovations within $d'$ of
+$\varepsilon b_t(e_{\rm h}-e_{\rm l})$ for bounded $b_t$
+with a positive uniform probability, using the observed past
+only. After the memory of this prescription is filled the
+scalar errors are $(b_t+O(d'))/\sqrt N$ and the controller
+width errors are $O(d'/\sqrt N)$. The direct effects at
+positive lags vanish because $Q(e_{\rm h}-e_{\rm l})=0$.

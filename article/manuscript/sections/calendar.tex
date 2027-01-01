@@ -1,0 +1,222 @@
+\subsection{Routing the effects of a cutoff over one period}
+\label{sec:calendar}
+
+We now specify $\phi_k$ and $\psi_k$. A large activation in
+$\Cblk$ will favor further activations one period apart. At other
+dates it will move the cutoff into $\Dblk$, where the amount left
+passive in a narrow interval records a number in $[0,1]$. The
+main constraint on using these numbers is that a controller acts
+the same way at every date. A separation of time residues will
+ensure that the intended effects can be read without interference.
+
+\subsubsection{Dates for reading and transmitting numbers}
+
+Take a finite list of scalar updates of the form
+\begin{equation}\label{eq:gate}
+         z'_j=\cl{\sum_i a_{ji}z_i-c_j},\qquad c_j\ge1 .
+\end{equation}
+A prime represents an update one period later. We call the
+coordinates \emph{gates} and the expression inside the brackets
+the \emph{preclip}. The precise list is in
+\cref{sec:updates}. We allow a designated external input group
+$\extg$, a group $\inp$ for the budget, and a single output
+$\fir$. Some inputs to a conflict detector come from half a
+period away. For a logical gate with copies, every use of it is
+the average of its copies. A copy receiving a term from its own
+group uses the average excluding itself. We take sufficiently
+many copies that after summing coefficients of like terms, no
+individual coefficient exceeds $1/4$ in absolute value.
+In particular there are no individual self-edges. The copies
+have equal values on an exact trajectory started with equal
+values. In stochastic applications we will keep track of their
+individual errors.
+
+Write $1,\ldots,n_*$ for the physical gates, including all copies.
+For $L=2b$ assign them distinct slots $r_j\in(0,b)$ such that all
+unordered sums of two elements of
+$\mathcal S=\{0,r_1,\ldots,r_{n_*}\}$, including repetitions, are
+distinct modulo $b$. For example use
+$r_j=j+(2n_*+1)j^2$ and take $b>2r_{n_*}$. Equality of two
+sums then gives the same sum and sum of squares of the two
+indices. Increase $b$ further as needed below.
+
+We call a residue with an activation under study a \emph{marker}
+and use it as time origin. Its opposite is the residue $b$
+later. A slot of the first marker is at date $nL+r_j$, and
+that of the opposite is at $nL+b+r_j$. The lags are
+\begin{equation}\label{eq:lags}
+ \begin{array}{c|c}
+ \text{ordinary edge } i\to j& L+r_j-r_i\\
+ \text{edge to the opposite detector } i\to j& L+b+r_j-r_i\\
+ \text{edge from }\fir\text{ to its marker}& L-r_{\fir}.
+ \end{array}
+\end{equation}
+An ordinary edge reaches the next period of the same marker.
+A cross edge reaches the opposite marker's slot one period
+later from the first marker and two periods later in the reverse
+direction, as shown in \cref{fig:dates}. The last row uses
+the index of the unique output.
+
+\input{figures/dates}
+
+The nonzero ordered differences of elements of $\mathcal S$ are
+all distinct modulo $b$. Thus if an edge starts at any residue
+in $\mathcal S$ modulo $b$ and ends in that set, it must have
+started at its intended slot and ended at its intended target.
+The lift modulo $L$ then fixes which of the two markers receives
+the effect. In particular all ordinary and cross lags in
+\eqref{eq:lags} are distinct modulo $L$ after combining
+terms for each ordered pair and each lag type. Reserve more additional
+lags than there are edges in \eqref{eq:lags}, with distinct
+residues in $\{1,\ldots,b-1\}$ outside $\mathcal S-\mathcal S$
+modulo $b$. This is possible by increasing $b$ before setting
+$L,p$. Such lags from the designated slots reach neither a
+marker nor a designated slot.
+
+\subsubsection{The two sets of slopes}
+
+Choose distinct rational numbers $d_j$ between $8.25$ and
+$8.75$, with the smallest assigned to a copy in $\inp$. Let $\lambda>0$ be a small rational number and set
+$\eta=\lambda/10^6$. The contributions of the two $\Cblk$
+states are described by
+\[
+             g_1(v)=[5v],\qquad g_2(v)=[(5v-1)/4].
+\]
+At multiples of $L$ keep \eqref{eq:neg}. At the $2m$ lags
+of each nonzero residue use
+\begin{equation}\label{eq:phitable}
+ \phi_k(v)=
+ \begin{cases}
+  0, & k\equiv b,\\
+  (d_j g_1(v)+12\lambda\ind_{\{j\in\extg\}}g_2(v))/(2m),
+                  & k\equiv r_j,\\
+  \eta v/(2m),    & k\equiv b+r_j,\\
+  2v/m,           & \text{otherwise}
+ \end{cases}
+ \qquad(\bmod L),\quad 0\le v\le1 .
+\end{equation}
+We call the last residues \emph{blank} and $b+r_j$ the
+\emph{weakly inhibited} slots relative to the first marker.
+One blank residue contributes 4 to each derivative sum in
+\eqref{eq:sumc}. The only negative contribution is $-m\alpha$,
+and all individual slopes have magnitude at most $1/4$.
+
+For $\Dblk$ give each physical gate one interval of width
+$\lambda$. Its distance from the bottom of the block starts at
+\begin{equation}\label{eq:ramps}
+        l_j=
+        \begin{cases}
+           \delta+d_j-\lambda/2,&j\in\inp,\\
+           \delta+d_j+\lambda(c_j-1/2),&j\notin\inp .
+        \end{cases}
+ \qquad z_j(y)=\cl{(y-l_j)/\lambda}.
+\end{equation}
+Use one state per interval and one per intervening flat
+interval, including the bottom and top remainders.
+The group $\inp$ has no incoming edges. To the inputs in
+\eqref{eq:gate} for each other gate add $-1$ times the average of
+$\inp$. Denote the resulting individual coefficients by $a'_{ji}$,
+using the prescribed cross lags where appropriate. This extra term
+will cancel the common budget shift. We distribute it across enough
+$\inp$ copies, including when $\inp$ already occurs in the list.
+
+At the respective lags in \eqref{eq:lags} set
+\begin{equation}\label{eq:psitable}
+        \psi_k(y)=\lambda a'_{ji}z_i(y)
+   \quad\text{or, for the last row,}\quad
+        \psi_k(y)=(\lambda/4)z_{\fir}(y).
+\end{equation}
+At each reserved additional lag use an equal share of the
+negative sum of the functions in \eqref{eq:psitable}. Set all
+remaining $\psi_k$ to zero. Consequently \eqref{eq:sumd}
+holds, the individual slopes have magnitude at most $1/4$, and
+\begin{equation}\label{eq:smallmessages}
+                  \sum_k\norm{\psi_k}_\infty\le C_*\lambda
+\end{equation}
+for a constant determined by the finite list. Choose $\lambda$
+small enough that neighborhoods of $\delta+d_j$ containing the
+respective intervals and all shifts of magnitude up to
+$(2C_*+30+\max c_j)\lambda$ are disjoint and inside $(8,10)$.
+We will require $\delta\ll\lambda$.
+
+\subsubsection{The equations on two opposite residues}
+
+Here is the calculation the separation of slots permits. Suppose
+all $\Cblk$ activations in the needed history are on the two
+markers, and all passive choices in responsive $\Dblk$ states
+are made at slots of this pair. Write $v_n$ for $v_{nL}$ and set
+\begin{equation}\label{eq:bases}
+      H_n=\frac1{2m}\sum_{i=0}^{2m-1}g_1(v_{n-i}),\qquad
+      E_n=\frac1{2m}\sum_{i=0}^{2m-1}g_2(v_{n-i}).
+\end{equation}
+For the opposite marker use its own time origin. The term $H_n$
+is a scalar average, distinct from the row $H$ in
+\eqref{eq:reading}. Let $z_{j,n}=z_j(y_{nL+r_j})$. Allow an
+additive error $e_t$ in \eqref{eq:delay}. At the marker,
+\begin{equation}\label{eq:marker}
+      y_{nL}=A-\alpha\sum_{i=1}^m v_{n-i}
+                    +(\lambda/4)z_{\fir,n-1}+e_{nL}.
+\end{equation}
+At each slot $j$ let $b_{j,n}^{\rm opp}$ be the contribution
+in \eqref{eq:phitable} from the opposite marker. It lies between
+zero and $\eta$. Define
+\begin{equation}\label{eq:slotshift}
+   \Delta_{j,n}=
+    \frac{-d_j(1-H_n)+b_{j,n}^{\rm opp}+e_{nL+r_j}}{\lambda}.
+\end{equation}
+For $j\in\inp$ the reading is
+\begin{equation}\label{eq:input}
+                 z_{j,n}=[1/2-\beta/\lambda+\Delta_{j,n}].
+\end{equation}
+For every other gate,
+\begin{equation}\label{eq:slots}
+ z_{j,n}=\cl{\sum_i a_{ji}z_{i,n-1}-c_j+
+       12\ind_{\{j\in\extg\}} E_n+\Delta_{j,n}
+       +1/2-\beta/\lambda-\bar z_{\inp,n-1}} .
+\end{equation}
+On the common calendar of \cref{fig:dates}, write $z^{(a)}_{i,k}$
+for the value in period $k$ at slot $i$ of marker $a$, with
+$a=0$ for the first marker and $a=1$ for its opposite.
+For a target in period $n$ the summand in \eqref{eq:slots}
+uses $z^{(a)}_{i,n-1}$ on an ordinary edge of marker $a$.
+A cross edge $0\to1$ uses $z^{(0)}_{i,n-1}$ and a cross edge
+$1\to0$ uses $z^{(1)}_{i,n-2}$. Both lags are $L+b+r_j-r_i$
+by \eqref{eq:lags}. The budget term $\bar z_{\inp,n-1}$ is
+local to the receiving marker.
+These identities follow from
+\eqref{eq:delay} by subtracting $l_j$ and dividing by $\lambda$.
+A source at slot $r_i$ may also have passed the cutoff of another
+gate, but effects from that other gate reach only blanks by
+the ordered-difference property.
+
+If $H_n=H_{n-1}=1$ and the errors are at most $\kappa_0$,
+the difference between the preclip in \eqref{eq:slots} and the
+intended one including the external input is bounded by
+\begin{equation}\label{eq:nominalerror}
+            2(\eta+\kappa_0)/\lambda < 10^{-3}
+\end{equation}
+when $\kappa_0$ and $\delta$ are small enough. Indeed
+\eqref{eq:input} is then interior. With a silent opposite marker
+we can omit $\eta$ in this estimate. In particular the exact
+single-marker equations read the input
+\begin{equation}\label{eq:tapex}
+            \vartheta=\beta/\lambda=1/2-\bar z_{\inp}.
+\end{equation}
+
+In the finite population, write $s_i=M_t(i)/\varepsilon$ and let
+$S_j$ consist of the states of $\Dblk$ strictly below the
+responsive controller $j$. Since $\sum_{i\in S_j}w_i=l_j$ and $w_j=\lambda$, the
+\emph{actual} passive mass in $j$ divided by $\varepsilon\lambda$
+and the nominal reading are, respectively,
+\[
+  X=\clb{(y_t-\sum_{i\in S_j}s_i)/\lambda}{s_j/\lambda},
+  \qquad z_j(y_t)=\cl{(y_t-l_j)/\lambda}.
+\]
+They can differ when the counts fluctuate, but both are zero
+if $y_t\le0$. Clipping is 1-Lipschitz in each of the input
+and the upper endpoint, so
+$\lambda|X-z_j(y_t)|\le\sum_{i\in S_j\cup\{j\}}|s_i-w_i|$.
+See also \eqref{eq:widthbound} and \eqref{eq:noise} for the aggregate
+and finite-memory bounds. Strict margins protect zero or full
+use for small width errors during the wait. For accumulated
+fluctuations we retain the actual widths in \eqref{eq:actual}.

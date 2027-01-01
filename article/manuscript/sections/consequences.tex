@@ -1,0 +1,132 @@
+\subsection{Stationary weights and the hard-budget gap}
+
+We complete the proof at the stationary law of each finite
+system. In particular we must account for the time spent outside both
+regions even when the limiting probability of entering
+the costly cycle is zero. We use the waits in
+\eqref{eq:twowaits} and the additional observation
+length $b_N$ in \eqref{eq:mainwindow}.
+
+\begin{proof}[Proof of \cref{thm:transfer}]
+\partproof{1} With the finite updates of \cref{lem:program}
+proved in \cref{sec:machine} and the word laws of
+\cref{sec:calibration}, the choices in \cref{con:parameters}
+give the positive rational arm of \cref{con:words}.
+All counts of slots, widths, biases and probabilities are
+obtained by finite operations and terminating searches with
+rational tests. Equations \eqref{eq:reward},
+\eqref{eq:lowindex} and \eqref{eq:orbitcost} specify the
+rewards. Apply \cref{prop:price,prop:cycles} and the
+construction of $\Horb_q$ in \cref{sec:recurrence}.
+The map $\xi$ and $J$ are given by \eqref{eq:budget},
+\eqref{eq:tapex} and \eqref{eq:rescale}.
+
+\partproof{2} Apply \cref{prop:swap} with the chosen scaling.
+
+\partproof{3} We first give the stationary calculation for
+all $K/N\in J$. From $x\in\Ap_i$ use the following stop
+in \cref{lem:balance}. Wait the $t_{\rm in}$ initial dates
+and then $\min(S_i,\lceil\Twait\rceil)$ dates. If
+$S_i\le\lceil\Twait\rceil$, wait $b_N$ additional dates.
+At this point, in either case, stop if already in $\Ap$,
+and otherwise continue to the first hit of $\Ap$.
+All decisions to stop use the observed past. By
+\cref{lem:entrance} the expected additional wait to $\Ap$
+is $o(w_N)$ uniformly, taking $\xi_0<10^{-7}\delta^2\varepsilon^2$
+and using the Markov property. Relative to $\Twait$ this
+has exponentially small order by \eqref{eq:boundsr}, as do
+the preparation and $b_N$. Integration of \eqref{eq:twowaits}
+therefore gives scaled mean lengths $a_i+O(\ee^{-cN})$
+with \eqref{eq:waitmeans}, for some $c>0$.
+
+For uniformly bounded Lipschitz tests with a common Lipschitz
+constant, \eqref{eq:resident} permits replacement of the
+occupation before the truncated crossing by that of the
+corresponding reference trajectory. The first $3Lg_N$
+dates have negligible relative length. At each later date,
+on survival the expected absolute error with its survival
+indicator is $O(N^{-1/4})$ by \eqref{eq:resident}. The
+cumulative sum along any segment of a periodic trajectory
+differs from its length times the period average by a bounded
+amount. This proves \eqref{eq:segment} with
+$\epsilon_N=N^{-1/4}$, in particular for $c_q$.
+
+For $x\in\Ap_0$ put
+\[
+                   p_N(x)=\Prob_x(M_\tau\in\Ap_1\mid\mathcal V_N).
+\]
+On either side the joint probability of timeout and absence
+from the starting region is $o(N^{-1/4})$ by
+\eqref{eq:resident}. Thus \eqref{eq:twowaits} and
+\eqref{eq:challenge} give \eqref{eq:changes} with this
+$p_N(x)$ and the same $\epsilon_N$. By \cref{lem:balance}
+the stationary averages of the indicated tests differ by
+$O(N^{-1/4})$ from their integrals against
+\[
+  \frac{1}{1+Lp_0}\,\delta_\pi
+       +\frac{Lp_0}{1+Lp_0}\,\frac1L\sum_{x\in\Horb_q}\delta_x ,
+\]
+where $p_0$ is a convex average of the $p_N(x)$ and
+$\delta_x$ denotes unit mass at $x$. Taking $\psi=c_q$ and using
+\eqref{eq:cost}, \eqref{eq:orbitcost} and part (2) yields
+\begin{equation}\label{eq:finiteloss}
+                  \gap=\frac{(L+1)p_0}{1+Lp_0}+O(N^{-1/4}).
+\end{equation}
+
+Now take any sequence with $K/N$ in the specified compact
+set. Pass to a subsequence on which
+$p'_{1,N}=h_{s_N}(e(\xi(K/N)))\to u$.
+By \cref{prop:choose}, $p_N(x)\to\Phi(u)$ uniformly over
+starting grid points. Indeed the two probabilities in
+\eqref{eq:choose} sum to $1+o(1)$, and the stopping rule
+keeps the destination whenever it has reached either region
+at the end of the test. Hence \eqref{eq:finiteloss} and
+continuity of $f$ give \eqref{eq:transfer} along this
+subsequence. Every sequence has such a subsequence.
+Applying the argument to a sequence violating uniform
+convergence proves the stated uniformity.
+
+\partproof{4} Throughout $J$, \cref{prop:both} gives
+$p_0,1-p_0\ge\exp(-C_{19}s_N^2)$. In
+\eqref{eq:finiteloss} the leading fraction is at least
+$p_0$, and its difference from 1 in absolute value is
+$(1-p_0)/(1+Lp_0)$. Since $s_N^2\le\log_2\log_2 N$,
+both lower bounds dominate $N^{-1/4}$. Increasing the
+exponent $C'$ gives \eqref{eq:recover} for the gap.
+\end{proof}
+
+We can now locate the decision problem of \cref{thm:decision}
+in the classification of \cref{cor:criterion}. Its only
+ambiguity is the weight shared by the two attracting orbits.
+
+\begin{corollary}\label{cor:tie}
+For every $q\in I_*$ the orbits with minimum tree
+cost are exactly $\{\pi\}$ and $\Horb_q$. In particular
+\cref{thm:decision} holds with two such orbits, one of
+which is the strictly split fixed point. The conclusions
+persist if a full list of recurrent sites and an algorithm
+for the certified estimates in \cref{thm:statlog} are
+provided with the input.
+\end{corollary}
+
+\begin{proof}
+Take $K/N\in I_*$ tending to $q$. For any fixed ball around either
+$\pi$ or one site of $\Horb_q$ use a nonnegative Lipschitz
+test supported in the ball and equal to one at its center.
+By \eqref{eq:mixture}, the estimates in the proof of
+\cref{thm:transfer}\textup{(3)} and \eqref{eq:both},
+and continuity of the sites, its stationary integral is
+bounded below by an inverse power of $\log N$.
+If $U_q$ were positive at such a site, it would be
+bounded away from zero on a smaller ball. The integral
+there would be exponentially small by \eqref{eq:statlog}
+and the polynomial number of grid points. The hypotheses
+for this estimate at real $q$ hold by \cref{prop:local}. From any other
+periodic orbit there is zero cost $D_q$ to one of the
+two by the proof of \cref{lem:entrance}. Indeed the
+displacements there have arbitrarily small total action
+and are followed by deterministic motion onto the orbit.
+Such a starting orbit cannot minimize by Step 4 of
+\cref{thm:statlog}. At rational inputs the additional data can be computed
+by \cref{prop:cert,thm:statlog}.
+\end{proof}

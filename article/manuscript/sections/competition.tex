@@ -1,0 +1,275 @@
+\section{The probability of entering the costly cycle}\label{app:test}
+
+We analyze a crossing out of $\Ap_0$. The comparison
+in \cref{sec:mechanism} requires three estimates. We
+locate the time of comparison, obtain the joint law of the
+two sums at that time and relate the sign of the comparison
+to the destination of the count process.
+
+\subsection{The comparison window after a first ascent}
+\label{sec:competition}
+
+Let $t_0=t_{\rm in}+S_0$. In \cref{app:test} use
+the conditional law given
+\begin{equation}\label{eq:visit}
+             \mathcal V_N=\{S_0\le\lceil\Twait\rceil\}.
+\end{equation}
+Its probability tends to $1-\ee^{-L}>0$. Thus we may discard
+events of unconditional probability $o(1)$. Since
+$\mathcal V_N$ is known at the real stopping date $t_0$,
+the conditional laws of subsequent innovations given their
+observed past are the original ones. In particular, when
+we use the isolation estimate in \cref{prop:wait}\textup{(3)},
+we charge the probability of failure separately. We never
+condition these innovations on future entries of the
+auxiliary array.
+
+Use date $t_0$ as period zero of the ascending marker and
+index its slots by $t_0+nL+r_j$. With
+$\sigma,n_N,b_N$ from \eqref{eq:mainwindow}, write
+\begin{equation}\label{eq:logtimes}
+      t_N=\lfloor\log_R(1/\sigma)\rfloor,\qquad b_N=2Lt_N .
+\end{equation}
+Here $n_N,t_N$ count periods and $b_N$ counts raw dates.
+When $\clok$ has order $\sigma R^n$ and $\weight$ has order
+$2^{-n}$, their relative size changes near $n_N$. We have
+\begin{equation}\label{eq:scales}
+ 1\le t_N/n_N=O(1),\qquad
+ \sigma n_N^a=o(2^{-t_N})\quad\text{for every fixed }a>0 .
+\end{equation}
+All estimates through $b_N$ use \cref{prop:wait}\textup{(3)}
+with a sufficiently large fixed multiple of $\log N$.
+
+\subsubsection{Initialization before the comparison}
+
+For now use the nominal clipped readings $z_{j,n}$ of
+\cref{sec:calendar}, with group symbols for their averages.
+Let $\tau_{\rm b}$ be the first period $n\ge0$ with
+$\max(\lat_{+,n},\lat_{-,n})>0.05$, taking infinity if
+necessary. Until and including this period $\zgate=0$.
+When both latches were small in the preceding periods,
+$\alm$ and $\fir$ are zero by \eqref{eq:control}, because
+the opposite is silent. We use the
+\hyperref[par:quiet]{ascent from silence} in \cref{sec:ascent}
+and the preclip error margin whenever $H_n=1$.
+We next establish that this regime lasts long enough for the
+comparison to begin.
+
+Write $e_N=\sigma n_N^{1/4}$. By \eqref{eq:innovation} and
+\eqref{eq:logtimes}, with probability tending to one
+\begin{equation}\label{eq:smallinnov}
+            \max_{1\le j\le b_N}\norm{\zeta_{t_0+j}}\le e_N .
+\end{equation}
+After the initial memory, on a single rising marker with
+$H_n=H_{n-1}=1$, the nominal preclip errors relative to the
+intended equations are then $O(e_N)$ by
+\eqref{eq:noise}, \eqref{eq:input} and \eqref{eq:slots}, using zero opposite
+activity. We give the details of the startup to rule out
+memory of larger errors at the rare crossing.
+
+\begin{lemma}\label{lem:startup}
+For every fixed $k$, $\Prob(\tau_{\rm b}\le k)\to0$.
+There is a fixed integer $n_c$ such that the following
+properties hold simultaneously with probability tending
+to one.
+\begin{claims}
+\item The first period $n_0$ with $\ppp\ge0.4$ occurs by
+$n_c-25$. The power copies are all 1 from period $n_0+1$
+up to $\min(\tau_{\rm b},t_N)$. From $n_c$ in this range
+the marker is full, including a preceding memory of full
+marker samples, the readiness delays are 1 and $\extg=1$.
+\item For $n_0+2\le n\le\min(\tau_{\rm b},t_N)$,
+\begin{equation}\label{eq:weight}
+           c_8 2^{-n}\le\weight_n\le C_8 2^{-n}
+\end{equation}
+with fixed $c_8,C_8>0$. Through this range the working
+values in \cref{lem:program} differ from their ideal ones
+at the observed starting power by $o(2^{-t_N})$ uniformly.
+\end{claims}
+\end{lemma}
+
+\begin{proof}
+\partproof{1} On the retained histories of \cref{prop:wait},
+$H_n=1$ at the crossing and all other residues are silent.
+The recent levels stay in $[0.63,0.67]$ through at least
+$3p+3L$ further dates by \cref{lem:window}, whose length
+is $40(p+2)$. Thus all aligned gates apart from $\inp$
+remain zero through the expiry of the memory in
+\eqref{eq:noise} and of the previous $\inp$ input in
+\eqref{eq:slots}. Indeed the pre-crossing proof with upper
+level $0.70$ still applies. All subsequent nominal updates
+with full $H_n,H_{n-1}$ have errors at most $C_9e_N$,
+including the fraction of each current width by which the
+actual readings may differ from their nominal values.
+
+As long as power has not reached $0.4$, its first delay is
+zero. Neither latch can start by \eqref{eq:latches}, and
+$\clok$ and the working computation stay zero with strict
+margins. The variable $\weight$ can be positive during this
+part. In the absence of firing the marker rises under
+\eqref{eq:driftup} from recent values above $0.62$. Thus
+it reaches full capacity, and then $\extg$ reaches 1 after
+the averaging delay in \eqref{eq:bases}, unless power has
+already reached $0.4$. This proves a fixed bound on $n_0$.
+The copy margin in \cref{sec:updates} gives full power
+from $n_0+1$ onward as long as $H_n=1$.
+
+Each $\rdy_i$ is zero before $n_0+i$, possibly fractional
+there, and 1 from $n_0+i+1$ onward. At $n_0+2$ the variable
+$\weight$ is 1 since the preceding power is 1 and $\rdy_4$
+is still zero. It stays 1 up to the first update using the
+possibly fractional $\rdy_4$, which gives at least
+$1/2-O(e_N)$. Thereafter the recursion is halving with
+$O(e_N)$ errors until suppression. In any fixed number of
+periods $\clok$ remains $O(e_N)$ with a constant depending
+on that number since its initial value is zero. Until the
+first possible positive $\rdy_{20}$, the latch input has
+a strictly negative margin. By that time the three layers of
+\eqref{eq:comparison} use fully powered readings from dates
+on which $\weight$ is bounded below over the fixed horizon.
+Therefore $\widetilde l_\pm$ are negative with a strict
+margin for every remaining update on that horizon, by
+$\clok-\weight<0$ and the $O(e_N)$ errors. Hence both
+latches stay zero over any fixed number of periods for all
+large $N$ on these events. This reasoning applies up to a
+first possible violation. Without a latch there is no alarm
+or firing, so \eqref{eq:driftup} keeps the marker full after
+ascent. Take $n_c$ large enough for the indicated full and
+readiness histories. We may increase it by fixed amounts.
+
+\partproof{2} The halving recursion has accumulated absolute
+error $O(e_N)$ by a geometric sum. By \eqref{eq:scales}
+this proves \eqref{eq:weight}, allowing the bounded shift of
+$n_0$. For the computation compare with the ideal powered
+start using exactly the nominal average $\ppp_{n_0}$. Below
+the power threshold all working values are zero, and
+$\inp$ has its correct value up to $O(e_N)$ by the time it
+is used. After the possible first fractional delay the power
+is exactly 1. No computation row uses $\clok$. Iterating the
+Lipschitz bound of \cref{lem:program}\textup{(3)}
+and summing the geometric error bound, the error
+through any period $n\le\min(\tau_{\rm b},t_N)$ is bounded by
+\[
+                 C_{10}e_N D_{\rm c}^{t_N+2}=o(2^{-t_N})
+\]
+using \eqref{eq:gains}. The estimate includes the delay and
+output wires. Suppression has not yet occurred.
+\end{proof}
+
+\subsubsection{Amplification of the clock}
+
+The upper bound on $\clok$ uses a geometrically discounted
+error estimate. For a lower bound the clock can start at
+different dates from noise in different copies. We control
+its start without conditioning on later success of the
+comparison.
+
+\begin{lemma}\label{lem:clock}
+For each $\eta_0>0$ there are constants $c_{11},C_{11}>0$
+and a fixed $n_{11}\ge n_c$ such that, except for probability
+at most $\eta_0+o(1)$, for
+$n_{11}\le n\le\min(\tau_{\rm b},t_N)$ every nominal clock
+copy is between
+\begin{equation}\label{eq:clockbounds}
+               \min(1,c_{11}\sigma R^n)
+                          \quad\text{and}\quad C_{11}\sigma R^n .
+\end{equation}
+The upper bound holds also before $n_{11}$.
+\end{lemma}
+
+\begin{proof}
+For the upper bound, with arbitrarily high probability
+the errors on clock updates after the initial memory
+are at most $C_{12}(1+n)\sigma$ simultaneously. Use
+\eqref{eq:noise}, \eqref{eq:slots} and sum the tails
+in \eqref{eq:innovation} over periods, choosing $C_{12}$
+large. Before that memory expires the clock is zero.
+Since $\ppp\le1$ and $\zgate=0$, iteration of the upper
+bound using $\sum_{n\ge0}(1+n)R^{-n}<\infty$ gives the
+right endpoint in \eqref{eq:clockbounds}.
+
+For the lower bound take a large fixed $B_0$. Starting after
+$n_c$ use successive disjoint blocks of fixed length in
+periods, long enough to cover the memories in \eqref{eq:noise}
+and the previous $\inp$ term. For each block use the uniform
+ball probability after \eqref{eq:cov} and the bound on
+residual errors after \eqref{eq:noise}. Take zero
+centers except at the clock slots of its final period, where
+the prescribed centers for $\sqrt N\zeta$ are
+\[
+             2B_0\varepsilon\lambda(e_{\rm h}-e_{\rm l}).
+\]
+For sufficiently small fixed ball radii, on the regime of
+\cref{lem:startup} this gives a positive preclip error at
+least $B_0\sigma$ in every clock copy in that period.
+No prescribed center has a delayed effect on scalar errors.
+Conditional on the true past at the beginning of any block
+the probability of its prescription is at least a fixed
+positive number for large $N$. Thus a fixed number of trials
+suffices to obtain one success except with any prescribed
+small probability. At the end of the first successful block,
+say in period $j$, each clock copy is at least $B_0\sigma$.
+By \cref{lem:startup}, we may exclude with probability $o(1)$
+any decision during this fixed number of trials.
+
+Conditional on the observed past at this first success,
+the subsequent preclip errors while the regime continues
+are bounded simultaneously by
+\begin{equation}\label{eq:clocktail}
+       (B_0/8)\sigma R^{l/2}\qquad\text{in period }j+l,\ l\ge1
+\end{equation}
+up to $t_N$, with arbitrarily small failure probability if
+$B_0$ was large enough. Indeed the residuals from the last
+block have magnitude at most a fixed constant times the ball
+radius times $\sigma$. The new innovations have conditional
+tail bounds \eqref{eq:innovation}, giving a total exception
+bounded by $C_{13}\sum_{l\ge1}\exp(-c_{13}B_0^2 R^l)$,
+with adjusted constants for the finite delays. This use of
+the stopping property is at the first successful block, with
+no condition on later trials.
+
+Every excluding average is at least the current minimum.
+Starting at $B_0\sigma$, the minimum therefore grows by
+a factor at least $R$ before errors and clipping. The sum
+of the errors in \eqref{eq:clocktail} discounted by $R^{-l}$
+is less than $B_0\sigma/2$. Once all copies reach 1 they
+remain there under \eqref{eq:smallinnov}. Taking $n_{11}$
+at the end of the allotted trials and $c_{11}$ small enough
+proves the assertion. We allocate the total error $\eta_0$
+among the upper estimate, the trials and the subsequent
+tails.
+\end{proof}
+
+The clock estimate locates the first possible comparison and
+an interval on which the outcome can grow.
+
+\begin{corollary}\label{cor:window}
+For each $\eta_0>0$ there is a fixed integer $k_0$ such that
+with probability at least $1-\eta_0-o(1)$ both latches
+are zero through $n_N-k_0$. For
+$n_N+k_0\le n\le\min(\tau_{\rm b},t_N)$,
+\begin{equation}\label{eq:open}
+             \clok_n-\weight_n\ge c_{14}\,2^{-n_N}
+\end{equation}
+with a positive constant depending on $k_0$. In particular,
+for $\hat n=n_N-\lceil\sqrt{n_N}\rceil$,
+$\Prob(\tau_{\rm b}\le\hat n)\to0$.
+\end{corollary}
+
+\begin{proof}
+By \eqref{eq:mainwindow},
+$(2R)^{-1}<\sigma(2R)^{n_N}\le1$.
+The upper estimate in \eqref{eq:clockbounds} and
+\eqref{eq:weight} imply $\clok_n\le\weight_n/2$ through
+$n_N-k_0$ from the end of startup, for $k_0$ sufficiently
+large. The latch inputs are then strictly negative, since
+$\weight_n\gg e_N$ even after allowing three periods for
+\eqref{eq:comparison}. Before this comparison is available
+use the readiness bounds in \cref{lem:startup}. This argument
+through a first possible nonzero latch proves the asserted
+zero values. Starting at $n_N+k_0$, the lower bound in
+\eqref{eq:clockbounds} is at least twice the upper bound in
+\eqref{eq:weight}, after increasing $k_0$, with a difference
+bounded below as in \eqref{eq:open}. The conclusion at
+$\hat n$ follows by letting $\eta_0$ decrease to zero.
+\end{proof}

@@ -1,0 +1,430 @@
+\section{What the recurrent set determines}\label{sec:actions}
+
+The one-arm comparison in \cref{lem:freeorbit} gives a reward
+test for each periodic orbit. To use it we need to know which
+orbits carry stationary mass. We first show how to certify
+finiteness of the chain recurrent set. We then compute the
+rates governing stationary probabilities and isolate
+the case in which the rates leave the optimality question open.
+
+\subsection{A finite certificate for the recurrent points}
+
+A point is \emph{chain recurrent} for $F_q$ if for every
+$\epsilon>0$ it belongs to a nonempty circular list $(x_j)$
+in the simplex with $\|x_{j+1}-F_q(x_j)\|_{\TV}\le\epsilon$
+at every link, including the closing one. A limit of points
+on such lists with errors tending to zero is chain recurrent,
+by changing the two ends at the selected point and using
+continuity. All accumulation points of any forward trajectory
+are chain recurrent, by joining two late visits near the
+point. The same argument applies to accumulation in the
+past on a two-sided trajectory.
+
+We need no period bound as input. The following search uses
+the local form of the priority at the boundaries of its
+affine pieces.
+
+\begin{proposition}\label{prop:cert}
+If the chain recurrent set of $F_q$ is finite, it consists of
+periodic orbits and every forward trajectory approaches one
+of them with a fixed phase. For rational data, including $q$,
+there is an algorithm that halts exactly in this case and
+lists all these points as rational vectors.
+\end{proposition}
+
+The proof is in \cref{sec:estimates}. It combines a finite
+mesh test outside small balls about candidate sites with
+a linear test in the balls. At the latter step a trajectory
+with arbitrarily small displacements from a periodic orbit
+can be magnified because the local map about each site is
+positively homogeneous after recentering.
+
+\subsection{The cost of moving to another state distribution}
+
+The probabilities of paths between the listed sites depend
+on how the population can depart from its conditional mean.
+
+We use minimum accumulated action as in the study of transitions
+between limit sets by Freidlin and Wentzell
+\cite[Chapter~6, Sections~2--4]{FW}. Kifer
+\cite[p.~1676]{Kifer} develops the discrete-time theory for
+perturbations of deterministic maps and Markov chains.
+For continuous-time interacting jump processes, Borkar and Sundaresan
+\cite[Assumption~(B) and Theorem~2.2]{BS} obtain an invariant
+measure large deviation principle under conditions including
+a finite collection of equivalence classes covering all
+$\omega$-limit sets. Here a single step moves the whole
+population. We need bounds for the probability of each
+individual count vector, uniformly as the grid and the quota
+change. Our proof gives computable errors on the logarithmic
+scale.
+
+For probability vectors $v,w$ write
+$D_{\rm KL}(v\Vert w)=\sum_{j:v_j>0}v_j\log(v_j/w_j)$,
+infinite unless $\operatorname{supp}v\subseteq
+\operatorname{supp}w$. In the following definition $z=z(x,q)$
+is the original allocation of \eqref{eq:priority}.
+
+\begin{definition}\label{def:action}
+For $x,y\in\Delta$ put
+\begin{align}
+ I_q(x,y)&=\min_{\sum_{i,a}z_i^a v_i^a=y}
+          \sum_{i,a}z_i^a D_{\rm KL}(v_i^a\Vert P_i^a),
+                                      \label{eq:action}\\
+ D_q(x,y)&=\inf_{\substack{n\ge1,\ x_0=x,\ x_n=y}}
+              \sum_{j=1}^n I_q(x_{j-1},x_j),          \label{eq:quasi}
+\end{align}
+where $x_j,v_i^a\in\Delta$. The sum in \eqref{eq:quasi}
+is the action of the path. The path must have positive
+length even when $x=y$. For sets of endpoints take
+infima over their points.
+\end{definition}
+
+Write $M$ for a rational number greater than
+$\log(1/p_{\min})$. Every one-step cost is at most $M$,
+by using $v_i^a=y$. We give both the one-step and passage
+estimates here, with proofs in \cref{sec:estimates}.
+
+\begin{lemma}\label{lem:onestep}
+The function $I_q(x,y)$ satisfies
+\begin{equation}\label{eq:discrepancy}
+       I_q(x,y)\ge2\|y-F_q(x)\|_{\TV}^2,\qquad
+       I_q(x,F_q(x))=0 .
+\end{equation}
+Also $I_q$ has a computable modulus
+$\Omega(d)=C\sqrt d$, with $d$ the sum of the change in
+quota in absolute value and the two total variation
+distances. For grid data the transition kernel $P_{\rm W}$ of the
+original order satisfies
+\begin{equation}\label{eq:steplog}
+       \left|-\frac1N\log P_{\rm W}(x,y)-I_{q_N}(x,y)\right|
+                       \le C\log(N+1)/N
+\end{equation}
+with computable $C$.
+\end{lemma}
+
+\subsection{Replacing arbitrarily long paths by bounded segments}
+
+We need estimates for hitting a given grid point over
+an exponentially growing number of dates. We retain only a bounded
+number of segments of each path. Write $E_0,\ldots,E_s$ for the periodic orbits,
+$E_0=\{\pi\}$, and assume these form the finite chain
+recurrent set. For each $E_i$ choose
+$x_i\in\Delta_N$ within $|\mathcal X|/N$ of a prescribed
+site, and write $\tau_y^+$ for first positive entry to $y$
+under Whittle's order.
+
+All bounds below are for a fixed rational $q$ or uniformly
+for $q$ in a given closed rational interval on which a
+complete list of distinct recurrent sites is supplied as
+rational affine functions of $q$ with fixed permutation.
+In the latter case we assume the list is valid throughout,
+including at irrational $q$. A continuous function is
+called computable here if one can approximate it at
+rational points and obtain a uniform modulus of continuity
+to any prescribed rational accuracy.
+
+\begin{lemma}\label{lem:boundedpaths}
+Given any rational $\eta>0$, one can compute integers
+$n_0,N_0$ and rationals $\gamma,\delta_0>0$ such that,
+for $H_N=\lfloor\ee^{\gamma N}\rfloor$,
+\begin{equation}\label{eq:shortpath}
+ \ee^{-N(D_q(x,y)+\eta)}
+ \le\Prob_x(\tau_y^+\le n_0)
+ \le\Prob_x(\tau_y^+\le H_N)
+ \le\ee^{-N(D_q(x,y)-\eta)}
+\end{equation}
+for all $N\ge N_0$, $|q_N-q|<\delta_0$ and $x,y\in\Delta_N$.
+Moreover $D_q$ is continuous and computable jointly in
+$(q,x,y)$ on the specified domains, and
+\begin{equation}\label{eq:anchored}
+ D_q(x,x_i)=D_q(x,E_i)+o(1),\qquad
+               \min_i D_q(x,E_i)=0 .
+\end{equation}
+The errors are uniform with effective size bounds.
+\end{lemma}
+
+The key to \eqref{eq:shortpath} is that most of a very
+long path can be omitted when estimating its action.
+Between the first and last visits to a small ball about
+a recurrent point, one can connect the endpoints cheaply
+by following one period. The retained segments outside
+the balls are short except on events of arbitrarily high
+exponential cost. One sums over possible times of the
+retained segments, leaving their intervening histories
+unrestricted.
+
+\subsection{The stationary weights on a logarithmic scale}
+
+We observe the count chain at a geometrically distributed
+number of visits to the representatives. This preserves
+their relative stationary weights and permits intervening
+visits to other representatives. We can therefore use unrestricted paths in
+\eqref{eq:quasi}.
+
+\begin{definition}\label{def:trees}
+Give the arc $i\to j$ between distinct orbits the weight
+$D_{ij}=D_q(E_i,E_j)$. Put $D_{ii}=0$. Let $T_i$ be the
+minimum sum of arc weights in a spanning tree directed to $i$,
+meaning that every other vertex has one outgoing arc and
+reaches $i$ by following arcs. For one vertex the sum is
+zero. Define
+\begin{equation}\label{eq:U}
+ u_i=T_i-\min_j T_j,\qquad
+ U_q(y)=\min_i\{u_i+D_q(E_i,y)\}.
+ \end{equation}
+\end{definition}
+
+Within a periodic orbit the sites communicate at zero cost,
+so we may use any site in an endpoint orbit when computing
+these path costs. The following theorem gives the probabilistic
+interpretation of \eqref{eq:U}.
+
+\begin{theorem}\label{thm:statlog}
+Suppose the arm is strictly indexable with distinct indices,
+positive rational transitions and rational rewards. Suppose
+the chain recurrent set is finite at a rational $q\in(0,1)$.
+For any integer quotas with $K/N\to q$,
+\begin{equation}\label{eq:statlog}
+     -\frac1N\log\stat(y)=U_q(y)+o(1)
+                       \qquad(y\in\Delta_N),
+\end{equation}
+where $U_q$ is continuous and computable,
+\begin{equation}\label{eq:zeros}
+      U_q|_{E_i}=u_i,\qquad \{U_q=0\}=\bigcup_{i:u_i=0} E_i .
+\end{equation}
+This holds also at real $q$ on the budget intervals
+specified before \cref{lem:boundedpaths}. The error
+is uniform on the grid and on each such interval.
+For any rational tolerance one can compute $N_0$ and
+$\delta_0>0$ ensuring that tolerance for all $N\ge N_0$
+and $|K/N-q|<\delta_0$.
+\end{theorem}
+
+\begin{proof}
+We compute the probabilities of visits to the selected
+points, their stationary weights and the other grid
+probabilities. We then identify the zero set in \eqref{eq:zeros}.
+
+\prstep{1}{Visits to a finite list of grid points}
+Put $S_N=\{x_0,\ldots,x_s\}$, whose elements are distinct
+for large $N$. Write $\tau_S^+$ for first positive entry
+to a set $S$. By \eqref{eq:anchored} and iteration of
+the lower bound in \eqref{eq:shortpath} we have
+\begin{equation}\label{eq:tracehit}
+ \sup_x\E_x\tau_{S_N}^+\le\exp(o(N)),\qquad
+ \sup_x\Prob_x(\tau_{S_N}^+>H_N-1)
+                          \le\exp(-(M+1)N)
+\end{equation}
+for $H_N=\lfloor\ee^{\gamma N}\rfloor$ with any fixed
+$\gamma>0$, for large $N$. Here $M$ is the path bound
+following \cref{def:action}. For the tail, take tolerance
+less than $\gamma/4$, so each fixed block has conditional
+hit probability at least $\exp(-\gamma N/2)$ after
+increasing the size and decreasing the permitted budget
+error.
+
+Let $Q_{ij}=\Prob_{x_i}(M_{\tau_{S_N}^+}=x_j)$ and put
+$p=\sum_{k\ge1}2^{-k}Q^k$. For $i\ne j$ we claim
+\begin{equation}\label{eq:traceij}
+                  -N^{-1}\log p_{ij}=D_{ij}+o(1).
+\end{equation}
+Indeed, using $H_N$ from \eqref{eq:shortpath},
+\begin{align*}
+  2^{-n_0}\Prob_{x_i}(\tau_{x_j}^+\le n_0)
+            &\le p_{ij}\\
+            &\le\Prob_{x_i}(\tau_{x_j}^+\le H_N)
+                   +N^2\ee^{-(M+1)N}+2^{-N^2}.
+\end{align*}
+An arrival within $n_0$ dates is among the first $n_0$
+visits. For the upper bound truncate at $N^2$ visits
+and apply \eqref{eq:tracehit} with exponent $\gamma/2$
+to each time between visits. Now use \eqref{eq:shortpath}
+and $D_q(x_i,x_j)=D_{ij}+o(1)$ from
+\eqref{eq:anchored} and continuity at the initial site.
+
+\prstep{2}{Probabilities of the selected points}
+The stationary restriction to $S_N$, normalized there, is
+invariant for the matrix of next visits, including returns
+to the same point. Indeed in a two-sided stationary realization
+sum the probabilities of paths starting at the last visit
+to $S_N$ strictly before the terminal date. The probabilities of all such paths add
+to the mass at each terminal point in $S_N$, since the
+finite irreducible chain visits it in the past almost surely.
+The same decomposition at all terminal states gives the
+occupation identity
+\begin{equation}\label{eq:kac}
+       \int f\,\dd\stat=\sum_{x\in S}\stat(x)
+                  \E_x\sum_{t<\tau_S^+} f(M_t)
+\end{equation}
+for any nonempty set $S$ on the grid and bounded $f$. Here
+one takes the last visit up to and including the terminal
+date. In particular $\stat(S_N)\ge\exp(-o(N))$ by
+\eqref{eq:tracehit}.
+
+By the Markov chain tree formula
+\cite[Corollary~9.11]{AF}, the invariant weight at each
+vertex of a finite irreducible chain is proportional to
+the sum over trees directed to that vertex, each weighted
+by the product of its transition probabilities. The
+normalized restriction is invariant under $Q$ and
+therefore under $p$. The latter is positive by irreducibility
+of $Q$. Applying the formula to $p$ with \eqref{eq:traceij}
+and normalizing gives
+\begin{equation}\label{eq:traceu}
+                -N^{-1}\log\stat(x_i)=u_i+o(1).
+\end{equation}
+
+\prstep{3}{All grid probabilities}
+For a lower bound on $\stat(y)$ use
+$n_0\stat(y)\ge\stat(x_i)\Prob_{x_i}(\tau_y^+\le n_0)$
+for each $i$ and apply \eqref{eq:shortpath}. For the upper
+bound, in a stationary interval from 0 to $H_N$, take a
+visit to $S_N$ before the terminal date. The probability
+of no such visit is bounded by \eqref{eq:tracehit}. A union
+bound over possible dates of a visit gives
+\[
+   \stat(y)\le\ee^{-(M+1)N}
+         +H_N\sum_i\stat(x_i)\Prob_{x_i}(\tau_y^+\le H_N).
+\]
+Use \eqref{eq:shortpath} with arbitrarily small tolerance
+and $\gamma$ arbitrarily small, together with
+\eqref{eq:traceu}. This proves \eqref{eq:statlog} since
+$U_q\le M$. All these errors have effective size and budget
+bounds. The logarithm of a sum over the finite trees differs
+from the largest logarithm by at most the logarithm of the
+number of trees, and the factor $H_N$ costs at most $\gamma$
+on dividing the logarithm by $N$. All other errors come from
+\cref{lem:boundedpaths}, endpoint changes and
+\eqref{eq:tracehit}. Computability of $U_q$ follows from finite minima and
+\cref{lem:boundedpaths}.
+
+\prstep{4}{The zero set}
+For $i\ne j$, adding $i\to j$ to a minimizing tree at $i$
+and removing the outgoing arc at $j$ proves $u_j\le u_i+D_{ij}$.
+Hence $U_q=u_j$ on $E_j$. Two distinct orbits cannot have
+zero cost in both directions. Otherwise by joining paths
+of vanishing cost we obtain circular lists of vanishing
+step discrepancy through both orbits. Every site of the
+lists is eventually near the finite recurrent set, by the
+limit observation before \cref{prop:cert}. All steps would
+then respect the permutation, a contradiction.
+
+If $u_i=0$ there can be no $D_{ij}=0$ with $j\ne i$.
+Indeed the cycle formed by adding $i\to j$ to a minimizing
+tree at $i$ must contain a positive arc, since otherwise
+$D_{ji}=0$. Removing it would give a tree of smaller weight.
+Finally, $U_q(y)=0$ requires $u_i=D_q(E_i,y)=0$ for some
+$i$. A forward limiting orbit of $y$ has zero cost from
+$y$, so it must be $E_i$. Closing paths through this orbit
+shows $y$ is chain recurrent and belongs to $E_i$.
+\end{proof}
+
+We can now separate budgets where the fixed point is selected
+on the exponential scale from those where a comparison on a
+finer scale is necessary.
+
+\begin{corollary}\label{cor:criterion}
+Let $l_i$ be $V(q)$ minus the mean reward on $E_i$ for the
+original priority. In the setting of \cref{thm:statlog},
+\begin{equation}\label{eq:criterion}
+       \min_{i:u_i=0} l_i\ \le\ \liminf_N\gap
+           \ \le\ \limsup_N\gap\ \le\ \max_{i:u_i=0} l_i .
+\end{equation}
+In particular $T_0<\min_{i>0}T_i$ implies asymptotic optimality,
+and $T_0>\min_{i>0}T_i$ implies a positive lower limit for the gap. Each
+strict comparison at a rational budget admits a terminating
+certificate whenever it holds and the chain recurrent set is finite. The minimum
+of the empty set is $+\infty$.
+\end{corollary}
+
+\begin{proof}
+Any weak limit of the stationary laws is supported on
+$\{U_q=0\}$. Indeed \eqref{eq:statlog}, compactness, continuity
+and $|\Delta_N|\le(N+1)^{|\mathcal X|}$ give exponential
+exclusion outside every fixed neighborhood of the zero set.
+The weak limit is invariant under $F_q$, since on continuous
+test functions the one-step expectation converges uniformly
+on the grid to evaluation at $F_q$ by \eqref{eq:innovation}
+and continuity. Thus it is a convex combination of uniform
+laws on the indicated orbits. Use continuity of the priority
+reward, $\Vopt\to V(q)$ by \cref{lem:match}, and
+\cref{lem:freeorbit}, which gives $l_0=0$ and $l_i>0$
+for $i>0$. For the certificates use \cref{prop:cert} and
+approximate the finitely many $T_i$ to successively finer
+tolerances until a strict comparison is certified.
+\end{proof}
+
+At a strict split the tree comparison already characterizes
+\emph{exponential} accuracy against the hard-budget optimum.
+The issue at a tie is ordinary convergence to zero.
+
+\begin{corollary}\label{cor:exponential}
+Under the hypotheses of \cref{thm:statlog}, suppose the
+fixed point splits one state strictly. For every sequence
+$K/N\to q$,
+\[
+ \gap\le \ee^{-cN}\text{ for some }c>0\text{ and all large }N
+        \quad\Longleftrightarrow\quad
+             T_0<\min_{i>0}T_i .
+\]
+If $T_0=\min_{i>0}T_i$, the loss $V(q_N)-\Vopt$ is
+exponentially small, whereas $\gap>0$ eventually and
+$-N^{-1}\log\gap\to0$.
+\end{corollary}
+
+\begin{proof}
+At a strict split the cost at the supporting charge
+vanishes near $\pi$, also for all nearby quotas. If
+$T_0<\min_{i>0}T_i$, exponential exclusion outside
+this neighborhood and \eqref{eq:cost} suffice. If
+$T_0>\min_{i>0}T_i$ use \cref{cor:criterion}.
+
+Suppose now $u_0=u_i=0$ for some $i>0$. We first show
+that the linear part $A$ of $F_q$ on the tangent space
+at $\pi$ has spectral radius below one. By the proof
+of \eqref{eq:zeros}, $D_q(\pi,y)=0$ implies $y=\pi$.
+If $A$ has an eigenvalue of modulus at least one, take
+a small nonzero real vector $v$ in the corresponding
+one- or two-dimensional invariant space spanned by the
+real and imaginary parts of an eigenvector. The inverse
+powers on this space are bounded. The $n$-step path
+\[
+        x_j=\pi+(j/n)A^{j-n}v,\qquad 0\le j\le n,
+\]
+stays in the split cell and has step discrepancies
+$O(1/n)$. Its action is $O(1/n)$ since one can add the
+same discrepancy $w$ to every transition column $P$ in
+a step, using
+$D_{\rm KL}(P+w\Vert P)\le\sum_k w_k^2/P_k$ for small
+$w$ by $\log(1+t)\le t$. This contradicts
+$D_q(\pi,\pi+v)>0$.
+
+Use a norm in which $A$ strictly contracts, for example
+$\sum_{j\ge0}\|A^j v\|$ on the tangent space. A fixed
+small ball in this norm about $\pi(q_N)$ stays in the
+same split cell for large $N$. In it use Whittle's rule.
+Outside, use the construction of \cref{lem:match} with
+$h=1$ and target $\pi(q_N)$, possible by positivity.
+The planned distance in total variation contracts by a
+fixed factor at each outside step, with rounding error
+$O(1/N)$. Thus after a fixed number of steps from any
+start the state is in the ball except with probability
+$\ee^{-cN}$ for some $c>0$. Indeed while outside, small
+fixed errors suffice to enter in bounded time by the
+contraction and norm equivalence. Inside, the mean stays
+a fixed distance from the boundary. Apply
+\eqref{eq:innovation} to the chosen actions on this
+fixed horizon. In stationarity, summing \eqref{eq:bellman}
+at a supporting charge for $q_N$ over this rule's actual
+actions gives its loss to $V(q_N)$ as the mean slack.
+The slack vanishes in the ball and is bounded outside, giving
+the exponential bound on $V(q_N)-\Vopt$.
+
+Some site of $E_i$ has positive cost by \cref{lem:freeorbit}.
+At grid points tending to this site the stationary
+probability is $\exp(-o(N))$ by \eqref{eq:statlog}.
+The cost stays bounded below there, so
+\eqref{eq:cost} and subtraction of the exponentially
+small hard-budget loss give the assertion.
+\end{proof}

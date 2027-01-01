@@ -1,0 +1,127 @@
+\section{What the budget determines about the cost of recovery}
+\label{sec:exponent}
+
+In \eqref{eq:rare} we maximize the gain over Whittle's policy
+subject to an intervention frequency of at most $d$, as in
+\eqref{eq:gain}. The gain $\gain(d)$ is capped by
+$\gap=\Vopt-\Vw$. The best remaining loss relative to the
+hard-budget optimum is $\gap-\gain(d)$. In particular,
+$\gain(0)=0$ by \eqref{eq:performance} and $\gain(1)=\gap$.
+
+We now compare the hard-budget optimum and the two changed
+orders with the relaxed value $V$.
+Under the reference transitions, the number of arms available
+at or above the neutral state $D_0$ after $p+1$ dates has a
+binomial distribution. Although the transitions can change
+when this number falls below $K$, we will see that the mean
+shortfall under the reference law gives the leading cost for
+all three comparisons.
+
+Put $h_+=H+D$, $a=h_+\pi=1/2+\varepsilon\delta$ and
+\begin{equation}\label{eq:bin}
+ \begin{aligned}
+ E_{N,K}&=\frac1N\E(K-X)_+,\qquad X\sim{\rm Bin}(N,a),\\
+ I_{\rm cap}(q)&=q\log(q/a)+(1-q)\log((1-q)/(1-a)).
+ \end{aligned}
+\end{equation}
+By \eqref{eq:budget}, $a-q=\varepsilon A>0$. The indices in \eqref{eq:cheapest} are chosen so that
+\[
+       \sigma_*:=\min_{j\text{ below }D_0} c_j^1(0)
+                 =c_{C_1}^1(0)>0 .
+\]
+We use the final reward scale in \eqref{eq:orbitcost}.
+The following result includes policy $\mathrm B$ of
+\cref{thm:rare}\textup{(2)}, acting on every visit to $\Trig$.
+
+\begin{theorem}\label{thm:cap}
+There is a $c>0$ such that, uniformly for $q=K/N\in I_*$,
+\begin{equation}\label{eq:hardloss}
+     V-v=\sigma_* E_{N,K}\big(1+O(\ee^{-cN})\big)
+           \qquad(v=\Vopt,\Vr,\Vb).
+\end{equation}
+In particular the unavoidable cost is of order
+$N^{-3/2}\exp(-NI_{\rm cap}(q))$.
+\end{theorem}
+
+For the lower bound on $V-\Vopt$ in \cref{sec:budgetcost},
+couple the optimal rule to the reference proportions $Y_t$
+until its first positive cost. Count a shortage at $p+2$ only
+if $Y_{p+1}$ lies in the ball $\mathcal G_q$ about $\pi$
+defined there. Given the history through a first costly
+decision at any $t<p+2$, the probability of this joint event
+is exponentially small by \eqref{eq:interior}. By \eqref{eq:outside}, shortages with $Y_{p+1}$ outside the
+ball contribute exponentially little relative to $E_{N,K}$. For the upper bounds, the two changed
+orders have the same cost on small shortfalls and sufficiently
+short returns after large ones.
+
+\subsection{The frequency required for recovery}
+
+A shortage in \eqref{eq:bin} may last just one date. The
+intervention in \eqref{eq:freqb} addresses a much rarer event,
+a transition to the costly period. The minimum action required to reach that period
+determines the exponential rate of the intervention frequency.
+This rate can be computed even though we cannot in general
+decide whether the gain will vanish.
+
+Use $E_0=\{\pi\}$ and $E_1=\Horb_q$ in the notation of
+\cref{def:trees}. Write $B_i(q)=D_q(E_i,E_{1-i})$ for
+$i=0,1$. All assertions below apply on the full interval
+$I_*$ of \cref{prop:local}.
+
+\begin{theorem}\label{thm:barrier}
+For the arm in \cref{thm:range} the following hold.
+\begin{claims}
+\item $B_0(q)=B_1(q)=:B(q)>I_{\rm cap}(q)$.
+The function $B$ is continuous and computable. For some
+$c_0>0$ and any $q<q'$ in $I_*$,
+\begin{equation}\label{eq:strictB}
+                   B(q)-B(q')\ge c_0(q'-q).
+\end{equation}
+\item Uniformly for $q=K/N\in I_*$,
+\begin{equation}\label{eq:exponents}
+ \frac1N\log \Tret=B(q)+o(1),\qquad
+ -\frac1N\log \freqb=B(q)+o(1).
+\end{equation}
+For each rational tolerance one can compute a common $N_0$
+for the two errors, valid at every $N\ge N_0$.
+\end{claims}
+\end{theorem}
+
+To see why the two path costs agree, apply the finite
+passage estimates of \cref{lem:boundedpaths} first
+from one orbit, then from the other. The mean return
+time from the costly orbit has logarithm
+$N B_1(q)+o(N)$. The mean time between visits to
+$\Trig$ under the changed policy has logarithm
+$N B_0(q)+o(N)$. But \eqref{eq:freqb} and the lower
+bound in \eqref{eq:recover} imply
+$\log(\Tret\freqb)=o(N)$. Thus the path costs agree.
+The full comparison in \cref{sec:passages} gives
+effective errors using only exponential estimates.
+It also proves the strict inequalities, by controlling
+the cost of leaving a ball around $\pi$ and applying the
+resampling argument of \cref{lem:strict} to two budgets.
+
+In particular, let $K/N$ tend to $q$ within $I_*$ and allow frequency $d_N=\exp(-bN)$ with $b>0$.
+By \eqref{eq:rare}, \eqref{eq:freqb} and \eqref{eq:exponents},
+\[
+     \frac{\gain(d_N)}{\gap}\longrightarrow
+        \begin{cases}
+              1,& b<B(q),\\
+              0,& b>B(q).
+        \end{cases}
+\]
+For a computable $b$ strictly between the endpoint rates
+there is a unique computable budget separating these two
+regions, by \eqref{eq:strictB} and approximation by strict
+brackets. At $b=B(q)$ the exponent alone does not determine
+the fraction recovered. By \eqref{eq:rare} one must compare
+$d_N$ with $\gap/\crit$ at the actual size and quota.
+
+By Step~1 of the proof of \cref{thm:cap} in
+\cref{sec:budgetcost}, the binomial shortage probability has
+order $N^{-1/2}\exp(-NI_{\rm cap}(K/N))$. Both parts of
+\cref{thm:barrier} therefore imply that the interventions of
+policy $\mathrm B$ are exponentially less frequent than these
+shortages. In \eqref{eq:hardloss} the mean shortfall per arm
+has an additional factor of order $1/N$ relative to that probability.

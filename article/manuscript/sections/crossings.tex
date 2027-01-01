@@ -1,0 +1,331 @@
+\subsection{The two waiting times in the population}\label{sec:crossings}
+
+We now compare a continuous run of the actual policy to
+independent tests on disjoint time intervals. We need their
+probabilities to relative error $o(1)$. In particular we must
+account for attempts that begin in one interval and finish in
+the next.
+
+\subsubsection{Stopping at a real crossing}
+
+Start in either $\Ap_i$. Allow a fixed initial time $t_{\rm in}$
+covering the deterministic margins of \cref{sec:localization},
+the table memory, and the time for exact agreement in
+\cref{sec:recurrence}. From $\Ap_1$ call the full marker of
+the initial site's orbit the primary, and keep its calendar
+residue fixed. At the end of preparation we have the required
+initial histories except on a set of probability $O(\exp(-c_7N))$.
+This follows by continuity, \eqref{eq:innovation} over this
+fixed time and the strict margins of $\pi$ and \eqref{eq:locked}.
+The histories include a zero string in every residue from
+$\Ap_0$, and from $\Ap_1$ a full primary string and zeros
+elsewhere. Use the \hyperref[par:quiet]{history from silence}
+for $\Ap_0$ and the \hyperref[par:opposite]{history opposite
+a persistent marker} for $\Ap_1$, both in \cref{sec:ascent}.
+In either case the rising residue starts silent. On the primary
+a positive lock means $\lat_+=\zgate=1$ with
+$\lat_-=\cnf=\alm=\fir=0$ as in \eqref{eq:locked}.
+The strict gate conditions hold over any required fixed final
+part of the preparation. We use
+unconditional arrays from the beginning, adding the probability
+of failed preparation only once.
+
+Beginning with the next date, write $S_i$ for the number of
+dates to the first actual upward crossing in a specified set
+of residues. From $\Ap_0$ take all $L$ residues. From
+$\Ap_1$ take only the residue opposite the primary. Thus
+$t_{\rm in}+S_i$ is a stopping time in the observed process.
+Let $\lambda_0=L,\lambda_1=1$. Write $x_t^{(i)}$ for the
+corresponding reference trajectory, constant $\pi$ or the
+specified phase of $\Horb_q$, with the time origin of the
+original start.
+
+\Cref{fig:windows} shows a block $[u,v]$ of $Lw_N$ dates.
+For an interior first crossing from $\Ap_0$ we compare a
+continuous run of \eqref{eq:table} with a test restarted from
+zeros at $u$ on the same array. On the rising residue a
+common string of $m$ consecutive zeros in the preceding $g_N$ samples
+synchronizes the two runs. The proof shows when isolation
+of the other residues gives agreement with the actual counts
+from this string through the crossing. After $t_{\rm in}+S_i$
+we use the original transition law given the observed history
+and bound failures of subsequent isolation separately.
+\input{figures/windows}
+
+In part~(3) the first ascent history refers
+to the bounds in \cref{sec:ascent} on the rising residue.
+When a primary is present, the
+\hyperref[par:opposite]{second history} also describes its gates.
+
+\begin{proposition}\label{prop:wait}
+Uniformly over the two starting regions on the grid and
+$K/N\in J$, the following assertions hold.
+\begin{claims}
+\item For each fixed $h_{\max}>0$ there is a constant $c_7'>0$
+such that, uniformly in $0\le h\le h_{\max}$,
+\begin{equation}\label{eq:exp}
+             \Prob_x(S_i>h\Twait)=\exp(-\lambda_i h)
+                                           +O(\ee^{-c_7'N}).
+\end{equation}
+\item For each fixed $h>0$ there exists $C_7'>0$ such that
+\begin{equation}\label{eq:marginal}
+ \sup_{3Lg_N\le t\le h\Twait}
+ \Prob_x\{S_i>t,\ \|M_{t_{\rm in}+t}-
+              x_{t_{\rm in}+t}^{(i)}\|>C_7' N^{-1/4}\}=o(N^{-1/4}).
+\end{equation}
+\item Fix $C_7,h>0$. On $S_i\le h\Twait$, except on events of
+total probability $O(\ee^{-c_7'N})$ for some $c_7'>0$, the crossing residue has the first
+ascent history of \cref{sec:localization}. From $\Ap_0$ every
+other residue is silent in $\Cblk$ for any fixed preceding
+margin and through $C_7\log N$ further dates. From $\Ap_1$
+the primary has a full preceding margin with its positive
+lock, and all other residues outside the pair are silent.
+\end{claims}
+\end{proposition}
+
+\begin{proof}
+We couple continuous isolated trajectories to the policy and
+also use shorter independent tests on the same array.
+We first establish the coupling at the first passage, including
+the isolation in part (3).
+
+\partproof{1} In the designated residues run \eqref{eq:table}
+from artificial zero strings, continuously from the first sample
+after preparation. From $\Ap_1$ include a continuous primary
+trajectory from a full string. Let $\widehat S_i$ be the first
+upward crossing time among the zero starts. We work on a fixed
+multiple of $\Twait$ with a further $O(Lw_N)$ margin. We can
+discard overall probability $o(1)$ for initial failure,
+irregularity, bad backgrounds or failure of \cref{lem:string}.
+
+From $\Ap_0$, \eqref{eq:dominate} and monotonicity bound the
+real counts above by the corresponding continuous isolated
+counts, so $S_0\ge\widehat S_0$. From $\Ap_1$ the primary
+and its opposite agree with their isolated counts up to and
+including the first primary downward or opposite upward
+crossing. Indeed the primary maintains activity above the
+threshold until that date. By \cref{lem:silence} all other
+residues outside this pair remain zero. Both $\fir$ effects
+are absent by the \hyperref[par:opposite]{second history}
+in \cref{sec:ascent}, so \eqref{eq:dominate} is equality.
+This also justifies the assertions inductively up to the first
+of the two real or isolated events.
+
+Divide the dates after preparation into test intervals of
+$Lw_N$ dates separated by gaps of $D'$ dates, a fixed multiple
+of $L$ greater than $p+2$. At the start of each interval run
+a new isolated test from zeros on each designated residue,
+using exactly its $w_N$ samples within the interval. A test
+succeeds if it gives an upward crossing. The tests in different
+intervals are independent since even the preceding table
+memories are disjoint. Within one interval each test succeeds
+with probability $r_N$. Conditional on the background the
+tests on different residues are independent, since only the
+fresh coins of their own sample dates are used. On good
+backgrounds each conditional probability is uniformly $o(1)$
+by the first-positive-output bound in \cref{lem:rn}. Bad
+backgrounds in one interval have probability $o(r_N)$.
+Consequently any pair has joint success probability $o(r_N)$,
+by conditioning and bounding one factor by $o(1)$. Thus the
+probability of at least one success in an interval is
+\begin{equation}\label{eq:trial}
+                       \lambda_i r_N(1+o(1)).
+\end{equation}
+
+For a test block $[u,v]$ of $Lw_N$ dates the following
+windows locate a potential first crossing at $t$. We truncate
+each window at the start of observation.
+\[
+ \begin{array}{ll}
+ u+6Lg_N<t<v-6Lg_N & \text{interior crossing},\\
+ |t-e|\le6Lg_N,\quad e\in\{u,v\} & \text{test on }[e-8Lg_N,e+8Lg_N],\\
+ {[u-2Lg_N,v+2Lg_N]} & \text{isolation on the other residues}.
+ \end{array}
+\]
+Each success implies a crossing of a continuous trajectory
+no later than the successful sample, by monotonicity. Conversely,
+suppose a continuous zero start has its first crossing inside
+a test interval more than $6Lg_N$ dates from both ends.
+In its preceding $g_N$ samples there was a zero string by
+\cref{lem:string}. The fresh test, which has been bounded
+above by this continuous trajectory, agrees with it at the
+end of the string and thereafter. Thus that interval has a
+success.
+
+We bound first crossings near the boundaries, including gaps.
+Around each interval boundary take the dates within $8Lg_N$
+of it, truncated at the start of observation. For any first
+crossing within $6Lg_N$ there is a successful test from
+a zero string at the start of the larger window. The preceding
+$g_N$ samples supply a zero string, or the original initialization
+suffices. The fixed gaps are covered for large $N$. The number
+of windows is $O(1/r_N)$ and the probability per residue and
+window is $O(g_N r_N/w_N)$ by \cref{lem:pack}. This gives
+total probability $o(1)$. The same covering argument with
+maximal starts applies to the first downward passage of the
+primary, both in the interiors and near the boundaries.
+Its entire probability is $O(r_N(N-K)/r_N(K))+o(1)=o(1)$
+by \cref{lem:strict}.
+
+We conclude that the first successful interval determines
+$\widehat S_i$ up to an error of at most $Lw_N+D'$ outside
+an event of probability $o(1)$ on the indicated horizon.
+By independence and \eqref{eq:trial}, the probability of no
+such interval by $h\Twait$ tends to $\exp(-\lambda_i h)$.
+Indeed the number of complete intervals is $(h+o(1))/r_N$.
+The last incomplete interval has success probability $O(r_N)$.
+
+It remains to check that a first isolated ascent from
+$\Ap_0$ is realized by the actual policy. For each interval
+and each successful test in it enlarge the interval on both
+sides by $2Lg_N$ dates. Impose \eqref{eq:ordinary} on every
+\emph{other} residue over this enlarged interval, starting
+no earlier than observation. Conditional on the background
+and the tested residue's coins, the probability of failure
+is uniformly $o(1)$. Hence the probability of a specified
+success together with such a failure is $r_N o(1)$. Summing
+over $O(1/r_N)$ intervals and at most $L$ choices still costs
+$o(1)$. We use this same assertion from $\Ap_1$.
+
+At $\widehat S_i$ away from the boundary, every other continuous
+trajectory being used has attained its initial endpoint string
+during the first $g_N$ samples of that interval. This follows
+from \cref{lem:string} and the absence of earlier crossings.
+Ordinary errors retain these endpoints, by
+\eqref{eq:driftdown}--\eqref{eq:driftup}. From $\Ap_0$
+the other real residues are then zero by domination. On the
+crossing residue an isolated zero string in the preceding
+$g_N$ samples is also a real zero string. By then all other
+residues have been silent for more than the required margin.
+Until the crossing no aligned $\fir$ term is possible by
+the \hyperref[par:quiet]{first history} in \cref{sec:ascent}.
+Thus from the end of this string \eqref{eq:dominate} is
+equality, up to and including the crossing. We have
+$S_0=\widehat S_0$. For $\Ap_1$ equality has already been
+proved in the absence of a primary descent.
+
+All errors in this argument are exponentially small, uniformly
+on bounded ranges of $h$. Indeed the conditional bound in
+\cref{lem:rn}, the exception to \eqref{eq:ordinary} on a
+fixed multiple of $Lw_N$ dates and the background failure
+divided by $r_N$ are $O(\ee^{-cN})$ for some $c>0$, by
+\eqref{eq:hoeff} and \eqref{eq:boundsr}. This gives that
+rate for the relative error in \eqref{eq:trial} and the
+sum of enlarged-interval exceptions. For primary descents
+use \cref{lem:strict}. For missing endpoint strings use
+the end of the proof of \cref{lem:string}, where the
+conditional failure bound is doubly exponential before the
+union bound and the background error is exponentially small.
+Boundary tests and unfinished intervals have exponentially
+small errors since $g_N/w_N$ and $r_N$ do. For $k$ complete tests up to $h\Twait$,
+$|k r_N-h|=O(1/w_N+r_N)$ due to the fixed gaps.
+Taking logarithms of the no-success probability over $k$
+intervals now gives \eqref{eq:exp}, decreasing the positive
+constant in the exponent as necessary.
+
+\partproof{2} For each deterministic $t$ in the stated range
+use the last $2Lg_N$ dates before $t_{\rm in}+t$. With
+probability $1-o(1)$ they satisfy \eqref{eq:ordinary} on
+all residues. No union over $t$ is required. On $S_i>t$
+we may exclude earlier isolated crossings in the zero starts
+and a primary descent, by part (1) and its coupling. In the
+first $g_N$ samples of this short stretch every continuous
+trajectory attains its initial string. These strings persist.
+For the real process this gives silence everywhere from
+$\Ap_0$, and the full primary with all other residues silent
+from $\Ap_1$.
+
+To pass from these actions to states, use \eqref{eq:innovation}
+over a fixed final number of dates, taking the maximum
+innovation norm at most $N^{-1/4}$ with exceptional
+probability $O(\exp(-c\sqrt N))$. In the first case
+all responsive amounts are zero after the memory expires.
+In the second the primary retains full power and lock with
+zero alarm. With the full marker pattern the readings of
+$\inp$ approach their prescribed values, and all strict
+clips agree with \eqref{eq:locked} after a fixed further
+margin by \eqref{eq:slots}. By the Lipschitz equations
+over this fixed memory, all actual controller amounts are
+within $O(N^{-1/4})$ of the prescribed ones. Apply
+\eqref{eq:lift} over the last $p+1$ dates. The probabilities
+of failures before this fixed segment are exponentially small
+by the estimates of part (1) and the union bound for
+\eqref{eq:ordinary} on $2Lg_N$ dates. The bounds do not
+depend on $t$, proving \eqref{eq:marginal}.
+
+\partproof{3} The enlarged interval and endpoint strings
+in part (1) give the preceding isolation. The two histories
+in \cref{sec:ascent} give the same bounds on the rising
+residue, with the \hyperref[par:opposite]{second history}
+also specifying the primary when present. From $\Ap_0$ the other isolated zero
+strings remain zero by \eqref{eq:ordinary} and the same upper
+comparison holds for the actual counts after the crossing.
+The enlarged interval covers $C_7\log N$ further dates.
+The bounds at the crossing itself, including recent values
+in $[0.63,0.67]$, extend over $p+3$ further dates on
+regularity by \cref{sec:ascent}.
+\end{proof}
+
+\subsubsection{A crossing opposite the primary}
+
+The outcome from $\Ap_1$ does not require the fluctuation
+comparison. Full power on two opposite markers activates
+both alarms. We state the result for the post-crossing time
+used in the stationary argument.
+
+\begin{lemma}\label{lem:challenge}
+Let $b_N\to\infty$ be integer with $b_N=O(\log N)$ and put
+$t_1=t_{\rm in}+S_1$. Uniformly for starts in $\Ap_1$ and
+$K/N\in J$,
+\begin{equation}\label{eq:challenge}
+ \Prob_x\{S_1\le\lceil\Twait\rceil,\ M_{t_1+b_N}\notin\Ap_0\}
+                                               =o(N^{-1/4}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the histories and error bounds of \cref{prop:wait}. At
+the real stopping date $t_1$, by \eqref{eq:innovation} the
+next $b_N$ innovations have maximum norm at most
+$N^{-1/4}$ with exceptional probability $O(\exp(-c\sqrt N))$,
+uniformly
+in the observed past. We intersect these events using their
+individual failure bounds. In particular we do not condition
+the innovation law on any future table variables.
+By \eqref{eq:noise} all errors are ordinary after $p+2$
+more dates. During this initial memory the ascending marker
+stays in $[0.63,0.67]$, by \cref{lem:window}. The primary
+is still full by \eqref{eq:ordinary} on the other residues
+in the enlarged interval of \cref{prop:wait}. All residues
+outside the pair stay zero by \cref{lem:silence}, and later
+by \eqref{eq:upper} once errors are ordinary.
+
+Until the ascending power first reaches $0.4$ on average,
+neither conflict detector can turn on. Its two inputs sum
+to at most $8(1+0.4)<14$. The negative latch is zero on
+the primary by suppression, and on the ascending side by
+the delays of power and \eqref{eq:latches}. Both alarms
+remain zero. The ascending marker must reach this power
+threshold in bounded time. Otherwise it continues to rise
+by \eqref{eq:driftup}, reaches full capacity and has
+$\extg=1$ with a strict margin after the $2m$ sample average
+in \eqref{eq:bases} fills. With the small preclip error
+of \eqref{eq:nominalerror} this gives power at least $0.4$
+at the next update.
+
+All power copies on the new side are then 1 within one
+more period. Over the next fixed number of periods needed
+for the cross inputs both marker levels stay above $0.6$
+by \cref{lem:window}. Thus both conflict detectors, then
+both alarms and outputs $\fir$, reach 1, even if a latch
+changes in the meantime. Each alarm sustains itself while
+its own marker stays above $0.35$, since $H_n=1$ there
+regardless of the opposite level. By \eqref{eq:clear} and
+then \eqref{eq:driftdown}, the two markers reach zero strings
+within a fixed time. They remain zero, and \eqref{eq:lift}
+with the innovation bound gives \eqref{eq:challenge}.
+\end{proof}
+
+For a first crossing from $\Ap_0$ there is no second full
+power. Its outcome will depend on fluctuations accumulated
+over a number of periods of order $\log N$.

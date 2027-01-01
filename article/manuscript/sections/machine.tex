@@ -1,0 +1,310 @@
+\subsection{A finite list of updates for the required frequencies}
+\label{sec:machine}
+
+We prove \cref{lem:program}. The machine has a fixed finite
+description. Its input is the real number
+$\vartheta=\beta/\lambda$ in \eqref{eq:tapex}. It runs
+increasing finite simulations and uses their outputs to
+select a binary word. A separate scale variable will tend to
+zero even while the number of simulated steps increases.
+
+\subsubsection{Selecting a word without branching on a real input}
+
+We specify a deterministic tape procedure augmented by finitely
+many real registers in $[0,1]$. At one elementary step the tape
+control can request a fixed clipped affine computation on the
+real registers. Only the tape control and digital tape symbols
+can affect the next instruction, including how many times any
+loop is executed. Thus a fractional result of a real comparison
+cannot affect the running time.
+
+At stage $s=1,2,\ldots$ the procedure uses the first $s$
+programs of \cref{sec:transfer}. Deleting the leading one
+from the binary notation of $e$ gives description $e$. We
+can fix a finite alphabet, an end marker on the input and
+a fixed number of tapes for these programs. Each description
+is a list of deterministic instructions indexed by state and
+scanned symbols, giving writes, moves, next state and optional
+output bit. Encode finite tuples and lists by the length
+convention of \cref{sec:transfer} with a leading list length.
+In particular conversion between a table and its index is
+effective.
+
+First compute $h_s(e)$ for $1\le e\le s$ by simulating $s$
+steps of each program and applying \cref{con:queue} at each
+step. This takes polynomial time in $s$ on ordinary tapes.
+One can scan the transition table at every step and keep a
+tape segment of length $O(s+\log(s+1))$ per simulated tape.
+Between two target completions in the queue service, the
+denominator of the running value divides the denominator of
+the last attained target times $s!$, using denominator one
+at initialization. All target descriptions read so far have
+length at most $s$. This bounds the bit lengths by
+$O(s\log(s+1))$, and the rational operations by polynomial
+time using elementary integer arithmetic.
+
+Use dyadics $b_{e,s}$ within $2^{-s-2}$ of the endpoints $b_e$
+in \eqref{eq:coding}. These can be found by bisection and
+squaring for $2^{-1/2}$ followed by dyadic subtraction.
+In the real registers, using $\vartheta$ preserved from
+initialization, form
+\begin{equation}\label{eq:decode}
+ \begin{split}
+   x_j&=[2^j\vartheta]\qquad(0\le j\le s),\\
+   B_{s,e}&=\max_{0\le j\le s}
+       \min\big\{[2^s(x_j-b_{e-1,s})],\
+                     [2^s(b_{e,s}-x_j)]\big\}
+                     \qquad(1\le e\le s).
+ \end{split}
+\end{equation}
+Take a running maximum, reusing a fixed number of registers.
+A dyadic can be formed by successive averages with its bits
+in reverse order. For either test clip the difference first
+and double with clipping $s$ times. A minimum is
+$[x-[x-y]]$ and a maximum is $[y+[x-y]]$. Thus all coefficients
+belong to a fixed finite list. For $j<h_*$ one has $x_j\le
+0.4$, and for $j>h_*$ one has $x_j=1$. For $j=h_*$,
+$x_j=\xi\in[3/5,4/5]$. On a compact subset disjoint from
+$B_{\xi}$ the distances to all endpoints have a common positive
+lower bound and the codes in \eqref{eq:coding} are bounded.
+Consequently for all large $s$ uniformly there,
+$B_{s,e}=\ind_{\{e=e(\xi)\}}$ for $1\le e\le s$.
+
+For a binary sequence $(a_j)$ padded by zeros represent its
+stack as $x=\sum_{j\ge1}3a_j4^{-j}$. Read the first bit as
+$[2x-1/2]$, pop it by $[4x-3a_1]$, and push $a$ by
+$[(3a+x)/4]$. These identities follow from the disjoint intervals
+$[0,1/4]$ and $[3/4,1]$ for the two possible leading digits.
+The use of separated radix-four digits for saturated linear
+simulation goes back to Siegelmann and Sontag
+\cite[Theorem~2 and Sections~3.1--3.3]{SS}. We use digits
+0 and 3 for a tape with a zero tail.
+
+For each $e$ let $v_{s,e}$ be the stack for the word of
+length $s$ consisting of $\lfloor s h_s(e)\rfloor$ ones and
+then zeros. Push in reverse order. Retain the single register
+\[
+                  v_s=\max_{1\le e\le s}\min(v_{s,e},B_{s,e}).
+\]
+This can be done as each $B_{s,e}$ is calculated. Uniformly
+on each compact subset of $[3/5,4/5]\setminus B_{\xi}$, for
+all sufficiently large $s$ the selected stack represents
+the required word exactly, with the all-zero word for code 0. All auxiliary real registers
+used in selection are overwritten at the next stage. The
+whole preparation uses polynomially many elementary steps
+at stage $s$ and has duration independent of $\vartheta$.
+
+\subsubsection{Timing of the binary output}
+
+Following preparation, repeat a sequence of $s+2$ bits
+$2^{s^2}$ times. Begin every repetition with two fixed bits
+1 and 0, so that even an ambiguous decoding gives each
+output some periods of use. For the remaining $s$ bits copy
+$v_s$ to a working register and take $s$ consecutive top
+bits by the operations just given. Hold each of the $s+2$
+bits for $2s^2+O(1)$ steps with identical timing, using a
+tape head that traverses a marked string of length $s^2$
+and returns. The number of bits processed can
+be counted by a second head traversing $s$ marks. A binary
+counter of $s^2$ bits initially zero, advanced until overflow,
+gives the number of repetitions. Its increment and return,
+resetting the head on the $s$ marks and copying the register
+cost $O(s^2)$ further steps per repetition. Each instruction
+takes a fixed number of elementary steps, or can be regarded
+as a single transition of a multitape control with a fixed
+finite set of register operations. In the latter convention
+the two traversals use $2s^2$ moves. During a hold present
+the bit and its complement. At other steps set the outputs
+to zero. Even in stages where the bit could be fractional,
+its only uses are in the real register operations and the
+output. No count of steps depends on the selected word.
+
+Write $s(j)$ for the stage of elementary step $j$. Since the
+length of stage $s$ is $\Theta(2^{s^2}s^3)$,
+\begin{equation}\label{eq:stepstage}
+                   s(j)=\lfloor\sqrt{\log_2 j}\rfloor+O(1).
+\end{equation}
+For any large $j$, the steps up to $j$ before the last two
+stages, meaning those numbered less than $s(j)-1$ in stage
+order, number $o(j)$. In the remaining stages each complete
+repetition has frequency of ones within $O(1/s)$ of $h_s(e)$
+for its own stage $s$ and $e=e(\xi)$, counting the two fixed
+bits and overhead as exceptions. The non-hold fraction is $O(1/s)$ and the
+fraction of dates within any fixed distance of a change of
+hold is also $o(1)$. The two preparations and any bounded
+number of incomplete repetitions take polynomially many steps
+in $s(j)$, hence $o(j)$. By \eqref{eq:speed}, both relevant
+values of $h_s(e)$ differ by $o(1)$ from
+$h_{\lfloor\sqrt{\log_2 j}\rfloor}(e)$. These estimates apply
+to counts through every earlier cutoff $j'\le j$ with error
+$o(j)$, since in each relevant stage at most one further
+repetition is cut short. They remain valid under a fixed
+bounded shift and a fixed integer time dilation, by
+\eqref{eq:stepstage} and \eqref{eq:speed}.
+
+\subsubsection{Clipped affine simulation with decay}
+
+We give the implementation details needed to control the real
+machine on long transients and on circular lists. Each tape
+is encoded by two stacks, one to the left of its head and
+one starting at the head to the right. A finite alphabet
+uses a fixed number of parallel bit tracks with blank coded
+by zeros. To move right, pop the current symbol and push the
+written symbol on the left stack. To move left, replace the
+current symbol by the written one and push the popped left
+symbol on the right. For a stationary head just replace the
+current symbol. With indicators of the finitely many control
+states and read bits, each branch is a Boolean conjunction,
+implemented on $k$ literals by clipping their sum minus $k-1$.
+Complements use $[1-x]$. For an indicator $a$, the expression
+$[x+a-1]$ passes a unit register $x$ exactly on its branch.
+Summing the selected outputs gives the next configuration.
+This also implements the finite register instructions and
+conditional overwriting. Hence one elementary step uses a
+finite number of layers of clipped rational affine operations.
+The simulating tape control is a fixed procedure for all
+$s,e,h_*$.
+
+We carry a scale $v$ and store each represented value $x$
+as $vx$. In an affine expression replace every constant by
+that constant times $v$, writing $\varphi$ for the resulting
+linear combination of scaled inputs. For each unit clip in
+the simulation use two layers,
+\begin{equation}\label{eq:scaleclip}
+           \cl{M\big(\cl{\varphi/M}
+                      -\cl{(\varphi-v)/M}\big)} ,
+\end{equation}
+with an integer $M$ larger than the absolute coefficient
+sum plus 2. At full power this gives $[\varphi]_v$ exactly.
+For every physical gate with zero intended constant term,
+including ordinary delays, add $\ppp-1$ to its preclip as
+in \eqref{eq:signed}. This gives the bias required by
+\eqref{eq:gate}. Suppress the working gates by $\zgate$.
+Carry the scale through the layers with identity delays.
+A separate weight $p'$ for output selection has the same
+delays. In the final return to the first layer halve all
+configuration registers, scale and weight. Pad with identities
+as needed to give a common circuit length $d\ge5$ between
+successive configurations. All identity wires and the
+output selection below are distinct from the feedback
+registers except at the specified connections.
+
+At full power, if a represented configuration starts with
+scale 1, it presents the exact simulated step $j$ at scale
+$2^{-j}$ after $j$ circuits. Another property holds even
+with arbitrary initial data. With the same power term at
+the two inner gates of \eqref{eq:scaleclip} their difference
+is between 0 and $v/M$ by monotonicity and the unit Lipschitz
+bound of the clip. Give them identical suppression coefficients
+if used. The outer gate has nonpositive extra terms and thus
+has value at most $v$. This will exclude spurious persistent
+data in circular lists.
+
+\subsubsection{Initialization at partial power and output selection}
+
+A partial first power must yield a full, correctly initialized
+copy of the simulation. Use $D_n=\rdy_{1,n}$ and let
+$a=[4\ppp_{n_0}-2]$ for the average power at the first
+powered period. The ideal switch is zero through $n_0$,
+equals $a$ at $n_0+1$ and is 1 from $n_0+2$ on. A one-step
+identity delay of $D$ followed by a clipped difference gives
+the sequence $[D_{n-1}-D_{n-2}]$ at period $n$. The first
+possibly nonzero input to the delay already uses full power.
+The only possible pulses in the difference are $a,1-a$ at
+two successive periods. Form $w$ as the clipped sum of three
+successive differences and $p'$ as their middle value, with
+matched delays. There are at most four consecutive nonzero
+inputs. At the two middle periods $w=1$ and the two weights
+are $a,1-a$. At the outer periods the weight is zero.
+
+At coincident offsets add to the halved returns the initial
+scale $w$, the initial control indicator times $w$, the
+weight $p'$ and the input register
+\begin{equation}\label{eq:load}
+                  \min(w,\tape)=[w-[w-\tape]].
+\end{equation}
+All initial tapes are blank and other registers have zero
+injection. In \eqref{eq:load} the only use of $\tape$ is
+as a subtracted input in the inner gate. Delay $w$ and the
+other injections equally to match the two layers. The input
+$\tape$ has its exact value $\vartheta$ by $n_0+2$ and
+the first use with a possible nonzero $w$ is later. The
+identity wires carrying $w$ do not require a delay on
+$\tape$. Since $d\ge5$, the injections occupy distinct
+residues of the circuit, and none meets an earlier returning
+value. Both middle copies start at the same exact input and
+at least one has weight at least $1/2$. The two outer copies
+have weight zero throughout. At powers below $0.4$ before
+$n_0$, the switch and the input reader have a strict margin
+at zero. All working gates started from zero remain zero,
+since any constant term in the tape operations is multiplied
+by a zero scale.
+
+At the configuration layer use each scaled output $z$
+of the simulated machine to form
+\[
+                         [z-[z-2p']]=\min(z,2p').
+\]
+For each output take the maximum of the last $2d$ such
+values with a common fixed delay, using the clipped maximum
+already described. These are $\out_0,\out_1$. An outer
+copy contributes zero. Each sufficiently late window includes
+a middle copy of original weight at least $1/2$. All represented
+step numbers in the window are within a fixed distance of
+$\lfloor k/d\rfloor$ at period $k$, uniformly over the
+starting power and bounded shifts of the origin.
+
+\begin{proof}[Completion of the proof of \cref{lem:program}]
+\partproof{1} Exclude the periods whose possible step numbers
+meet preparation, overhead, or a change of hold, together with
+the bounded initial stages needed for decoding on the compact
+set. By the timing estimates their number through $n$ is
+$o(n)$. Elsewhere every represented bit in the window agrees.
+The designated output is at least $2^{-\lfloor k/d\rfloor-O(1)}$
+and the other is zero. Taking the designated index from the
+common deterministic step sequence gives \eqref{eq:freq}
+by the prefix estimates after \eqref{eq:stepstage}. This
+works simultaneously for the stated starting offsets.
+
+\partproof{2} In the elementary steps represented between
+periods $n/2$ and $3n/4$ all stage indices are
+$\sqrt{\log_2 n}+O(1)$ by \eqref{eq:stepstage}. There
+are only a bounded number of such stages, so removing
+preparations, incomplete repetitions at the ends and
+fixed margins still leaves a positive fraction of $n$
+periods in complete repetitions. In each such repetition
+the hold of either fixed bit, even after removing a fixed
+number of dates from both ends, takes at least a constant
+times $1/\sqrt{\log_2 n}$ of its duration. During the
+interior of this hold the output selection from a middle
+copy gives the same lower bound as in part (1), independently
+of any real comparisons. The removed margins can cover all
+the starting offsets.
+
+\partproof{3} Use the specified suppression on all working
+gates. A maximum of the absolute row sums of the finite list,
+increased to at least 2, is a Lipschitz bound. Replacing an
+input by an average, including one excluding the receiver, does not
+increase this bound in the maximum norm on all the copies.
+The rows of the machine and its start delays have no input
+from the clock or latches. Thus the bound can be fixed before
+the gains $R,S$ and all copy counts.
+
+\partproof{4} At any of the limiting powers the switch becomes
+constant. The difference pulses and thus all injections are
+uniformly $o(1)$ on the circular lists. This includes
+\eqref{eq:load} since the outer reading is at most the
+incoming $w$ up to vanishing errors. When $\zgate$ tends to
+1, suppression gives the assertion directly. Otherwise the
+suprema of scale and weight at the configuration layer are
+bounded by half themselves plus $o(1)$, by the finite delays
+and nonpositive power terms. Hence both tend to zero. The
+caps in \eqref{eq:scaleclip} then bound all returned data by
+$o(1)$, also for possibly unequal copies with vanishing
+errors. The inner gates see the same group averages and the
+same offsets up to $o(1)$. All intermediate values now follow
+by their finite feedforward equations. The input reader may
+have a constant nonzero limit, but its only child in
+\eqref{eq:load} tends to zero. Thus the limiting values are
+determined and both outputs vanish.
+\end{proof}

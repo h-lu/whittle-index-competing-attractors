@@ -1,0 +1,362 @@
+\section{The hard budget and the single-arm relaxation}\label{sec:comparison}
+
+We first establish the benchmark for the original allocation.
+The comparison with a single arm will let us study only the
+stationary law of the priority when testing whether its
+gap vanishes. We keep the one-arm hypotheses of
+\cite[Section~2.1]{Lu} in this comparison. In particular
+we allow zero transition probabilities.
+
+\subsection{Counts and optimality at a charge}
+
+Write $\mathcal X$ for the finite state space. Through
+\cref{sec:generaltest} suppose the arm is indexable and
+each deterministic stationary one-arm rule induces an
+irreducible, aperiodic chain. We use a prescribed order
+among equal indices. At each size take the same initial
+distribution for all policies. The limit comparison holds
+for real data and any limiting budget $0<q<1$. Computability
+statements use rational input. We distinguish the limiting
+budget $q$ from $q_N=K/N\to q$ and write
+$\Delta_N$ for the grid of state proportions at size $N$.
+
+Let $\Delta$ denote the state simplex, with states numbered
+in priority order. For $x\in\Delta$ write
+\begin{equation}\label{eq:priority}
+ z_i^1(x,q)=\clb{q-\sum_{j<i}x_j}{x_i},\qquad
+ z_i^0(x,q)=x_i-z_i^1(x,q),\qquad
+ F_q(x)=\sum_{i,a}z_i^a(x,q)P_i^a .
+\end{equation}
+The vector $z(x,q)$ records the state and action proportions.
+Both $z$ and $F$ are continuous piecewise affine functions
+of $(x,q)$ with a finite rational subdivision. For rational
+transition data both maps have rational affine pieces.
+
+The finite count vector divided by $N$ is denoted by $M_t$.
+At every grid point the masses $Nz_i^a(x,q_N)$ are integers, and
+$\E(M_{t+1}\mid M_t)=F_{q_N}(M_t)$ under the priority. The functions
+in \eqref{eq:priority} are uniformly Lipschitz in $(x,q)$.
+
+For any fixed priority write
+$\zeta_{t+1}=M_{t+1}-F_{q_N}(M_t)$, using the mean map of that priority.
+Conditional on the observed past at time $t$, Hoeffding's
+inequality on each coordinate gives, for $u>0$,
+\begin{equation}\label{eq:innovation}
+     \Prob\{\|\zeta_{t+1}\|>u/\sqrt N\mid\mathcal F_t\}
+                      \le 2|\mathcal X|\exp(-2u^2),
+\end{equation}
+where $\mathcal F_t$ records the history through observation of $M_t$.
+The same estimate holds for any prescribed feasible allocation
+at the current counts, centered at its own mean.
+For a fixed sequence of priority orders over a bounded
+number of steps, uniform Lipschitz continuity and a union
+bound give probability at most $C_1\exp(-c_1N)$ of missing
+a fixed neighborhood of the corresponding mean endpoint.
+
+For a real activation charge $\nu$ write $g_\nu$ for the optimal
+charged single-arm reward and $h_\nu$ for the bias.
+The Bellman equation and the nonnegative slacks are
+\begin{equation}\label{eq:bellman}
+ g_\nu+h_{\nu,i}=\max_{a=0,1}
+       \{r_i^a-\nu a+(P_i^a)\trans h_\nu\},\qquad
+ c_i^a(\nu)=g_\nu+h_{\nu,i}-r_i^a+\nu a-(P_i^a)\trans h_\nu .
+\end{equation}
+Here the bias is defined up to an additive constant.
+We recall how these assertions follow from the one-arm
+occupation constraints. The time-average relaxation is
+the linear program (LP)
+\begin{equation}\label{eq:lp}
+ V(q)=\max\left\{\sum_{i,a} r_i^a z_i^a\ :\
+  z\ge0,\quad \sum_a z^a=\sum_{i,a}z_i^aP_i^a,\quad
+  \sum_{i,a}z_i^a=1,\quad \sum_i z_i^1=q\right\}.
+\end{equation}
+Any limit of expected time-averaged state-action proportions
+under the hard budget satisfies these constraints with $q_N$
+in place of $q$, by telescoping the state counts.
+Conversely, condition a feasible occupation on its state
+to define a stationary one-arm rule, choosing either
+action if the state has zero mass. Its transition graph
+contains that of a deterministic rule, so its invariant
+law is unique and positive. By balance, this law is the
+state marginal of the occupation. The LP is feasible at
+every fraction by mixing the occupations of the all-active
+and all-passive rules.
+
+Omit the last constraint in \eqref{eq:lp} and maximize the
+reward net of $\nu$ per activation. The dual minimizes $g$
+under $g+h_i\ge r_i^a-\nu a+(P_i^a)\trans h$ for all
+$i,a$. By LP duality and full support at the optimum, a
+minimizer has equality for some action in every state.
+This gives \eqref{eq:bellman}. Indeed summing its inequalities
+bounds every policy's upper average by $g$, attained by
+choosing maximizers. A stationary rule is optimal exactly
+when it uses only zero-slack actions. The Poisson equation
+of any one such rule gives uniqueness of the normalized
+bias since the rule is irreducible.
+
+The value $V(q)$ is concave and piecewise affine. If $\nu$
+is a supporting slope at $q$, then $V(q)=g_\nu+\nu q$.
+Indeed maximizing $V(u)-\nu u$ over all activation fractions
+$u$ is the single-arm problem at charge $\nu$ by the preceding
+occupation argument. Thus a feasible occupation at $q$ is
+optimal precisely when it uses only zero-slack actions at
+$\nu$. For the priority put
+\begin{equation}\label{eq:cost}
+ c_{q,\nu}(x)=\sum_{i,a}z_i^a(x,q)c_i^a(\nu),\qquad
+ V(q_N)-\Vw=\int c_{q_N,\nu_N}(x)\,\stat(\dd x),
+\end{equation}
+where $\nu_N$ supports $V$ at $q_N$. Here $\stat$ is the
+Ces\`aro limit of the laws of $M_t$ under Whittle's policy.
+It is stationary and can depend on the initial law.
+For a finite chain it is the mixture of stationary laws on
+its closed classes with weights given by the probabilities
+of eventually entering them. We write $c_q=c_{q,0}$ when
+the supporting charge is zero. Equation \eqref{eq:cost}
+follows by summing \eqref{eq:bellman} in stationarity.
+
+For rational input and initial law we can compute the
+slacks, indices and stationary comparison at each size.
+To find the indices, enumerate deterministic stationary
+one-arm rules, called selectors. The gain and normalized
+bias of each selector are rational affine functions of the
+charge by its Poisson equation. The inequalities for that selector to attain the
+maximum in \eqref{eq:bellman} are therefore rational linear
+inequalities. This gives all optimal actions including ties,
+since any maximizing action can be extended to a maximizing
+selector. Thus each state's set of charges at which
+passivity is optimal is a finite union of closed intervals
+or rays. At extreme charges the constant action rules are
+strict since their normalized biases are independent of
+the charge. We can check that each passive set of charges
+is an upper ray and compute its least point, the Whittle
+index. Additional ties above it are allowed here.
+
+At fixed $N,K$, every entry of the count kernel is a finite convolution of multinomial
+probabilities. Closed classes, absorption probabilities and
+their stationary laws require only graph search and
+rational linear equations.
+
+\subsection{An optimality criterion allowing zero entries}
+\label{sec:generaltest}
+
+We want a test using the original allocation and single-arm
+slacks, even when the population chain has several classes.
+For this we need that the best hard-budget policy approaches
+the relaxation. Gast, Gaujal and Yan
+\cite[Section~2.1 and Theorem~1]{GGY} give a square-root
+bound for a fixed budget fraction with rational transitions
+under their population recurrence assumption. Hong et al.\
+\cite[Algorithm~1]{FTVA} couple the controlled arms with
+independent virtual arms. Their later policies
+\cite[Assumption~1 and Theorems~1--2]{HX} achieve the
+square-root order under an aperiodic unichain assumption on
+an optimal LP policy. Here we plan the allocations over
+blocks of fixed length using the evolving state proportions.
+This gives a common constant for all quotas under our
+single-arm hypothesis.
+
+\begin{theorem}\label{lem:match}
+Uniformly in $0<K<N$ and in the initial law,
+\begin{equation}\label{eq:rootloss}
+          0\le V(q_N)-\Vopt\le C/\sqrt N
+\end{equation}
+for an arm-dependent constant $C$. Fix a supporting charge
+$\nu$ at $q$ and put
+\[
+          D_N(x)=\sum_{i,a:\ c_i^a(\nu)>0}z_i^a(x,q_N).
+\]
+Then along any $q_N\to q$,
+\begin{equation}\label{eq:slacktest}
+ \gap\to0\quad\Longleftrightarrow\quad
+   \stat\{x:D_N(x)>\epsilon\}\to0
+                   \quad\text{for every }\epsilon>0 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The first inequality of \eqref{eq:rootloss} follows from
+the occupation constraints. To attain the bound we follow
+an optimal one-arm rule on the mass common to the current
+and target distributions at the start of a block. We use the
+remaining mass to meet the quota. We first describe this
+construction at the level of proportions and then implement
+it at finite size.
+
+\prstep{1}{A block with strict contraction}
+Choose an optimum $z^*$ of \eqref{eq:lp} at $q_N$ with
+state law $p$, and write $R$ for the transition matrix
+under the corresponding conditional rule. There exist
+$h\ge1$ and $\epsilon_0>0$, independent of $q_N$, with
+every entry of $R^h$ at least $\epsilon_0$. Indeed every
+deterministic rule has a strictly positive $h$th power
+for a common $h$ by irreducibility and aperiodicity.
+Using a most probable action in each state gives a
+deterministic transition matrix $R_0$ with $R\ge R_0/2$
+entrywise. Thus $R^h\ge 2^{-h}R_0^h$, and there are only
+finitely many such $R_0$.
+
+At a block start $x$, write $a_i=\min(x_i,p_i)$ and
+$r=\|x-p\|_{\TV}$. Give the subpopulation $a$ the
+conditional rule of $z^*$ for $h$ dates. Its mass at
+date $j$ in the block is $R^j a\le p$. The missing mass
+$R^j(p-a)$ would have used some amount in $[0,r]$ of
+activation. Assign this amount arbitrarily among the
+remaining mass $r$, then propagate it by the assigned
+transition columns. Thus the total is $q_N$ on every
+date. At the end the two distributions being compared
+are $R^h a$ plus, respectively, some mass of size $r$
+and $R^h(p-a)$. The latter has every entry at least
+$\epsilon_0r$, so the two remainders overlap by at least
+$\epsilon_0r$. The endpoint is within $(1-\epsilon_0)r$
+of $p$ in total variation. The per-arm reward at each
+date differs from $V(q_N)$ by at most the reward range
+times $r$.
+
+\prstep{2}{Following the block with integer counts}
+Use these planned allocations from the actual block
+start. If the observed and planned state vectors differ
+by $u$ in total variation, match the common mass with
+its planned actions and distribute the remaining active
+quota on the unmatched mass. Round the active counts
+in each state down and fill the remaining places in
+states with fractional remainders. The state-action
+distribution then differs from the plan by at most
+$u+|\mathcal X|/N$ in total variation, and exactly $K$
+arms are active. The distance between conditional means
+is at most this same bound. The expected distance from
+the actual conditional mean is $O(N^{-1/2})$ by coordinate
+variances. Thus throughout a block the conditional
+expected error from the planned state and allocation is
+$O(N^{-1/2})$, since $h$ is fixed.
+
+For the distance $r'$ at the next block start we have
+$\E(r'\mid x)\le(1-\epsilon_0)r+C_1/\sqrt N$. Iterating
+and averaging over blocks gives upper average expected
+distance at block starts at most $C_1/(\epsilon_0\sqrt N)$.
+The reward comparison in Step 1 and the allocation error
+now give the second inequality of \eqref{eq:rootloss},
+even for a lower average of the constructed rule.
+
+\prstep{3}{The limiting price}
+Summing the slacks at $\nu$ gives
+\[
+ \int c_{q_N,\nu}\,\dd\stat-\gap
+       = g_\nu+\nu q_N-V(q_N)+V(q_N)-\Vopt
+       =O(|q_N-q|+N^{-1/2})
+\]
+by piecewise linearity and \eqref{eq:rootloss}. The
+integrand is bounded above and below by positive
+constants times $D_N$, using the finite list of positive
+slacks. If this list is empty both functions vanish.
+Since $0\le D_N\le1$, convergence of its mean to zero
+is equivalent to the right side of \eqref{eq:slacktest}.
+\end{proof}
+
+For rational data and rational $q$, fix a computable
+convention for the rational starting laws. Use exact multiples or
+any fixed computable integer quota rule with $q_N\to q$.
+The entire class of this subsection then admits a
+$\PiThree$ test. For a rational supporting charge it is
+\[
+   \forall l\ge1\quad\exists n\quad\forall N\ge n
+          \qquad \int c_{q_N,\nu}\,\dd\stat\le1/l ,
+\]
+restricting $N$ to admissible sizes. For the same starting
+laws, the Cauchy criterion gives a $\PiThree$ test for
+convergence of $\Vw$. To test asymptotic optimality uniformly
+in the initial law, maximize the integral at each size over
+the finitely many pure starts. All three problems are
+$\PiThree$-complete by \cref{thm:decision}, since in its
+positive examples the two rewards are independent of the start. The equivalence in
+\eqref{eq:slacktest} itself needs no computability
+assumption on the laws or quotas.
+
+\subsection{Which orbits can earn the relaxed value?}
+
+From here on assume that the transitions are positive and
+rational, the rewards rational and the indices distinct
+under strict indexability. Put
+$p_{\min}=\min_{i,j,a}P_i^a(j)>0$. Positivity gives a
+particularly simple justification of the finite benchmark.
+
+\begin{lemma}\label{lem:finite}
+At fixed $N,K$, $\Vopt$ is independent of the initial
+law and is attained by a stationary deterministic rule
+on counts. It is rational and computable for rational
+data. The same conclusions hold for a single arm under
+any fixed rational charge.
+\end{lemma}
+
+\begin{proof}
+Given the history, a labeled policy makes a randomized
+choice of feasible action counts. Conditional on this
+choice and the current counts, the per-arm reward and law
+of the next counts do not depend on the labels selected.
+Every entry of every count transition row is at least
+$p_{\min}^N$, by prescribing one destination per label.
+Thus the same occupation and LP duality argument as for
+\eqref{eq:bellman}, now on the count space with feasible
+action counts as actions, gives an average-reward Bellman
+equation. Summing its inequalities bounds the upper average
+of every policy by its gain. A maximizing selector attains
+it. Enumeration of selectors and rational linear equations
+give the value.
+\end{proof}
+
+We next relate the rewards of periodic trajectories of
+$F_q$ to \eqref{eq:lp}. Here $q$ can be real.
+
+\begin{lemma}\label{lem:freeorbit}
+For every $q\in(0,1)$, $F_q$ has a unique fixed point
+$\pi=\pi(q)$. The optimizer of \eqref{eq:lp} is $z(\pi,q)$
+and is unique. Both are continuous piecewise rational
+affine functions of $q$. If there are only finitely many
+periodic points, every other periodic orbit has
+mean reward strictly less than $V(q)$.
+\end{lemma}
+
+\begin{proof}
+Fix a supporting charge $\nu$. By strict indexability
+and distinct indices, at most one state can use both
+actions at zero slack. All states with higher indices must
+be active and all with lower indices passive. Hence at any
+$x$ a zero-slack allocation with budget $q$, if it exists,
+equals $z(x,q)$. On the convex set where it exists the
+allocation is affine. Only the amount in the tied state
+can remain to be determined by the budget.
+
+Every LP optimizer consequently has a fixed point as state
+marginal. Conversely at a fixed point use as charge the index
+of the last state receiving activation. The resulting
+occupation has zero slack and is optimal.
+
+At a charge with no tie the unique maximizing selector has
+a unique invariant law. At a tie in state $k$, every
+maximizing occupation for that charge is a convex combination
+of those of the two selectors differing at $k$. Indeed both
+state masses at $k$ are positive, so a mixture can match the
+conditional active probability there. The resulting conditional
+rule has a unique invariant law. The two selectors have
+distinct activation fractions. Otherwise, since their
+charged rewards agree, they would agree at all charges.
+This is impossible at a slightly higher charge, where the
+passive choice at $k$ remains optimal and the active one
+has strictly positive slack. Thus fixing $q$ determines the
+mixture. The finitely many selectors have rational occupations,
+so this also proves the piecewise affine assertion. Continuity
+follows by compactness and continuity of $V$.
+
+The mean occupation on a periodic orbit is feasible. If
+optimal, all its sites would have zero slack at the original
+supporting charge. Mixing each site with $\pi$ in a common
+proportion gives a periodic motion by affineness. A nonconstant
+orbit would therefore give infinitely many periodic points.
+\end{proof}
+
+A \emph{strict split} at $\pi$ means that one state $k$
+receives positive mass of both actions in $z(\pi,q)$. Its
+index then supports $V$ throughout a neighborhood of $q$,
+since the two activation fractions in the proof of
+\cref{lem:freeorbit} bracket $q$ strictly. At a cut between
+states any charge strictly between the neighboring indices
+supports $V$ at $q$.

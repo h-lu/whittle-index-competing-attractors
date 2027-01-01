@@ -1,0 +1,373 @@
+\begin{abstract}
+We study Whittle's index policy for identical finite-state
+restless bandits under a hard activation quota and long-run
+average reward. Assume rational data, positive transitions,
+strict indexability and distinct indices. When the mean dynamics
+have finitely many chain recurrent points, we compute the
+exponential rates of stationary probabilities. These rates
+decide asymptotic optimality unless the fixed point and a
+competing orbit tie for the minimum. We prove that no algorithm
+settles all ties, even for one fixed arm with only the rational
+budget fraction varying. On this arm the per-arm optimality
+gap can have the same lower and upper limits as any computable
+sequence of rationals in $[0,1]$. We determine the asymptotic
+gain at every intervention frequency. Interchanging adjacent
+priorities on an exponentially small fraction of dates recovers
+asymptotically the entire gap and attains the leading cost of
+the hard budget.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Whittle's index policy \cite{Whittle} ranks the states of
+a single restless bandit and activates the first $K$ of
+$N$ identical arms in that order. The ranking is independent
+of the available fraction $K/N$. Can an operator tell from
+the arm and the budget whether the per-arm loss relative to
+the best feasible policy tends to zero as the population
+grows? Even if the mean dynamics near the optimal state
+distribution forget the starting point in a fixed number
+of steps, a second attracting orbit can keep the population
+away for exponentially long periods.
+
+We compare stationary probabilities of individual count
+vectors approaching the different orbits, first on the
+exponential scale. When two orbits tie for the smallest
+rate of decay, we prove that no algorithm can always
+decide asymptotic optimality. For the same fixed arm we
+determine how often an operator needs to change
+priorities to recover the loss.
+
+\subsection{The benchmark and the stationary comparison}
+
+At each integer date the controller observes all states
+and activates exactly $K$ arms, $0<K<N$. An arm in state
+$i$ under action $a\in\{0,1\}$ earns $r_i^a$ and moves
+according to $P_i^a$, with $1$ denoting activation. The
+state space is finite. Transitions are simultaneous and
+conditionally independent given the past and actions. We take rational
+rewards and transition probabilities for the computational
+questions.
+For any initial distribution write
+\begin{equation}\label{eq:value}
+ \Vopt=\sup_\sigma\limsup_{T\to\infty}\frac1{NT}
+     \E_\sigma\sum_{t=0}^{T-1}\sum_{\ell=1}^N
+                r_{i_\ell(t)}^{a_\ell(t)},\qquad
+ \gap=\Vopt-\Vw ,
+\end{equation}
+where $i_\ell(t),a_\ell(t)$ are the state and action
+of arm $\ell$ and $\sigma$ ranges over all nonanticipating
+policies, including randomized ones. Denote the upper
+average for $\sigma$ by $V^\sigma_{N,K}$ and the limiting
+average under Whittle's policy by $\Vw$. Use a fixed
+order of states to break index ties.
+For rational $0<q<1$, \emph{asymptotic
+optimality} means $G_{N,Nq}\to0$ along all $N$ with $Nq$
+integral. The time average at each size comes first.
+
+The Whittle index is the least charge for activation at
+which passivity maximizes the single-arm average-reward
+Bellman equation in the given state
+\cite[Definition~2.1]{GGYpre}. An activation charge
+is equivalent to an equal subsidy for passivity, up to
+a constant reward per date. Indexability means that
+these passive sets grow by inclusion with the charge. We
+call indexability \emph{strict} if in every state activation
+is uniquely optimal below the index, passivity is uniquely
+optimal above it, and both are optimal at it. This implies
+the nesting condition of \cite[Definition~1]{GGK}.
+
+For indexable arms with all deterministic stationary one-arm
+rules irreducible and aperiodic we give a necessary and sufficient test in
+\eqref{eq:slacktest} using the index policy alone. This
+test retains a limit over $N$. For a finite calculation
+take a rational budget and a strictly indexable arm with
+positive rational transitions, rational rewards and distinct
+indices.
+At proportions $x$ of arms by state let $F_q(x)$ be the
+expected next proportions when the ranking assigns mass
+$q$ to activation. A point is chain recurrent if it can
+return to itself after a positive number of steps with
+arbitrarily small errors per step.
+
+If the chain recurrent set is finite, we can certify
+finiteness, list the periodic orbits and compute a
+stationary rate for each
+(\cref{prop:cert,thm:statlog}). For each orbit the
+probability of any count vector tending in proportions
+to a site of the orbit is $\exp(-Nu+o(N))$, with a
+common $u$ for all its sites. The minimum rate is zero.
+If the unique fixed point is the sole minimizer, the
+index policy is asymptotically optimal. If its rate
+is positive, the gap stays bounded away from zero
+(\cref{cor:criterion}). Either strict comparison has
+a finite certificate whenever it holds.
+
+If the fixed point splits one state's mass strictly
+between the actions, it is the sole minimizer if and
+only if the gap is \emph{exponentially} small (\cref{cor:exponential}). Whether the gap
+vanishes at all in the case of equality is a different
+question.
+
+\subsection{The range of losses for one arm}
+
+To describe what happens at equality, we let just the
+budget vary in an interval. A rational sequence is \emph{computable} if an algorithm
+returns its $j$th term exactly on input $j$. We include
+singletons among closed intervals.
+
+\begin{theorem}\label{thm:range}
+There exist a finite strictly indexable arm and a closed interval
+$I_*\subset(0,1)$ of positive length with rational endpoints
+such that the following hold. The arm has positive rational
+transitions, bounded rational rewards and distinct indices.
+Throughout $I_*$ there are finitely many chain recurrent points.
+The orbits of rate zero are precisely the fixed point,
+where one state is strictly split, and an attracting
+cycle of positive loss.
+\begin{claims}
+\item For every rational $q\in I_*$, the accumulation set $\operatorname{Acc}(q)$ of
+$G_{N,Nq}$ is a closed interval in $[0,1]$. It is also the
+accumulation set of $\gap$ for \emph{every} choice of integer
+$K=K(N)$ on all sufficiently large sizes with $K/N\to q$.
+\item As $q$ ranges over the rationals in $I_*$, the exact family of
+sets $\operatorname{Acc}(q)$ is
+\begin{equation}\label{eq:spectrum}
+ \big\{[\,\liminf_j a_j,\limsup_j a_j\,]\ :\
+      (a_j)\text{ a computable rational sequence in }[0,1]\big\}.
+\end{equation}
+From a program for $(a_j)$ one can compute a closed rational
+subinterval $I$ of positive length in $I_*$ such that the
+accumulation set is $[\liminf_j a_j,\limsup_j a_j]$ for
+\emph{every} choice of $K(N)/N\in I$ at all large sizes.
+\item A fixed interchange of two adjacent states in the index
+ranking gives a policy of reward $\Vr$ such that
+\begin{equation}\label{eq:adjacent}
+ \ee^{-CN}\le V-\Vopt\le V-\Vr\le\ee^{-cN}
+ \qquad (K/N\in I_*)
+\end{equation}
+for constants $C,c>0$ and all large $N$. Here $V$ is the value of
+the single-arm relaxation in which the activation fraction is
+constrained only in time average. This value is constant on $I_*$.
+\item For some $C'>0$, uniformly over all $K/N\in I_*$
+and all sufficiently large $N$,
+\begin{equation}\label{eq:recover}
+       (\log N)^{-C'}\le\gap\le 1-(\log N)^{-C'},\qquad
+       0\le 1-\frac{\Vr-\Vw}{\gap}\le \ee^{-cN/2}.
+\end{equation}
+\end{claims}
+\end{theorem}
+
+Thus a budget interval of positive width can give any one
+of the limiting behaviors in \eqref{eq:spectrum}. The
+construction uses a large finite state space and the
+widths have no common positive lower bound. Even when
+the index policy is asymptotically optimal its gap decays
+more slowly than every negative power of $N$. The fraction of the gap
+recovered by a fixed change of rank tends to one uniformly
+on $I_*$.
+
+\subsection{What can one decide?}
+
+Applying the definition of convergence to a computable
+sequence gives a test with three quantifiers. We show
+that every decision problem of this form reduces to ours.
+A problem belongs to $\PiThree$ if its yes instances
+can be described by
+$\forall i\,\exists j\,\forall k\,D(e,i,j,k)$, where the variables
+are nonnegative integers, $e$ encodes the input and $D$ is a
+decidable predicate. It is \emph{complete} if it belongs to this
+class and each such problem reduces to it by a computable map
+preserving yes and no answers.
+
+\begin{theorem}\label{thm:decision}
+For the same arm and interval, with rational $q\in I_*$ as the only
+input, each of the following problems is $\PiThree$-complete.
+\begin{claims}
+\item Is Whittle's policy asymptotically optimal?
+\item Does its per-arm reward converge as the population grows?
+\end{claims}
+The conclusions apply to exact multiples. They also apply to
+each fixed computable integer rule satisfying $K(N,q)/N\to q$.
+Even given the promise
+$G_{N,Nq}\to0$ or $G_{N,Nq}\to1$, neither alternative admits an
+algorithm that halts with a positive answer exactly on that
+alternative among promised inputs.
+\end{theorem}
+
+In this construction every trajectory of $F_q$ approaches
+a periodic trajectory. Write $L$ for the period of the
+costly attracting cycle, the same at every budget in $I_*$.
+The chain recurrent points are exactly the solutions of
+$F_q^L(x)=x$.
+Their positions vary affinely with $q$. After translation to
+the corresponding sites the local maps are identical across
+$I_*$ by \cref{prop:local}. Near the strictly split fixed
+point even the one-step count law at given $N$ is independent
+of the budget. At the other sites the assertion concerns the
+mean maps. One can supply the full recurrent set and a procedure
+for certified approximation of all stationary rates as additional
+input in \cref{thm:decision} by \cref{cor:tie}.
+
+\subsection{How often must one intervene?}
+
+We count a date as an intervention if the vector of activation
+counts by state differs from Whittle's at the current counts.
+An intervention can reassign many arms and must still activate
+exactly $K$ arms. Let $d^\sigma_{N,K}$ be the upper Ces\`aro
+average of the probabilities of intervention under $\sigma$.
+The gain available at frequency $d$ is
+\begin{equation}\label{eq:gain}
+       \gain(d)=\sup_{\sigma:\,d^\sigma_{N,K}\le d}
+                           (V^\sigma_{N,K}-\Vw).
+\end{equation}
+For $q_N=K/N$, write $V(q_N)$ for the relaxed value. Then
+\[
+ V(q_N)-\Vw-\gain(d)
+       =\big(V(q_N)-\Vopt\big)+\big(\gap-\gain(d)\big).
+\]
+The first term is the unavoidable cost of the quota. The second
+is the infimum of the losses relative to the hard-budget optimum
+over the policies in \eqref{eq:gain}.
+
+For the arm in \cref{thm:range} the gain estimate holds on a
+closed interval $J$ containing $I_*$ in its interior.
+Uniformly for $K/N\in J$ and $0\le d\le1$, we prove
+\[
+     \gain(d)=(1+o(1))\min\{\gap,d\,\crit\},
+     \qquad \crit=\Tret(1+1/L-V+\Vw),
+\]
+where $\Tret$ is the largest expected time to reach a
+small ball about the fixed point from any starting
+counts under the original policy. The cycle has mean
+reward $V-1-1/L$. For $d>0$ a rule allowing at most
+$\lfloor td\rfloor$ changes in every prefix of $t$ dates
+attains the gain to relative error $o(1)$ (\cref{thm:rare}).
+Near full recovery this gives no comparable relative estimate
+for $\gap-\gain(d)$.
+
+On $I_*$ two policies have the same leading loss relative to
+$V$ as the hard-budget optimum (\cref{thm:cap}). One is the
+permanent interchange in \cref{thm:range}. The other swaps
+a different pair on every visit to a neighborhood of one phase
+of the costly cycle. It intervenes on an exponentially small
+fraction of dates. The uniform guarantee for arbitrary prefix
+allowances concerns the gain alone.
+
+To first order the frequency
+needed to recover a fraction $1-o(1)$ of the gap is
+$\gap/\crit=\exp(-N B(q)+o(N))$ at $K/N=q\in I_*$.
+The rate $B(q)$ is computable and decreases strictly
+with the budget (\cref{thm:barrier}).
+
+\subsection{Attraction, stationary weights and computation}
+
+In continuous time Weber and Weiss \cite[Theorem~2 and
+Section~4]{WW} prove asymptotic optimality under indexability
+when the fluid equations have neither limit cycles nor chaotic
+solutions. In their four-state example they identify a cycle by
+numerical integration. Verloop \cite[Conditions~4.10, 4.12,
+Proposition~4.14 and Section~6]{Verloop} proves asymptotic
+optimality for priorities derived from a relaxed optimum
+under global attraction and conditions on the invariant laws.
+For discounted rewards, Ghosh et al.\
+\cite[Theorem~1 and Example~2]{Ghosh} give indexable examples
+in which the ratio of optimal to Whittle reward grows without
+bound as the discount factor tends to one, even for identical arms.
+
+In the synchronous average-reward model, Gast, Gaujal and
+Yan \cite[Theorem~3.2, Remark~3.2]{GGYpre} prove
+exponential convergence under unichain, indexability,
+uniform global attraction and nonsingularity assumptions,
+and discuss cycles. Their necessary and sufficient
+conditions in \cite[Theorem~2]{GGYmor} concern a fixed
+finite horizon. Their infinite-horizon result for linear
+programming priorities \cite[Theorem~13]{GGYmor} assumes
+global attraction. Goldsztajn and Avrachenkov
+\cite[Theorem~1]{GA} allow continuous limiting controls
+when the reward of every fluid trajectory converges to the
+relaxed optimum. At a singular fixed point, where
+the quota cuts between states, attraction from every
+start can coexist with a gap of order $1/\log N$
+\cite[Theorem~3.1]{Lu}. In \cref{thm:range} the fixed
+point splits a state strictly and coexists with a costly
+attracting cycle throughout $I_*$.
+
+Other controls can approach the relaxation without global
+attraction of the index dynamics. In particular the
+two-set policy of Hong et al.\ \cite[Theorem~1]{HXexp}
+has an exponential bound under their unichain, neutral-state,
+stability, feasibility and rounding conditions. Their
+all-policy lower bound \cite[Definition~2 and Theorem~2]{HXexp}
+requires an unstable direction absent from our construction.
+For a rolling linear program, Gast and Narasimha
+\cite[Assumptions~1--4 and Theorem~2]{GN} give a bound with
+a horizon tolerance and an exponential term under ergodicity,
+nondegeneracy, local stability and uniqueness assumptions.
+Our recovery question fixes the original priority as the rule
+on all but a prescribed fraction of dates.
+
+Papadimitriou and Tsitsiklis \cite[Theorem~4]{PT} prove
+PSPACE-hardness of minimizing average cost in a finite restless
+bandit system with one activation per date and deterministic
+transitions. Gamarnik \cite[Theorem~2]{Gamarnik} proves that
+testing whether the stationary mass at the origin is at most
+a rational threshold is undecidable for irreducible constrained
+random walks on an unbounded orthant, even with a linear
+Lyapunov function supplied. For the arm in \cref{thm:decision}
+both rewards in \eqref{eq:value} are computable at each size.
+For a general saturated linear
+map, convergence to zero from every start is undecidable
+\cite[Theorem~2.1]{BBKT}. As observed in
+\cite[discussion after Theorem~3]{GGY}, this leaves open the
+corresponding attraction test for the restricted family of
+Whittle maps. On $I_*$ a second attractor always exists.
+
+The issue is how the stochastic population divides its time
+between the attractors. Invariance under the mean map
+\cite[Theorem~1]{BLB} leaves these weights open. Marsan and
+Sablik \cite[Theorems~5.1, 6.4 and Corollary~6.5]{MS}
+study zero-noise limits of stationary measures for cellular
+automata on the integer line. In Section~6 they keep the
+automaton fixed and vary a real bias in the noise. Here the
+only input in \cref{thm:decision} is a rational quota, and
+we need the loss relative to the feasible optimum.
+
+We obtain the weights from two waiting times and the
+probability of entering the
+costly cycle after a rare excursion. During the excursion,
+the budget controls how often each of two accumulating
+fluctuations enters a comparison. We derive their joint
+Gaussian limit.
+The transitions and quota implement a finite set of
+clipped affine operations. These operations determine
+the frequencies during a transient near a third periodic orbit.
+
+\paragraph{Organization.}
+\Cref{sec:comparison,sec:actions} give the test and a
+three-state application. \Cref{sec:transfer} reduces
+\cref{thm:range,thm:decision} to a single formula for
+the gap. \Cref{sec:balance} derives the required stationary
+weights from stopped observations. In
+\cref{sec:arm,sec:mechanism} we construct the arm and
+prove the formula. \Cref{sec:recovery,sec:exponent}
+compare the gain from changing priority with the cost
+of the quota. \Cref{sec:estimates} gives the probability
+estimates for the general test.
+\Cref{app:updates,app:orbits} verify the deterministic
+construction. \Cref{app:waits,app:test,sec:calibration}
+give the waiting times and selection probabilities.
+\Cref{app:cost} establishes the estimates for the two
+changes of priority.
+
+\paragraph{Conventions and notation.}
+Probability vectors, including $P_i^a$, are columns.
+We use the maximum norm unless stated otherwise.
+Balls in the simplex use
+$\|x-y\|_{\TV}=\tfrac12\sum_i|x_i-y_i|$.
+Write $[x]_b=\min(b,\max(0,x))$ for $b\ge0$ and $[x]=[x]_1$.
+For the general test we distinguish a limiting budget $q$
+from $q_N=K/N$. In the fixed-arm construction $q=K/N$
+in finite-size calculations and may vary with $N$.
+A rational interval has rational endpoints. Logarithms
+without a subscript are natural.

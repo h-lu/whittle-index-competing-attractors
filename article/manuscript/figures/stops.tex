@@ -1,0 +1,29 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth,
+ region/.style={draw=armblue,line width=.8pt,rounded corners=2pt,
+   inner sep=5pt,minimum width=18mm,fill=armblue!5},
+ crossing/.style={draw=armrust,rounded corners=7pt,inner sep=5pt,
+   fill=armrust!4,line width=.65pt},
+ pass/.style={->,armblue,line width=.8pt},
+ stay/.style={->,dashed,armteal,line width=.75pt},
+ prob/.style={text=black,inner sep=1.6pt,fill=white}]
+\node[region] (lo) at (0,0) {$\Ap_0$};
+\node[region] (hi) at (9.3,0) {$\Ap_1$};
+\node[crossing] (top) at (4.65,1.55) {Crossing from $\Ap_0$};
+\node[crossing] (bot) at (4.65,-1.55) {Crossing from $\Ap_1$};
+\draw[pass] (lo.north) to[out=80,in=180] node[prob,above=1.7pt,pos=.57] {$L a_0$} (top.west);
+\draw[pass] (top.east) to[out=0,in=100] node[prob,above=1.7pt,pos=.43] {$\Phi(u)$} (hi.north);
+\draw[stay] (top.south) to[out=225,in=5] node[prob,below=1.7pt,pos=.46] {$1-\Phi(u)$} (lo.east);
+\draw[pass] (hi.south) to[out=-100,in=0] node[prob,below=1.7pt,pos=.55] {$a_1$} (bot.east);
+\draw[pass] (bot.west) to[out=180,in=-80] node[prob,below=1.7pt,pos=.43] {$1$} (lo.south);
+\draw[stay] (lo.163) .. controls +(-1.25,.7) and +(-1.25,-.7) ..
+   node[prob,left=1.5pt] {$\ee^{-L}$} (lo.197);
+\draw[stay] (hi.17) .. controls +(1.25,.7) and +(1.25,-.7) ..
+   node[prob,right=1.5pt] {$\ee^{-1}$} (hi.-17);
+\end{tikzpicture}
+\caption{Limiting probabilities for one observation when the stage
+value tends to $u$, with dashed arrows for returns to the starting
+region (schematic).}
+\label{fig:stops}
+\end{figure}

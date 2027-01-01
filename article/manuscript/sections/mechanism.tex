@@ -1,0 +1,315 @@
+\section{How the population selects an orbit at a tie}\label{sec:mechanism}
+
+The construction so far implements finitely many clipped
+affine updates by one ranked arm. We now explain how the
+updates convert the budget into the probability of reaching
+the costly orbit. The two time scales are very different.
+We observe the destination of an excursion a time of order
+$\log N$ after a crossing. The scale of the waiting time
+for a crossing is exponential in $N$.
+We need the relative lengths of the two waits as well as
+the probability of each outcome of the excursion.
+
+\subsection{Two attracting orbits and a third, transient behavior}
+
+Consider a residue with $\Cblk$ activations, called a marker
+in \cref{sec:calendar}. In the single-marker equations
+with zero output from $\fir$, its mean activation in units
+of $\varepsilon$ evolves by \eqref{eq:marker} as
+\[
+     v_n=\left[\alpha\sum_{j=1}^m v_{n-j}-A\right].
+\]
+Both the zero and the full history persist. Near $\pi$ all
+residues have zero activation in $\Cblk$. On the costly
+cycle a single residue has full activation there every $L$
+dates.
+
+The permanent change of rank in \cref{thm:transfer}\textup{(2)}
+puts the first low state $\ell$ ahead of $C_2$. This caps
+the eventual mean activation in $\Cblk$ at $1/5$ and
+leads to $\pi$ from every start (\cref{prop:swap}). A
+different way to leave the costly orbit is to raise the
+reading at its marker. In \eqref{eq:control} an alarm
+$\alm=1$ gives output $\fir=1$ at the next update. That
+output adds $\lambda/4$ to the next marker reading by
+\eqref{eq:marker}. Sustained output returns even a full
+history to zero. The updates activate the alarm on both markers if two
+opposite markers rise to full activity. For a single rising
+marker the alarm depends on a comparison of two fluctuations.
+
+The choice of the small parameters is important. We fix the
+list of updates and the period before the width $\lambda$,
+take $\delta$ small compared with $\lambda$, then choose
+$\varepsilon$ and the word laws. The interval for the
+input is set last. In \eqref{eq:tapex} the input is
+$\vartheta=\beta/\lambda$. We take
+\[
+      \xi(q)=2^{h_*}\vartheta,\qquad
+      J=\tfrac12+\varepsilon\lambda 2^{-h_*}[3/5,4/5]
+\]
+with $h_*$ a sufficiently large fixed integer. The
+updates can find the scale by repeated doubling.
+\Cref{con:parameters} gives all choices in their order of
+dependence. They are independent of $N$ and the program
+encoded by $q$.
+
+Three facts about this choice are proved in
+\cref{sec:localization,sec:recurrence}.
+First, in a sufficiently accurate trajectory, a large
+activation on one residue excludes activation on all
+but this residue and its opposite for the required time.
+At any positive activation, even an arbitrarily small one,
+the only possible effect from the $\Dblk$ states is a
+nonnegative contribution to $y$ from the output
+(\cref{lem:silence}). This justifies the use of the two
+sets of equations in \cref{sec:calendar}. Second, the
+full history with the alarm off and the comparison completed
+defines an attracting orbit $\Horb_q$ of period $L$.
+By the choice of indices in \eqref{eq:lowindex}, the
+changes in cost at different phases cancel as $q$ varies.
+We scale the rewards so that
+\[
+                     \cH:=\frac1L\sum_{x\in\Horb_q}c_q(x)
+                              =1+1/L .
+\]
+Finally, every chain recurrent point is periodic with
+period dividing $L$ (\cref{prop:cycles}). From any other orbit a bounded number of arbitrarily
+small displacements interspersed with mean motion suffice
+to reach one of the two attracting orbits. The intermediate behavior used for
+the comparison can persist for a growing number of
+dates without adding an infinite set of recurrent points.
+
+This last fact explains where the budget can matter even
+under \eqref{eq:local}. A rising marker can reach full
+activation before its destination has been decided.
+At initialization the updates load $\vartheta$ into
+a register. For much of the subsequent computation
+the population stays close to a third periodic orbit
+(\cref{lem:middle}). Deviations from that orbit carry
+the data on a decreasing scale. The scale remains large
+compared with the noise for a growing number of operations.
+
+Let $\Ap_0$ be a fixed small closed ball about $\pi$ and
+$\Ap_1$ the union of disjoint closed balls about the
+sites of $\Horb_q$, with the common radius specified in
+\cref{sec:recurrence}. From each ball a common finite
+number of mean steps gives exact agreement with the
+corresponding orbit. Let $\Ap=\Ap_0\cup\Ap_1$.
+By \cref{lem:entrance}, the maximum expected time to hit
+$\Ap$ under Whittle's policy is at most $\exp(o(N))$.
+
+\subsection{Why both waiting times have the same scale}
+
+At date $t$ let $n_t$ be the number of arms in $\Cblk$ and
+$U_t$ the number of them activated. For $n_t>0$ an upward
+crossing means $U_t\ge0.65n_t$ and a downward crossing
+means $U_t\le0.35n_t$. These are single-date tests.
+A first crossing uses the first eligible date satisfying
+the test. Consider the isolated experiment in
+\cref{sec:randomness}. Start with
+independent arms in the reference regime, with state law
+$\pi$ and no past activation in $\Cblk$. Retain the
+reference transitions except in $\Cblk$ at one residue
+modulo $L$. At those sampled dates use the integer priority
+cutoff in $\Cblk$. This defines an auxiliary probability,
+without imposing feasibility on the other actions in this
+experiment. Let $r_N(K)$ be the probability of an upward
+crossing within $w_N$ samples, with
+\[
+   w_N=\left\lceil\exp\big(10^{-7}\delta^2\varepsilon^2 N\big)
+                    \right\rceil,\qquad
+                \Twait=Lw_N/r_N(K).
+\]
+By \cref{lem:rn} we have $r_N(K)=\exp(-\Theta(N))$
+uniformly on $J$.
+
+The high and low memory positions in \cref{con:words}
+admit a reflection. Complementing the sampled bits and
+reversing the order within a list of labels transforms
+a downward passage from full activity into an upward
+one at quota $N-K$.
+This is a joint identity for random tables of counts
+(\cref{lem:reflect}). For $K/N\in J$, resampling a small
+fraction of entire label histories allows an upward passage
+at $N-K$ to remain successful at $K$, while reducing the
+relative entropy of the conditioned law. As a result
+$r_N(N-K)/r_N(K)$ is exponentially small
+(\cref{lem:strict}). The return from the costly cycle
+typically begins with the \emph{rise of its opposite
+marker}. It needs the same upward passage as departure
+from $\pi$.
+
+Return to the feasible index policy. For $x\in\Ap_i$ allow
+a fixed preparation time $t_{\rm in}$ and let $S_i$ count
+dates from then to the first upward crossing, starting with
+the next date. From $\Ap_0$ use all residues. From $\Ap_1$
+use only the residue opposite the full marker of the orbit
+phase at the start. Uniformly on $J$ and on bounded
+intervals of $h\ge0$,
+\begin{equation}\label{eq:twowaits}
+ \Prob_x(S_i>h\Twait)=\exp(-\lambda_i h)+O(\ee^{-cN})
+        \quad (x\in\Ap_i),\qquad \lambda_0=L,\quad \lambda_1=1 .
+\end{equation}
+The comparison in \cref{prop:wait} proves
+\eqref{eq:twowaits} by counting crossings on disjoint
+time intervals. It controls attempts spanning a boundary
+and simultaneous attempts on different residues. In
+particular, the factor $L$ counts opportunities to
+depart from the fixed point, even though the attempts
+on different residues share the same population.
+At the first observed crossing we discard the conditioning
+on the auxiliary background used to separate the trials.
+Subsequent transitions use the original law given the
+observed past, without conditioning on future isolation
+in the arrays.
+
+We also need an occupation estimate before the crossing.
+Write $x_t^{(0)}=\pi$, let $x_t^{(1)}$ follow the initial
+phase of $\Horb_q$, and put $g_N=\lfloor\sqrt{w_N}\rfloor$.
+For some fixed $C$ and $3Lg_N\le t\le\lceil\Twait\rceil$,
+\begin{equation}\label{eq:resident}
+ \Prob_x\big\{ S_i>t,\ 
+    \|M_{t_{\rm in}+t}-x_{t_{\rm in}+t}^{(i)}\|
+                   >C N^{-1/4}\big\}=o(N^{-1/4})
+\end{equation}
+uniformly by \cref{prop:wait}\textup{(2)}.
+This estimate applies at each deterministic date. We will
+sum it with the survival indicator when calculating mean
+occupation times.
+
+\subsection{What determines the destination}
+
+For $i=0,1$ set $t_i=t_{\rm in}+S_i$ and consider
+$\mathcal V_{i,N}=\{S_i\le\lceil\Twait\rceil\}$. Choose the
+observation length
+\begin{equation}\label{eq:mainwindow}
+ \sigma=N^{-1/2},\qquad
+ n_N=\lfloor\log_{2R}(1/\sigma)\rfloor,\qquad
+ b_N=2L\lfloor\log_R(1/\sigma)\rfloor ,
+\end{equation}
+where $R>1$ is the fixed amplification factor in
+\eqref{eq:gains}. The wait is truncated at $\lceil\Twait\rceil$
+dates. Here $w_N$ counts samples of one residue, one per
+period of $L$ dates. After a crossing we count $n_N$ and
+$t_N=\lfloor\log_R(1/\sigma)\rfloor$ in periods, so the
+test lasts $b_N=2Lt_N$ dates.
+
+When the crossing is from $\Ap_1$, the two markers
+can raise the alarm together. By \cref{lem:challenge},
+\[
+ \Prob_x\{\mathcal V_{1,N},\ M_{t_1+b_N}\notin\Ap_0\}
+                         =o(N^{-1/4}) .
+\]
+For a crossing from $\Ap_0$ we condition on
+$\mathcal V_N=\mathcal V_{0,N}$. This event is known
+at the observed stopping date $t_0$. The array estimates
+bound the probability of exceptional histories separately.
+
+With full power and no errors, the updates read the input
+in \eqref{eq:tapex} and approximate the endpoints in
+\eqref{eq:coding}. For $\xi(q)$ in a compact subset of
+$[3/5,4/5]\setminus B_{\xi}$, these approximations eventually
+select the correct program uniformly
+(\cref{lem:program,sec:machine}). The updates simulate
+growing finite portions of the programs and repeat a binary
+word for the selected one. Each return through the computing
+layers halves the data scale, allowing a finite recurrent
+set even when the program runs forever.
+
+After startup with a single full marker, two running sums
+accumulate centered linear combinations of innovations each
+period while their gates are fully powered, unsuppressed and
+interior (\cref{lem:increment}). On these compact sets,
+\cref{lem:sumbounds} gives the interval on which this holds
+with probability tending to one. The binary word specifies
+which current sum to transmit. A second sum for
+each component accumulates the transmitted values up to the
+errors in \eqref{eq:tu}. Two groups of gates, the \emph{latches}, amplify the
+result of comparing the magnitudes of these second sums.
+
+A clock amplifies innovations of order $\sigma$ with
+gain $R$ while another coordinate halves each period.
+The two scales $\sigma R^j$ and $2^{-j}$ meet near
+period $n_N$. For any fixed error probability we can
+locate the start of the comparison within a bounded
+window around $n_N$. With the choice of $R$ in
+\eqref{eq:gains}, computation errors are $o(2^{-t_N})$
+over the range in \cref{lem:startup}. The latches use
+a separate gain $S$ in \eqref{eq:latches}. On $\mathcal V_N$
+we count periods from the observed crossing, so period $j$
+starts on date $t_0+jL$.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Time & Role in the comparison \\
+\midrule
+Date $t_{\rm in}$ & Preparation ends before the first eligible date.\\
+Date $t_0$ & First observed crossing, period zero.\\
+Date $t_0+p+2$ & The bound in \eqref{eq:noise} uses only innovations after $t_0$.\\
+Period $\hat n=n_N-\lceil\sqrt{n_N}\rceil$ & We evaluate the sums at a fixed period.\\
+Periods near $n_N$ & The comparison begins at a random time.\\
+By period $t_N$ & A latch exceeds $0.05$ in the setting of \cref{lem:latch}.\\
+Date $t_0+b_N$ & We observe the population after the test.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The bound \eqref{eq:bytime} allows amplification to continue
+beyond the window for the start of the comparison. If
+$M_{t_0+b_N}\notin\Ap$, we continue to the next hit of $\Ap$.
+
+For $\xi(q)$ in a compact set away from $B_{\xi}$, let
+$i(k)$ be the intended digit from \cref{lem:program}\textup{(1)},
+chosen deterministically even on exceptional periods.
+During initialization or a change of digit the gates need
+not transmit exactly one component. By \eqref{eq:gu},
+with probability tending to one the second row of
+\eqref{eq:signed} transmits component $i(k)$ and suppresses
+the other at period $k+1$, up to errors of order
+$\sigma n_N^{1/4}$, for all but $o(n_N)$ periods
+$1\le k<\hat n$. The total error in the second sums,
+including these exceptions, is $o_{\Prob}(\sigma n_N^{3/2})$
+by \eqref{eq:triangular}.
+
+It takes two updates for a selected value to enter the
+second sum. Thus for $n=\hat n$ each increment at
+period $j$ in \eqref{eq:triangular} has weight
+\[
+          \sum_{k=j}^{n-2}\ind_{\{i(k)=i\}}
+                =p'_{i,N}(n-j)+o(n)
+\]
+uniformly in $j$ for component $i$, with empty sums
+equal to zero. Here $p'_{1,N}=h_{s_N}(e(\xi(q)))$ and
+$p'_{0,N}=1-p'_{1,N}$. This uses the prefix estimate
+\eqref{eq:freq} in \cref{lem:program}, proved by choosing
+stage lengths of order $2^{s^2}$ times polynomial
+factors. The change of stage caused by $n_N$ being a
+constant multiple of $\log N$ up to rounding is harmless
+by \eqref{eq:speed}.
+
+In particular the sum of squared weights for component
+$i$ is $(p'_{i,N})^2 n^3/3+o(n^3)$, including when the
+fraction tends to zero. Write $t^*_{i,n}$ for the second
+sum for component $i$ at period $n$, calculated from
+the actual assigned counts as in \cref{sec:fluctuations}.
+On these compact sets, whenever
+$p'_{1,N}\to u$, \cref{prop:normal} gives
+\[
+      \frac{(t^*_{0,n},t^*_{1,n})}{\sigma n_N^{3/2}}
+                      \ \Longrightarrow\ ((1-u)Z_0,uZ_1).
+\]
+For this conclusion the centering of the first sum has
+to be exact. In \cref{lem:increment} we use actual
+controller counts to derive the centered increments. Three correlations between
+bits of a word are chosen to keep the covariance of $Z$
+independent of the budget (\cref{sec:calibration}).
+With probability tending to one, the sign of
+$|t^*_{1,n}|-|t^*_{0,n}|$ determines whether the
+comparison ends with a persistent marker or an alarm
+(\cref{lem:latch,prop:choose}). The first outcome thus has
+limiting probability $\Phi(u)$ in \eqref{eq:profile}.
+On all of $J$, including coding boundaries, two prescribed
+digits in each repeated word allow either outcome with
+probability at least $\exp(-C_{19}s_N^2)$ by a change
+of measure (\cref{prop:both}). This last bound is what
+allows relative comparisons of gains even at budgets where
+the gap vanishes.

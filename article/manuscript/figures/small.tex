@@ -1,0 +1,38 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth,line cap=round,
+  diagram/.style={draw=armblue,line width=1.1pt},
+  motion/.style={draw=armrust,line width=.85pt,->},
+  guide/.style={draw=black!55,densely dashed}]
+% x coordinate 50(x-.28), y coordinate 135(f^2(x)-x), for q=7/16.
+\coordinate (l) at ({50*(9/28-.28)},0);
+\coordinate (s) at ({50*(5/14-.28)},-1.35);
+\coordinate (u) at ({50*(11/28-.28)},0);
+\coordinate (q) at ({50*(7/16-.28)},1.6875);
+\coordinate (p) at ({50*(17/36-.28)},0);
+\draw[->] (-.09,0) -- (11.6,0) node[right] {$x$};
+\draw[->] (0,-1.88) -- (0,2.12) node[above right] {$f^2(x)-x$};
+\foreach \a in {-0.01,0,0.01}{
+   \draw (-.07,{135*\a}) -- (0,{135*\a});
+   \node[left] at (-.11,{135*\a}) {$\a$};}
+\draw[guide] (s) -- (s|-0,0);
+\draw[guide] (q) -- (q|-0,0);
+\draw[diagram] (0,{135*(.09-.28*.28)}) -- (s) -- (q) -- (11,-1.35);
+\foreach \a in {l,p}{\fill[armblue] (\a) circle (2.3pt);}
+\draw[armblue,fill=white,line width=.9pt] (u) circle (2.45pt);
+\draw[motion] (.55,0) -- (1.53,0);
+\draw[motion] (3.46,0) -- (2.65,0);
+\draw[motion] (4.98,0) -- (4.15,0);
+\draw[motion] (6.24,0) -- (7.29,0);
+\draw[motion] (8.28,0) -- (9.12,0);
+\draw[motion] (10.96,0) -- (10.15,0);
+\node[above=3pt] at (l) {$l$};
+\node[below=2pt] at (s) {$s$};
+\node[above=4pt] at (u) {$u$};
+\node[above=2pt] at (q) {$q$};
+\node[above=3pt] at (p) {$p$};
+\end{tikzpicture}
+\caption{Change over two steps of \eqref{eq:smallmap} at $q=7/16$ on
+$[0.28,0.50]$.}
+\label{fig:small}
+\end{figure}

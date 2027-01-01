@@ -1,0 +1,39 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth,x=.238cm,y=1cm,
+    row/.style={anchor=east,inner sep=2pt},
+    textbar/.style={text=black,fill=white,inner sep=2pt},
+    winlimits/.style={|-|,armblue,line width=.95pt},
+    guide/.style={densely dotted,black!55},
+    endrange/.style={armrust,line width=1.05pt}]
+% Offsets at the ends are in units of Lg_N. The interior is compressed.
+\foreach \x/\s in {8/u,26/t,40/v}{
+   \draw[guide] (\x,0) -- (\x,-2.35);
+   \draw (\x,-.075) -- (\x,.075) node[above] {$\s$};
+}
+\node[row] at (-.7,0) {Date};
+\draw[->] (-.2,0) -- (48.9,0);
+\node[row] at (-.7,-.7) {Endpoint tests};
+\node[row] at (-.7,-1.4) {Crossing date};
+\foreach \x/\s in {8/u,40/v}{
+   \draw[winlimits] (\x-8,-.7) -- node[textbar] {$\s\pm 8Lg_N$} (\x+8,-.7);
+   \draw[endrange] (\x-6,-1.4) -- node[textbar] {$\s\pm 6Lg_N$} (\x+6,-1.4);
+   \foreach \d in {-6,6}{\fill[armrust] (\x+\d,-1.4) circle[radius=1.65pt];}
+}
+\draw[dashed] (14,-1.4) -- node[textbar] {interior} (34,-1.4);
+\node[row] at (-.7,-2.1) {Other residues};
+\draw[winlimits,armteal,densely dashed] (6,-2.1) -- node[textbar]
+   {isolation on $[u-2Lg_N,v+2Lg_N]$} (42,-2.1);
+\node[row] at (-.7,-2.87) {Rising residue};
+\draw[guide] (26,-2.35) -- (26,-2.87);
+\draw[armblue,line width=2.7pt] (25,-2.87) -- (25.62,-2.87);
+\node[anchor=east] at (24.8,-2.87) {$m$ common zeros in $g_N$ samples};
+\fill (26,-2.87) circle[radius=2pt];
+\draw[->,line width=.8pt] (26,-2.87) -- (30,-2.87)
+   node[right] {law given the observed past};
+\end{tikzpicture}
+\caption{Test windows for $t=t_{\rm in}+S_0$ in the interior
+(schematic). Each $\pm$ denotes a closed range, truncated
+at the start of observation.}
+\label{fig:windows}
+\end{figure}

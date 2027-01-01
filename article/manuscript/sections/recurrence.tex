@@ -1,0 +1,391 @@
+\subsection{The recurrent set and access to two attracting orbits}
+\label{sec:recurrence}
+
+The interchange in \cref{prop:swap} removes all persistent
+activations of $\Cblk$. We now return to the original priority.
+We first identify two attracting orbits and fix their rewards.
+We then show that the remaining recurrent points form a finite
+list and that small displacements suffice to leave them. This
+will give a uniform estimate on the time needed to reach the
+union of two neighborhoods, even after an unsuccessful comparison.
+
+\subsubsection{The costly period}
+
+Besides the fixed point $\pi$ of \cref{prop:price}, consider a
+single full marker with all other residues inactive in $\Cblk$.
+At its own slots prescribe the readings
+\begin{equation}\label{eq:locked}
+ \begin{gathered}
+   \inp=1/2-\beta/\lambda,\qquad
+   \extg=\ppp=\rdy_i=\clok=\lat_+=\zgate=1,\\
+   \lat_-=\cnf=\alm=\fir=0,\qquad
+   \text{all suppressed gates zero}.
+ \end{gathered}
+\end{equation}
+Here and below a prescribed group value applies to every copy.
+The marker reading is $-1-\delta-\beta$ by \eqref{eq:marker}.
+The readings at its own slots are given by
+\eqref{eq:input}--\eqref{eq:slots}, using the arguments
+\emph{before} clipping to recover $y$. All the indicated clips
+are strict except for the interior cuts in $\inp$. Each own
+slot is in the neighborhood of its $\delta+d_j$ specified after
+\eqref{eq:smallmessages}. Thus we know the amounts passive even
+on the intervals assigned to other gates.
+
+The opposite marker has reading $A$. Its slots have baseline
+$A+\eta$ with only nonnegative cross inputs. The blanks have
+baseline $4+A$ and possible shifts of at most $C_*\lambda$.
+All these readings are in $(0,7)$. Hence only the stated slots
+can have responsive $\Dblk$ actions. This verifies the entire
+scalar recursion, including possible messages to blanks.
+For the resulting controller actions use \eqref{eq:lift} without
+errors to obtain the state at each date. The vectors are
+probability vectors. Indeed in a simulation with the prescribed
+controller actions one can start at $\pi$ sufficiently far in
+the past. Controller masses remain prescribed and memory
+transitions do not depend on the allocation there. After $p+1$
+dates the formula holds. Since the cutoff at these vectors
+gives exactly the prescribed controller actions, this is an
+orbit of $F_q$. Its period is $L$ by the full marker. Denote
+it by $\Horb_q$.
+
+From a neighborhood of each site, a common finite number of
+mean updates gives the exact corresponding site of $\Horb_q$.
+To see this, track the full marker pattern and the strict clips
+over a sufficiently large fixed number of periods by continuity.
+Controller masses are exact from the first update. After a full
+memory of this pattern the $\inp$ values are exact, since they
+have no incoming edges. All responsive amounts are then exact.
+Another $p+1$ steps give the orbit by \eqref{eq:lift}. All
+margins can be chosen uniformly over \eqref{eq:budget} by
+compactness. Let $\Ap_0$ be a small closed ball about $\pi$ and
+$\Ap_1$ the union of small closed balls about the sites of
+$\Horb_q$. Choose a common positive rational radius so
+that the balls
+are disjoint, the above conclusions hold, and the initial strict
+marker and controller margins persist until exact agreement.
+These statements at $\pi$ use \cref{prop:price}. We may reduce the radius for any fixed initial history
+length. These choices can be made by checking finitely
+many rational affine inequalities on each branch, uniformly
+over the compact budget interval.
+
+We choose the rewards so that the cost of the period does not
+vary with the budget. Assign decreasing rational indices in
+$[1,2]$ to $\Dblk$ except for $\nu_{D_0}=0$, and larger ones
+to high memory. For an interval $j$ let $\nu(j)$ denote its
+index and $\nu(j^-)$ the index of the flat interval immediately
+below it in the block, that is, closer to $D_0$. Put
+\begin{equation}\label{eq:lowindex}
+     -\nu_\ell=
+            \sum_{j\in\inp}\nu(j)
+             -\sum_{j\in\tape}\nu(j^-)>0 .
+\end{equation}
+Indeed $|\inp|>2|\tape|$ by the copy rule before
+\eqref{eq:isize}, and $\nu(j)\ge1$ for $j\in\inp$
+while $\nu(j^-)\le2$ for $j\in\tape$. Choose the two
+$\Cblk$ indices strictly between $\nu_\ell$ and zero and the
+remaining low indices below $\nu_\ell$, all distinct and in
+order. With $\nu_{C_2}$ fixed choose $\nu_{C_1}$ sufficiently
+close to zero that
+\begin{equation}\label{eq:cheapest}
+  0<\sigma_*:=-(1+H\theta_{C_1})\nu_{C_1}
+   <\min\{-\nu_\ell,-(1+H\theta_{C_2})\nu_{C_2}\}.
+\end{equation}
+This is possible by \eqref{eq:priceslope}. Use \eqref{eq:reward}.
+By \cref{prop:price}, $\sigma_*$ is the least cost of activating
+an arm below $D_0$. We will need this fact to identify the
+leading cost of the hard budget.
+
+At the marker all of $\Cblk$ is active and the first low state
+receives active mass $\varepsilon(\delta+\beta)$, less than its
+reset mass. At every other date high memory is active and low
+memory passive. The cost outside the marker comes from passive
+$\Dblk$ mass. Its slope in $\beta$ at each $\inp$ slot is
+$-\varepsilon\nu(j)$, by \cref{prop:price}. At the other slots
+the compensation cancels the shift in $\beta$, except at
+$\tape$. There the additional term $-\inp$ in \eqref{eq:reader}
+has slope $1/\lambda$. The suppressed reading is strictly
+inside the preceding flat interval by the separation of the
+neighborhoods, so the slope of cost is
+$\varepsilon\nu(j^-)$. Other cuts in $D_0$ have cost zero.
+The remaining slope, at the marker, is $-\varepsilon\nu_\ell$.
+Thus \eqref{eq:lowindex} gives zero total slope. The cost is
+positive already at the marker. Scaling all rewards and indices
+by the same positive rational we obtain
+\begin{equation}\label{eq:orbitcost}
+              \frac1L\sum_{x\in\Horb_q}c_q(x)=\frac{L+1}{L}
+                    \quad\text{for all }q\text{ in \eqref{eq:budget}} .
+\end{equation}
+The starting cost can be calculated at any rational budget by
+the finite construction. All priority and index properties are
+unchanged by the scaling. We use $\sigma_*$ for the cost in
+\eqref{eq:cheapest} after scaling.
+
+\subsubsection{Returns with small errors}
+
+To apply \cref{thm:statlog} we exclude chain recurrence
+outside $\{x:F_q^L(x)=x\}$ and prove this set finite.
+It includes periodic points besides $\pi$ and $\Horb_q$.
+We use circular lists of unrestricted length with errors
+tending uniformly to zero as in \cref{sec:actions}.
+
+\begin{proposition}\label{prop:cycles}
+For each $q\in J$ the chain recurrent set is finite and equals
+$\{x:F_q^L(x)=x\}$. Every forward trajectory approaches a
+periodic trajectory with a fixed phase. At rational $q$ one
+can compute the entire list of periodic points, periods,
+allocations and rewards.
+\end{proposition}
+
+\begin{proof}
+We show that, up to passage to subsequences, entire circular
+lists with errors tending to zero are uniformly close to one
+of finitely many periodic patterns. We first determine the
+activation levels, then the gate values and finally the states.
+
+\prstep{1}{Levels of the persistent markers}
+Repeat the lists in both directions with periods divisible by
+$L$. The controller widths differ from their prescribed values
+by $o(1)$ uniformly over each list. By \eqref{eq:lift},
+\eqref{eq:delay} holds with uniform errors $o(1)$, since
+taking the clipped amounts at the perturbed widths changes
+them by $o(1)$ and the number of terms is fixed.
+Thus all preceding regularity and ordinary error bounds hold.
+
+A residue with even one sample at most $0.35$ becomes zero
+under \eqref{eq:upper} and \eqref{eq:driftdown}. By repetition
+it is identically zero. The other residues, called persistent,
+belong to a single opposite pair by \cref{lem:silence}. Pass
+to a subsequence with the same persistent residues. If there
+are none, all responsive actions vanish and the state tends
+uniformly to $\pi$. Otherwise $H_n=1$ on each persistent
+marker. An average alarm exceeding $0.6$ would give permanent
+firing until clearance by \eqref{eq:clear}, which is impossible.
+Thus $\fir=0$ with a strict margin. Each such marker satisfies
+\begin{equation}\label{eq:alone}
+            v_n=\cl{-A+\alpha\sum_{i=1}^m v_{n-i}}+o(1).
+\end{equation}
+If a value reaches $0.65$, \eqref{eq:driftup} and repetition
+give uniform convergence of the whole marker to 1. Otherwise
+the equation is affine with error $o(1)$ on $[0.35,0.65]$.
+
+The only bounded two-sided solution of this affine equation
+without errors is the constant $s_q=A/(2\delta)$. In fact,
+after subtracting $s_q$ the companion matrix has first row
+$(\alpha,\ldots,\alpha)$ and ones on the subdiagonal.
+An eigenvalue $z$ of modulus one would satisfy
+$z=1+\alpha-\alpha z^{-m}$ by the characteristic equation.
+Taking real parts gives $z=1$, impossible since $m\alpha>1$.
+Thus a bounded complete orbit vanishes on both the expanding
+and the contracting subspaces, by iteration forward and backward.
+If convergence to $s_q$ were not uniform, translation to a
+violating date and a diagonal limit would give another bounded
+two-sided solution. After extraction each persistent marker
+therefore tends uniformly to either $s_q$ or 1.
+
+\prstep{2}{The possible gate values}
+On a persistent marker with opposite limiting level $c'$,
+$\inp$ tends to $1/2-\beta/\lambda+\eta c'/\lambda$. The
+corresponding shifts in all other arguments cancel. This
+uses the same limiting weak input at every slot, including
+the earlier $\inp$ slots. Thus the compensated updates are
+exact in the limit. The group $\extg$ tends to 0 for $s_q$
+and to 1 at a full marker. At slots of an absent marker $y$ stays below 7,
+so every gate reading there is zero.
+
+We use two facts about the clipped updates. Copies within a group
+have uniform range $o(1)$. For a group with $d'$ copies and a
+self coefficient $a$, the supremum of the ranges on the
+circle is at most $|a|/(d'-1)$ times itself plus $o(1)$ by
+self-exclusion. The ratio is less than one. For groups without
+self-input the result follows directly. Also if a continuous
+nondecreasing interval map $f_0$ has finitely many fixed points,
+any circular sequence satisfying $x_{n+1}=f_0(x_n)+o(1)$
+uniformly tends to a single fixed value after extraction.
+Otherwise a nonfixed number strictly between limiting extrema
+could not be crossed in one of the directions, by monotonicity
+and a strict margin at that number.
+
+At a full marker $\ppp$ tends to 1. At $s_q$ its limit belongs
+to $\{0,1/7,1\}$ by \eqref{eq:control} and the two facts.
+All readiness delays are 1 at full power and zero otherwise
+in the limit. Two full powers would give $\cnf=1$ and then
+$\alm=1$ on both markers. Thus at most one power is full
+and all conflict detectors tend to zero.
+If $\lat_+$ exceeds $0.05$ on average anywhere, the entire
+group is 1 by the strict margin and repetition. Otherwise it
+stays small. Consequently $\zgate$ is 1 or 0, respectively.
+Under \eqref{eq:clock} the limit of $\weight$ is zero in
+every case, by contraction or suppression. The limit of
+$\clok$ belongs to $\{0,1\}$, and is 0 below full power.
+
+By \cref{lem:program}\textup{(4)} the working values tend to
+constants with zero outputs. In \eqref{eq:signed} the limiting
+supremum of $|u_i^*|$ is at most half itself since the common
+offset has nonpositive limit and at most one sign can be
+positive in the limit. It is zero. Both middle groups now
+tend to zero, and the same argument gives $t_i^*\to0$. Thus
+all these copy values tend to zero. The comparison wires have
+constant limits with $\widetilde l_\pm\to0$. Indeed at full
+power without suppression \eqref{eq:comparison} gives
+$\min(\clok,0)=0$, and otherwise the suppressed or unpowered
+wires tend to zero.
+
+For small $\lat_+$ the remaining limiting map is
+$x\mapsto[Sx+10(\rdy_*-1)]$. It has finitely many fixed
+points. When $\zgate=1$ the other latch is zero, and when
+$\zgate=0$ it has the same limiting map. In the latter case
+$\lat_->0.05$ anywhere would imply full negative latch and
+then alarm, which we excluded. Finally the alarm has a
+nondecreasing limiting map $x\mapsto[16x+16\lat_--8]$
+with finitely many fixed points. In particular if the only
+marker is full, both readiness and power are 1, $\lat_-=0$,
+$\lat_+\in\{0,1\}$ and $\alm\in\{0,8/15\}$ in the limit.
+
+\prstep{3}{Reconstruction of the state}
+The limiting marker levels and own readings determine all
+$y$ values. First compute them at markers and slots from
+the arguments in \eqref{eq:marker}--\eqref{eq:slots}.
+This determines all responsive amounts at the slots, including
+amounts on intervals belonging to other slots. There are no
+other responsive sources. Compute the remaining $y$ values
+from \eqref{eq:delay}. All controller allocations therefore
+converge uniformly to an $L$-periodic pattern. By
+\eqref{eq:lift} the same holds for the states. Continuity gives
+an exact orbit of $F_q$, and there are only finitely many
+choices for the pattern.
+
+Every chain recurrent point belongs to such an orbit by taking
+lists through it, and every point fixed by $F_q^L$ is chain
+recurrent. Finiteness now gives convergence with a fixed
+phase by \cref{prop:cert}. Here the common iterate is known.
+For rational $q$, solve $F_q^L(x)=x$ on
+each of the finitely many closed rational affine branches.
+Each resulting polytope is empty or a singleton by finiteness.
+Rational linear elimination and \eqref{eq:priority} give all
+the stated data.
+\end{proof}
+
+\subsubsection{Uniform access in the population}
+
+Let $\tau_{\Ap}$ be the first hitting time of
+$\Ap=\Ap_0\cup\Ap_1$, allowing time zero. The next estimate
+will control the time lost after a test, including on events
+whose probabilities tend to zero with no known rate.
+
+\begin{lemma}\label{lem:entrance}
+For every $\xi_0>0$,
+\begin{equation}\label{eq:entrance}
+        \sup_{K/N\in J}\ \sup_{x\in\Delta_N}
+                     \E_x\tau_{\Ap}=o(\ee^{\xi_0 N}),
+\end{equation}
+where $\Delta_N$ is the grid of empirical states of size $N$.
+\end{lemma}
+
+\begin{proof}
+We first produce paths of small total squared discrepancy to
+the interiors of the balls, then bound their probabilities.
+
+\prstep{1}{Displacements from a periodic orbit}
+Let $e_{\rm h},e_{\rm l}$ be the two reservoir unit vectors.
+Adding $\varepsilon d(e_{\rm h}-e_{\rm l})$ to the next
+mean state moves its reading $y$ by $d$. This is feasible for
+all small $|d|$ by positivity. The displacement has no direct
+effect on later readings, since the reservoir columns coincide.
+It changes future readings only through the controller actions
+chosen at the displaced state.
+
+Start on a periodic orbit of \cref{prop:cycles}. At a marker of
+level $s_q$, give one arbitrarily small positive displacement
+in $y$. With the exact periodic past we can apply
+\cref{lem:silence} to the displaced path, choosing the
+displacement smaller than the regularity and ordinary error
+bounds. From then on the marker is bounded above by the
+iteration of \eqref{eq:alone} without errors, starting from
+the resulting history. This follows by monotonicity and
+\eqref{eq:upper}. In that comparison the samples are at most
+$s_q$ and some sample must fall below $0.35$. For a direct
+proof let $r>1$ solve
+\begin{equation}\label{eq:perron}
+               1=\alpha\sum_{i=1}^m r^{-i}.
+\end{equation}
+The right side decreases from $1+2\delta$ at 1 to zero.
+The companion matrix in Step 1 of \cref{prop:cycles} has a
+positive left eigenvector $a$ for $r$, with
+$a_j=\alpha\sum_{i=1}^{m-j+1}r^{-i}$ and $a_1=1$.
+The projection of the sample vector minus $s_q\ind$ on $a$
+starts negative and is multiplied by $r$ while all samples
+remain in $[0.35,s_q]$. Boundedness gives the assertion.
+The displaced marker clears by \eqref{eq:driftdown}, and zero
+residues cannot restart by \eqref{eq:upper}. Continue without
+displacements to approach a limiting periodic orbit. At most
+two such removals are needed.
+
+With no marker left the limiting state is $\pi$. A single
+full marker has the limiting values in Step 2 of \cref{prop:cycles}. If $\alm=8/15$, reduce all its copies by
+the same arbitrarily small amount at their own slots in one
+period. This uses displacements of $y$ equal to $\lambda$
+times the desired change. All alarm copies now follow
+$[16x-8]$ to zero with $\fir$ dormant. If
+$\lat_+=\zgate=1$, the resulting history gives \eqref{eq:locked}. Otherwise $\zgate=\lat_+=0$.
+Increase all positive latch copies together by an arbitrarily
+small amount in one period. While $\zgate=0$ the input
+$\widetilde l_+$ remains zero and the latch grows by $S$
+until clipping. Once above $0.05$ it commits regardless of
+the other inputs. The negative latch stays at zero. Indeed
+the comparison inputs are zero up to suppression, and as soon
+as a change in a suppressed wire can reach a latch, $\zgate$
+is already 1. Now \eqref{eq:locked} follows after a fixed
+further memory. These displacements are at the intended slots
+only, so the separation argument of \cref{sec:calendar} still
+applies.
+
+The construction uses only a bounded number of arbitrarily
+small displacements. It also applies from any initial state,
+by \cref{prop:cycles}. Passage to a limiting orbit in this
+argument is justified by continuity. A finite path of prescribed
+displacements ending in an open ball works from a neighborhood
+of its start. We may wait for a sufficiently close visit on
+the preceding unperturbed trajectory, concatenating backwards
+from the final orbit. Thus a finite path into the interior
+exists with $\sum_t d_t^2$ arbitrarily small.
+
+\prstep{2}{Probabilities of the paths}
+For one step tilt every occupied transition vector by the
+same $\varepsilon d_t(e_{\rm h}-e_{\rm l})$. The relative
+entropy of each tilted vector with respect to its original
+vector is at most $C_{\rm ent} d_t^2$, by Taylor's formula and the
+common positive lower bound. The tilted vectors describe
+outcomes whose probabilities we estimate under the original
+rule. In each state-action group of size $n$ round the
+prescribed counts to integers summing to $n$ with coordinate
+errors at most 1. For the resulting empirical row $v$ and
+true row $P$, the probability of the type is
+\[
+        \exp\left\{-n\sum_j v_j\log(v_j/P_j)
+                           +O(\log(n+2))\right\}
+\]
+by the multinomial formula and Stirling's estimate, with
+$0\log 0=0$. The entropy cost of rounding, after multiplication
+by $n$, is $O(\log(n+2))$, using continuity of $x\log x$ with
+modulus $O(h\log(1/h))$. Over a fixed number of steps the
+accumulated state error is $O(1/N)$ by \eqref{eq:priority}.
+Thus the probability of following the path within this error
+is at least $\exp(-C_{\rm ent}N\sum_t d_t^2-O(\log(N+2)))$.
+
+Choose paths with $C_{\rm ent}\sum_t d_t^2<\xi_0/3$. Their validity
+for nearby initial states and parameters follows by continuity,
+including continuity of the labeled sites in \eqref{eq:locked}.
+A finite subcover of $\Delta\times J$ gives a common length
+bound and a uniform lower bound $\exp(-\xi_0 N/2)$ on the
+probability of hitting the union within that length, for all
+large $N$. Repeating by the Markov property proves
+\eqref{eq:entrance}.
+\end{proof}
+
+In particular we have proved part (1) of \cref{thm:transfer}
+and, by \cref{prop:swap}, part (2), subject only to the specified
+gate implementation and parameter choices. Access to the
+\emph{union} in \eqref{eq:entrance} leaves open the relative
+frequency of the two destinations. To find it we need estimates
+on a much longer time scale.

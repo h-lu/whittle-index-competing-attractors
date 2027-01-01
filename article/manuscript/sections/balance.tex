@@ -1,0 +1,96 @@
+\subsection{Stationary reward from two waiting times}\label{sec:balance}
+
+We derive the fraction in \eqref{eq:profile} from observations at
+stopping times. Here the supporting charge is zero, so the
+cost in \eqref{eq:cost} is $c_q=c_{q,0}$. We will arrange
+$c_q(\pi)=0$ and an average cost $(L+1)/L$ on $\Horb_q$.
+The issue left by \cref{cor:criterion} is how the population
+divides its time between these orbits.
+
+Consider two disjoint closed regions $\Ap_0,\Ap_1$ containing,
+respectively, a fixed point $\pi$ and the sites of a periodic orbit
+$\Horb_q$. The regions may depend on $q$.
+Suppose each contains a grid point at every sufficiently
+large size. For starts in
+$\Ap_i$ use a positive stopping time $\tau$ ending in their
+union. A stop can include a test whose outcome depends on the
+path. It need not be the first return. For a bounded continuous
+function $\psi$ write $\bar\psi_0=\psi(\pi)$ and let
+$\bar\psi_1$ be its average over the period. All asymptotic
+statements in the next lemma are along a sequence of finite
+systems.
+
+\begin{lemma}\label{lem:balance}
+Suppose the stops have finite means. Let $\Twait>0$,
+$a_0,a_1>0$ be the time scale and two fixed constants, and
+$\epsilon_N\to0$ a positive error bound. Suppose that for
+some $p_N(x)\in[0,1]$ defined on $\Ap_0$, uniformly over
+starting grid points $x\in\Ap_i$,
+\begin{gather}
+ \E_x\tau/\Twait=a_i+O(\epsilon_N),\qquad
+ \frac1{\Twait}\E_x\sum_{t<\tau}\psi(M_t)=a_i\bar\psi_i+O(\epsilon_N),
+                                                      \label{eq:segment}\\
+ \Prob_x\{M_\tau\in\Ap_{1-i}\}
+      =
+ \begin{cases}
+  L a_0 p_N(x)+O(\epsilon_N),&i=0,\\
+  a_1+O(\epsilon_N),&i=1 .
+ \end{cases}                                         \label{eq:changes}
+\end{gather}
+Then for some convex average $p_0$ of the $p_N(x)$,
+\begin{equation}\label{eq:mixture}
+ \int\psi\,\dd\stat
+        =\frac{\bar\psi_0+Lp_0\bar\psi_1}{1+Lp_0}+O(\epsilon_N).
+\end{equation}
+The same assertion applies to uniformly bounded, size-dependent
+tests for which \eqref{eq:segment} holds.
+\end{lemma}
+
+\begin{proof}
+Restart the stopping rule at its endpoint. Take any invariant
+probability $\gamma$ of the resulting chain on the finite union
+of starting sets on the grid. Write $\gamma_i=\gamma(\Ap_i)$.
+The flows between the regions are equal in both directions.
+Since the probability of leaving $\Ap_1$ is bounded below,
+$\gamma_0>0$ for all large sizes. Thus
+\[
+         p_0=\E_\gamma(p_N(M_0)\mid M_0\in\Ap_0),\qquad
+         \gamma_1 a_1=\gamma_0 L a_0p_0+O(\epsilon_N).
+\]
+The expected occupation up to, but excluding, the endpoint,
+divided by $\E_\gamma\tau$, is invariant for the original count
+chain. Indeed for any test its integrated one-step change is
+$\E_\gamma(\psi(M_\tau)-\psi(M_0))/\E_\gamma\tau=0$ by the
+stopping property. The original invariant law is unique. Dividing
+the two expressions in \eqref{eq:segment} after averaging over
+$\gamma$ proves \eqref{eq:mixture}, since
+$\gamma_0a_0+\gamma_1a_1\ge\min_i a_i$.
+\end{proof}
+
+We explain the stopping rule that will give these estimates.
+There will be $L$ possible dates modulo $L$ at which a large
+excursion can first occur near $\pi$. Near the costly period
+only one of these residues can initiate a return. The two waiting
+times in units of $\Twait$ will converge to exponential laws
+of rates $L$ and $1$, respectively. Stop waiting at $\lceil
+\Twait\rceil$ if no crossing occurs. The limiting means of the
+truncated waits and the crossing probabilities are then
+\begin{equation}\label{eq:waitmeans}
+ a_0=\frac{1-\ee^{-L}}{L},\qquad a_1=1-\ee^{-1},\qquad
+              La_0,\quad a_1 ,
+\end{equation}
+respectively. On a crossing from $\Ap_0$, take budget
+fractions in a compact set as in \cref{thm:transfer}\textup{(3)}.
+The probability of entering $\Ap_1$ will approach $\Phi(u)$
+whenever $h_{s_N}(e(\xi(K/N)))\to u$.
+A crossing from $\Ap_1$ will lead back to $\Ap_0$ with
+probability tending to one. The outer loops in \cref{fig:stops}
+represent expiration of the waiting time. The test and subsequent
+wait for the union of the two regions will have negligible mean
+duration on this scale.
+
+\input{figures/stops}
+
+With $\psi=c_q$, \eqref{eq:mixture} then gives
+exactly \eqref{eq:profile} in the limit. We next construct the
+arm that realizes the waiting times and the test.

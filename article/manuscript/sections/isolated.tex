@@ -1,0 +1,350 @@
+\subsection{First passages on a single residue}\label{sec:isolated}
+
+Consider \eqref{eq:table} in isolation. For $q=K/N$ we allow
+$|\beta|\le\delta/20$ in \eqref{eq:budget} so that both $K$
+and $N-K$ are covered. A sample is one evaluation of the table.
+Recall the upward and downward thresholds $0.65,0.35$ of
+\cref{sec:localization}, relative to the current positive
+capacity. Define
+\begin{align}
+  b_0&=\kappa^2/4,\qquad \omega=\delta^2/10^7,\qquad
+  w_N=\lceil\exp(\omega\varepsilon^2 N)\rceil,\qquad
+  g_N=\lfloor\sqrt{w_N}\rfloor,                         \label{eq:times}\\
+  r_N(K)&=\Prob\{\text{upward crossing in $w_N$ samples
+                               from a zero string}\},  \label{eq:rn}\\
+  \Twait&=Lw_N/r_N(K).                                  \label{eq:timeT}
+\end{align}
+The probability depends on neither the starting date nor the
+residue. Write $r_N=r_N(K)$ when the quota is understood.
+Downward crossing from a full string in the same number of
+samples has probability $r_N(N-K)$ by \cref{lem:reflect}.
+
+We will use three estimates. Both crossing probabilities are
+small on the $w_N$ scale, but the downward probability at
+$K/N\in J$ is negligible even relative to the upward one.
+Moreover before the first crossing, a stretch of length $g_N$
+typically contains another string at the starting endpoint.
+
+\subsubsection{The size of a crossing probability}
+
+In \eqref{eq:isolate} with small errors the last $m$ values
+of $v$ have range less than $0.01$ after a fixed margin.
+Indeed in the limit of zero $\delta,\kappa$ the scalar
+equation is exact averaging of the last $m$ values. Its
+bounded left-infinite histories are constant, by the
+contraction argument in \cref{lem:window}. The same finite
+linear test there gives a sufficient margin and bound on
+$\delta,\kappa$, using errors at most $4\delta+4\kappa$
+from averaging. For starts from a zero or full string this
+holds also in the initial interval, by extension to a constant
+past with at most the stated errors. For full counts the last
+$m$ initial clipped values may differ from one by the capacity
+errors, so we extend by ones before those $m$ inputs. This
+observation justifies the recent maximum and minimum tests
+in \eqref{eq:driftdown}--\eqref{eq:driftup} for isolated
+trajectories.
+
+Fix $\lambda,\kappa$ as in \cref{sec:localization}, including
+this additional bound on $\kappa$. Choose $\delta$ so small that
+\begin{equation}\label{eq:smallcost}
+       \omega<b_0/100,\qquad 2000m\delta<b_0/2 ,
+\end{equation}
+besides the earlier requirements. Take
+$\gamma<\delta/1000$ in \cref{lem:bg}, subject to one more
+restriction below. Choose $\varepsilon$ last, small enough
+that \eqref{eq:bgfail} is at most
+$\exp(-10\kappa^2\varepsilon^2 N)$ for large $N$, uniformly
+in the word laws to be chosen. All estimates below apply for
+any such choice.
+
+\begin{lemma}\label{lem:rn}
+For all sufficiently large $N$ uniformly over the extended
+range of $\beta$,
+\begin{equation}\label{eq:boundsr}
+      \exp(-b_0\varepsilon^2 N)\le r_N(K)
+                        \le \exp(-\delta^2\varepsilon^2 N/10).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On good backgrounds the first positive output from zeros needs
+$Z_t^{\rm R}<-\delta/2$ by \eqref{eq:isolate}. A union
+bound over $w_N$ samples using \eqref{eq:hoeff} and
+\eqref{eq:bgfail} gives the upper bound. The bound using just
+\eqref{eq:hoeff} tends to zero uniformly conditional on any
+such background.
+
+For the lower bound, on good backgrounds request
+$-5\delta<Z_t^{\rm R}<-3\delta$ at the first
+$m(\lceil1/\delta\rceil+3)$ samples. If the running minimum
+of the last $m$ values is $v$, the preclip is at least
+$v+1.9\delta$. Every $m$ steps the minimum therefore increases
+by at least $\delta$ up to $1-\gamma$, after which all outputs
+are full. By \eqref{eq:coinlower} with $z=-4\delta$ and
+$d'=\delta$ this request has negative log probability at most
+$2000m\delta\varepsilon^2N+O_\delta(\log(N+2))$. The good
+backgrounds on that fixed stretch have probability tending to
+one. This proves \eqref{eq:boundsr}.
+\end{proof}
+
+We record the time ranges for the error bounds. On a fixed
+multiple of $\Twait$ raw dates, all backgrounds are good and
+all $|Z_t^{\rm R}|\le\kappa$ with probability
+$1-O(\exp(-c_4 N))$, for some $c_4>0$, by
+\eqref{eq:boundsr} and the union bound. This implies regularity
+simultaneously for all choices of past cutoffs. On a fixed
+multiple of $Lw_N$ dates the failure probability is $o(r_N)$.
+On such a shorter interval, given any background,
+\begin{equation}\label{eq:ordinary}
+                  |Z_t^{\rm R}|\le\delta/100
+\end{equation}
+at every date with probability $1-o(1)$, by
+\eqref{eq:hoeff} and \eqref{eq:times}. With good backgrounds
+this suffices for ordinary errors. We use \eqref{eq:ordinary}
+only on the shorter intervals.
+
+\subsubsection{Separation of the two directions}
+
+Monotonicity and reflection give $r_N(N-K)\le r_N(K)$ for
+$K\ge N/2$. We need strict separation at all budgets in $J$.
+We establish it by replacing entire label histories, so the
+number of samples in the comparison may grow exponentially.
+
+\begin{lemma}\label{lem:strict}
+There is $c_5>0$ such that for all large $N$ and $K/N\in J$,
+\begin{equation}\label{eq:strict}
+                         r_N(N-K)\le\ee^{-c_5N}r_N(K).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We compare the upward tests at $K_-=N-K$ and $K$.
+From the success event at $K_-$ remove the cases with any
+$n_t<\varepsilon N/2$ in the $w_N$ test dates. The remaining
+event $E$ has probability $(1-o(1))r_N(K_-)$ by
+\eqref{eq:bgfail} and \eqref{eq:boundsr}.
+
+Suppose two arrays differ on at most $a'$ entire label
+columns over the test and its preceding memory. Assume
+$(2m+2)a'\le K-K_-$ and $a'<\varepsilon N/2$.
+Starting with artificial zero strings, the output in the new
+array at $K$ is always at least the old output at $K_-$
+minus $a'$. In fact suppose this holds on the previous $m$
+samples. In each earlier list an unchanged label's rank moves
+by at most $a'$, so at most $2a'$ unchanged labels in the
+old active prefix can lose activation. Newly activated unchanged
+labels can only decrease the sampled prefix count by the bit
+coupling. The changed labels themselves contribute at most
+$a'$ to its increase at the current date. Thus the entire
+prefix count increases by at most $(2m+1)a'$. The preclip in
+\eqref{eq:table} increases by at least $a'$ while the capacity
+changes by at most $a'$. This proves the induction.
+At an old upward crossing on $E$ the new capacity is positive
+and the new preclip reaches at least $0.65$ of it. Hence the
+new array is successful.
+
+Let $\mathbb P$ be the product law of the columns and
+$\nu=\mathbb P(\,\cdot\mid E)$. Choose a fixed $\theta>0$
+such that
+\[
+       2\theta<\varepsilon/2,\qquad
+       2(2m+2)\theta<\min_{q\in J}(2q-1).
+\]
+Under $\nu$ independently replace each column with probability
+$\theta$ by a fresh column from its original law, giving
+$\nu'$. Write $D_{\rm KL}$ for relative entropy. Then
+\begin{equation}\label{eq:entropy}
+ D_{\rm KL}(\nu'\Vert\mathbb P)
+       \le (1-\theta)D_{\rm KL}(\nu\Vert\mathbb P)
+       =(1-\theta)\log(1/\mathbb P(E)).
+\end{equation}
+To see this, condition on the retained set. The relative
+entropy is that of its marginal. Apply the chain rule along
+the retained columns in label order. The conditional cost of
+each retained column averaged over earlier retained columns
+is at most its cost given all earlier columns, by convexity.
+Average over retained sets and use convexity once more to
+remove the conditioning. All variables can be restricted to
+the finite partitions defining the tables.
+
+Under $\nu'$ the probability $a''$ of the successful event
+at $K$ tends to one, since with probability tending to one at
+most $2\theta N$ columns were replaced. Projecting onto that
+event gives the lower bound $a''\log(1/r_N(K))-\log 2$
+on the left of \eqref{eq:entropy}. Combining this with
+\eqref{eq:boundsr} gives a decrease of at least a fixed
+positive multiple of $N$ in the negative log probability.
+This is \eqref{eq:strict}.
+\end{proof}
+
+\subsubsection{Returns to the initial string}
+
+Projecting onto the left eigenvector $a$ given just after
+\eqref{eq:perron} gives a short trial even near $s_q$.
+Its target is $m$ successive samples with $U_t=0$ throughout
+or $U_t=n_t$ throughout in \eqref{eq:table}.
+
+\begin{lemma}\label{lem:string}
+In the isolated recursion, on any interval of at most a fixed
+multiple of $\Twait$ dates, with probability tending to one
+every stretch of $g_N$ consecutive samples contains a string
+of $m$ consecutive zeros or a string of $m$ consecutive full
+outputs. This holds simultaneously for all starting dates
+and all feasible initial $m$ counts on that interval.
+Before a first crossing from either endpoint, the string
+must be at the initial endpoint.
+\end{lemma}
+
+\begin{proof}
+Fix a good background. Given any history, first request
+\eqref{eq:ordinary} for the fixed margin needed for the
+recent range bound. If the latest $v$ is outside
+$(0.35,0.65)$, a fixed continuation of these requests gives
+an endpoint string by \eqref{eq:driftdown} or
+\eqref{eq:driftup}.
+
+In the remaining case use the projection
+$\sum_{j=1}^m a_j(v_{t-jL}-s_q)$ just before sample $t$.
+Choose $0<d'<\delta/1000$. For nonnegative projection require
+$-2d'<Z_t^{\rm R}<-d'$ and for negative projection require
+$d'<Z_t^{\rm R}<2d'$. Keep the chosen sign. Take
+$\gamma<d'/4$. Until exit from the interval there is no clipping
+and the magnitude of the projection increases by a factor $r$
+plus at least $d'/2$ in each step, by \eqref{eq:isolate}.
+It cannot exceed $\sum_j a_j$. Thus the number $j_0$ of
+requests needed for exit is at most the first integer $j$
+with
+\[
+             (d'/2)\sum_{i=0}^{j-1}r^i>\sum_i a_i .
+\]
+These requests are ordinary, so we can continue them to
+$j_0$ and then use a fixed ordinary continuation for the
+endpoint string. Choose $d'$ so small that $100 j_0(d')^2<
+\omega/4$, possible since $j_0=O(1+\log(1/d'))$.
+This is effective using a rational lower bound on $r$ above
+one and an upper bound on $\sum_i a_i$.
+
+By \eqref{eq:hoeff} and \eqref{eq:coinlower} each such
+fixed-length trial, including preparation, has conditional
+probability at least $\exp(-\omega\varepsilon^2N/3)$ for all
+large $N$. All decisions on what to request use only preceding
+coins and the fixed background. Iteration on disjoint trials
+bounds the probability of no endpoint string in $g_N$ samples
+by $\exp(-\exp(\omega\varepsilon^2N/8))$ for large $N$.
+This permits a union over starting dates, residues and at
+most $(N+1)^m$ starting histories per date, by
+\eqref{eq:boundsr}. Add the exceptional probability of the
+backgrounds. On the retained event capacities are positive.
+A full output already crosses the upper threshold and a zero
+output the lower, proving the final assertion.
+\end{proof}
+
+An estimate for shorter attempts will let us omit the boundaries
+between disjoint intervals. For $j\ge1$ denote by $r_N(K;j)$
+the upward probability from a zero string by sample $j$.
+
+\begin{lemma}\label{lem:pack}
+For any fixed $C_6>0$,
+\begin{equation}\label{eq:short}
+              r_N(K;\lceil C_6 g_N\rceil)
+                      =O((g_N/w_N)r_N(K)).
+\end{equation}
+The same bound holds for downward passages with $r_N(N-K)$
+on the right.
+\end{lemma}
+
+\begin{proof}
+Pack $k\ge c_6 w_N/g_N$ disjoint attempts of the indicated
+length into $w_N$ samples, leaving a fixed gap of more than
+$p+2$ raw dates between attempts. Each uses its own artificial
+zero string. They are independent by locality of the tables.
+The trajectory run without interruption from zeros at the
+beginning of the long interval dominates each attempt on its dates,
+by monotonicity. Thus with $x$ the shorter success probability,
+$1-(1-x)^k\le r_N(K)$. Since $r_N(K)\to0$, this gives
+$kx\le-\log(1-r_N(K))=O(r_N(K))$. For a downward passage
+apply \cref{lem:reflect}.
+\end{proof}
+
+\subsubsection{Fixing the arm before encoding a budget}
+
+We collect the choices that determine a single rational instance.
+The probabilities $r_N$ and the constants in their asymptotic
+estimates are not needed as inputs. In the following construction,
+any free rational choice subject to open bounds can, for example,
+be made by enumeration. For an upper bound on a small positive
+parameter we may try successive negative powers of two.
+The bound on $\beta$ in part~(5) comes from the proof of
+\cref{lem:pulse} in \cref{sec:pulse}. That proof starts at
+$\beta=0$ and obtains a positive tolerance by continuity
+before choosing $h_*$ and hence $J$.
+
+\begin{construction}\label{con:parameters}
+We start with the finite list of \cref{sec:machine}, including
+the reader of $\vartheta$. Neither $h_*$ nor the program to be
+encoded is part of this list.
+\begin{claims}
+\item With its Lipschitz bound $D_{\rm c}$ we take the gains
+in \eqref{eq:gains}, then the copy counts as in
+\cref{sec:updates}. In particular the $\inp$ count can be
+taken greater than 20 times the total number of other copies.
+Indeed each receiving copy uses at most two units from $\inp$
+in absolute value before division and the reserved lags at
+most double the sum, so \eqref{eq:isize} holds. Choose the
+slots, $b,L,p$ and the reserved lags as in \cref{sec:calendar}.
+With distinct $d_j$ as there, use $C_*$ twice the sum of
+the absolute edge coefficients in \eqref{eq:psitable},
+including the edge to the marker. Put $c_j=0$ for $j\in\inp$
+when taking the maximum of the biases.
+\item The finite tests after \cref{lem:window} and before
+\cref{lem:rn} determine a common integer $h$ giving margins
+and error tolerances $1/h$ for the limiting recursions.
+Take $J_0$ larger than the first margin plus $2R_0$.
+For $s_*=2/(5m)$ choose $\lambda$ to satisfy
+\[
+ (C_*+13n_*)\lambda<1/(2h),\quad C_*\lambda<0.005,\quad
+ (C_*+2+\max_j c_j)\lambda<s_*/2,\quad J_0\lambda<0.01 .
+\]
+Require also $\lambda<s_*/4$ and the disjoint neighborhoods
+after \eqref{eq:smallmessages}, with room for a small change
+in $\delta$ from zero. Now $\eta$ and $H_*$ in
+\cref{lem:silence} are fixed.
+\item Choose $\kappa$, then $\delta$ so that
+\[
+ \begin{gathered}
+  4\delta+4\kappa<1/(2h),\qquad
+  2\delta+2\kappa<\min\{0.001\eta,\,0.001/(H_*+5R_0)\},\\
+  0<\delta<\min\{10^{-4},\lambda/20\}
+ \end{gathered}
+\]
+and \eqref{eq:smallcost} holds. There is room to do this by
+first imposing the first line with $\delta=0$.
+These bounds imply \eqref{eq:nominalerror} for $\kappa_0=2\kappa$,
+\eqref{eq:backsizes} and the restrictions
+\eqref{eq:kicksize}--\eqref{eq:afterkick} used later for a
+single intervention.
+\item Choose $d',\gamma$ as in \cref{lem:string}. With
+the word supports and the bound on $\varepsilon$ for
+their validity from \cref{sec:calibration}, and with $c_3$
+from \cref{lem:bg}, take $\varepsilon$ small enough
+for \eqref{eq:params}, $64(p+1)\varepsilon<1/4$ and
+$10\kappa^2\varepsilon<c_3$. Test also the three rational
+equations and probability bounds in \cref{sec:calibration}.
+Their solvability for all sufficiently small $\varepsilon$
+is proved there. This gives both transition matrices. We
+fix the indices, rewards and common scaling as in
+\cref{sec:recurrence}, using $\beta=0$ for the scaling.
+\item Use the balls of \cref{sec:recurrence}, taking their
+radius less than $\varepsilon\delta/2$. With this choice
+fixed, \cref{lem:pulse} supplies a smaller ball and an upper
+bound on $\beta$ for its use. Choose $h_*$ so that
+$\lambda 2^{-h_*}$ is below both this bound and $\delta/20$.
+This fixes $J$ in \eqref{eq:rescale}. The constant of
+\cref{lem:strict} may depend on $J$.
+\end{claims}
+\end{construction}
+
+Each choice up to and including the rewards serves the entire
+range of \eqref{eq:budget}. The final restriction of that range
+sets the scale of the budget input without changing a transition
+or a reward.

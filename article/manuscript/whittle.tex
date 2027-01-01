@@ -1,0 +1,168 @@
+% All figures are drawn in TeX. No external EPS conversion is used.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfglyphtounicode
+  \InputIfFileExists{glyphtounicode-cmex.tex}{}{}
+\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[left=28mm,right=28mm,top=25mm,bottom=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,aliascnt}
+\usepackage{microtype,booktabs,enumitem,array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing}
+\usepackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
+\usepackage[nameinlink,capitalize,noabbrev]{cleveref}
+% Keep a theorem's link target with the printed amsthm heading. When
+% cleveref handles the counter, use hyperref's delayed target for this
+% one step only. Older installations retain their default behaviour.
+\makeatletter
+\ifdefined\Hy@theorem@refstepcounter
+  \newcommand{\delayed@thm@counter}[1]{%
+    \let\refstepcounter@noarg\saved@thm@plain
+    \let\cref@old@refstepcounter\saved@thm@typed
+    \Hy@theorem@refstepcounter{#1}}
+  \AddToHook{cmd/@thm/before}{%
+    \let\saved@thm@plain\refstepcounter@noarg
+    \let\saved@thm@typed\cref@old@refstepcounter
+    \let\refstepcounter@noarg\delayed@thm@counter
+    \let\cref@old@refstepcounter\delayed@thm@counter}
+  % In this manuscript every theorem begins with a single label.
+  % Record its page on the same line as the link target.
+  \newcommand{\delayed@thm@label}[1]{%
+    \let\label\saved@thm@label
+    \AddToHookNext{para/begin}{\label{#1}}}
+  \AddToHook{cmd/deferred@thm@head/after}{%
+    \let\saved@thm@label\label
+    \let\label\delayed@thm@label}
+\fi
+\makeatother
+\hypersetup{pdftitle={Competing attractors and the asymptotic optimality of Whittle's index policy},
+ pdfauthor={Haibo Lu},
+ pdfsubject={Average-reward restless bandits with a hard activation budget},
+ pdfkeywords={Whittle index, stationary selection, large populations, priority policies, computability}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newcommand{\otherthm}[2]{%
+  \newaliascnt{#1}{theorem}%
+  \newtheorem{#1}[#1]{#2}%
+  \aliascntresetthe{#1}%
+  \crefname{#1}{#2}{#2s}}
+\otherthm{lemma}{Lemma}
+\otherthm{proposition}{Proposition}
+\otherthm{corollary}{Corollary}
+\crefname{corollary}{Corollary}{Corollaries}
+\theoremstyle{definition}
+\otherthm{definition}{Definition}
+\otherthm{construction}{Construction}
+\newlist{claims}{enumerate}{1}
+\setlist[claims]{label=\textup{(\arabic*)},leftmargin=*}
+\newcommand{\partproof}[1]{\par\noindent\textup{(#1)}\enspace}
+\newcommand{\prstep}[2]{\par\noindent\textbf{Step #1. #2.}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\cl}[1]{\left[#1\right]}
+\newcommand{\clb}[2]{\left[#1\right]_{#2}}
+\newcommand{\Vopt}{V^*_{N,K}}
+\newcommand{\Vw}{V^{\mathrm W}_{N,K}}
+\newcommand{\Vr}{V^{\mathrm R}_{N,K}}
+\newcommand{\gap}{G_{N,K}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Tret}{T^0_{N,K}}
+\newcommand{\gain}{\mathcal R_{N,K}}
+\newcommand{\crit}{\Lambda_{N,K}}
+\newcommand{\Trig}{\mathcal B}
+\newcommand{\Vb}{V^{\mathrm B}_{N,K}}
+\newcommand{\freqb}{d^{\mathrm B}_{N,K}}
+\newcommand{\cH}{c_{\mathcal H}}
+\newcommand{\Horb}{\mathcal H}
+\newcommand{\Twait}{\mathcal T_N}
+\newcommand{\stat}{\mu_{N,K}}
+\newcommand{\Hblk}{\mathcal H_{\rm mem}}
+\newcommand{\Cblk}{\mathcal C}
+\newcommand{\Dblk}{\mathcal D}
+\newcommand{\Qref}{Q}
+\newcommand{\Ap}{\mathcal A}
+\newcommand{\Xb}{\bar X}
+\newcommand{\ppp}{\mathsf P}
+\newcommand{\inp}{\mathsf I}
+\newcommand{\tape}{\mathsf X}
+\newcommand{\extg}{\mathsf E}
+\newcommand{\fir}{\mathsf F}
+\newcommand{\cnf}{\mathsf C}
+\newcommand{\alm}{\mathsf V}
+\newcommand{\zgate}{\mathsf Z}
+\newcommand{\lat}{\mathsf B}
+\newcommand{\rdy}{\mathsf D}
+\newcommand{\weight}{\mathsf W}
+\newcommand{\clok}{\mathsf J}
+\newcommand{\out}{\mathsf Y}
+\newcommand{\firstint}{\mathsf U}
+\newcommand{\tog}{\mathsf G}
+\newcommand{\lastint}{\mathsf T}
+\newcommand{\PiThree}{\Pi^0_3}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Law}{Law}
+\definecolor{armblue}{RGB}{0,99,160}
+\definecolor{armrust}{RGB}{185,78,10}
+\definecolor{armteal}{RGB}{0,122,105}
+\title{Competing attractors and the asymptotic optimality\\
+of Whittle's index policy}
+\author{Haibo Lu\\ \normalsize Shanghai Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\input{sections/introduction}
+\input{sections/comparison}
+\input{sections/actions}
+\input{sections/three}
+\input{sections/transfer}
+\input{sections/balance}
+\input{sections/arm}
+\input{sections/calendar}
+\input{sections/mechanism}
+\input{sections/consequences}
+\input{sections/recovery}
+\input{sections/exponent}
+\input{sections/outlook}
+\section*{Use of artificial intelligence}
+OpenAI Codex was used extensively in developing the construction,
+searching for and checking proofs, examining related work, writing
+and revising the manuscript, and preparing and running computational
+checks. The mathematical arguments are given in the text.
+
+\input{references}
+
+\appendix
+\crefalias{section}{appendix}
+\input{sections/estimates}
+\input{sections/updates}
+\input{sections/machine}
+\input{sections/localization}
+\input{sections/recurrence}
+\input{sections/randomness}
+\input{sections/isolated}
+\input{sections/crossings}
+\input{sections/competition}
+\input{sections/fluctuations}
+\input{sections/selection}
+\input{sections/calibration}
+\input{sections/pulse}
+\input{sections/budgetcost}
+\input{sections/passages}
+\end{document}
