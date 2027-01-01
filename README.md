@@ -2,7 +2,7 @@
 
 **Haibo Lu · Shanghai Institute of Technology**
 
-[Zenodo DOI](https://doi.org/10.5281/zenodo.25864782) · [Read the preprint (PDF)](Whittle-Competing-Attractors.pdf) · [Complete source and reproducibility archive](artifacts/whittle-article-final.zip) · [LaTeX source](article/manuscript/whittle.tex) · [Reproduction guide](article/supplement/README.md)
+[Zenodo DOI](https://doi.org/10.5281/zenodo.25864782) · [Hexagon preprint](https://hexagonmath.org/2701.00486v1) · [Read the preprint (PDF)](Whittle-Competing-Attractors.pdf) · [Complete source and reproducibility archive](artifacts/whittle-article-final.zip) · [LaTeX source](article/manuscript/whittle.tex) · [Reproduction guide](article/supplement/README.md)
 
 ## Problem and motivation
 
