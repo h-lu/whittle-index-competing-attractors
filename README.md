@@ -2,7 +2,7 @@
 
 **Haibo Lu · Shanghai Institute of Technology**
 
-[Read the preprint (PDF)](Whittle-Competing-Attractors.pdf) · [Complete source and reproducibility archive](artifacts/whittle-article-final.zip) · [LaTeX source](article/manuscript/whittle.tex) · [Reproduction guide](article/supplement/README.md)
+[Zenodo DOI](https://doi.org/10.5281/zenodo.25864782) · [Read the preprint (PDF)](Whittle-Competing-Attractors.pdf) · [Complete source and reproducibility archive](artifacts/whittle-article-final.zip) · [LaTeX source](article/manuscript/whittle.tex) · [Reproduction guide](article/supplement/README.md)
 
 ## Problem and motivation
 
