@@ -11,7 +11,7 @@ set_option autoImplicit false
 open ProbabilityTheory MeasureTheory
 open scoped Classical
 namespace Competing
-
+attribute [local instance] Competing.tv._proof_1
 def boundaryLimit : ℝ := 1 / Real.sqrt 2
 def boundary (e : ℕ) : ℝ := boundaryLimit - 1 / (2 : ℝ)^(e+4)
 def boundaries : Set ℝ := insert boundaryLimit (Set.range boundary)

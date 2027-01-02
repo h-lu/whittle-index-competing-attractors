@@ -1,6 +1,6 @@
 module
 public import Solutions.Rates.AllCells
-public import Solutions.Lemma3_4
+public import Solutions.Passage.Queries
 
 /-! The second passage calculation makes a visit within one short block
 cheap enough that all the required blocks fit in the first horizon. -/

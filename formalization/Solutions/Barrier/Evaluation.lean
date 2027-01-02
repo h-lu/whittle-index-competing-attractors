@@ -1,6 +1,6 @@
 module
 public import Solutions.Barrier.Tree
-public import Solutions.Lemma3_4
+public import Solutions.Integrated.Lemma3_4
 
 /-! Rational computation and continuity of the actual inter-orbit cost. -/
 @[expose] public section

@@ -83,16 +83,6 @@ theorem modulus (hD : D.Stochastic) (hP : D.positive) (hR : R.valid D)
     (h.compress hD hP hR hq).change hD hP hm hx hy hx' hy' he⟩
   simpa only [changeSize,abs_sub_comm q q',tv_symm x x',tv_symm y y'] using he
 
-omit h in
-theorem bound {e : ℚ} (h : w.check D R e) (hD : D.Stochastic) (hP : D.positive) (hR : R.valid D) :
-    passageBound D R.set e w.n w.N w.γ w.δ := by
-  refine ⟨h.γpos,Rat.cast_pos.mp h.2.2.2.2.1.2.1,fun q hq b hb => ?_⟩
-  have hc := h.compress hD hP hR hq
-  have ha := h.accurate hP hb
-  exact ⟨fun hq' _ _ hx hy => hc.sandwich hD hP ha hq'
-      (Rat.cast_pos.mpr h.γpos) (by simp [γ]) (h.large hb) hx hy,
-    fun _ ho _ hz _ hy ht _ hx => hc.anchor hD hP ha ho hz hy ht hx⟩
-
 end check
 end Alg.PassPack
 end Competing

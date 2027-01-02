@@ -1,5 +1,5 @@
 module
-public import Candidates
+public import Solutions.PositivePassage
 public import Solutions.Corollary3_8
 public import Solutions.Lemma3_4
 

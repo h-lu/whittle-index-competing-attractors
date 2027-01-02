@@ -96,15 +96,15 @@ theorem Compression.sandwich (h : D.Compression q n τ η) (hD : D.Stochastic) (
     (hc : D.Accurate b δ τ) (hq : |b.alpha-q| < δ) (hg₀ : 0 < γ) (hg : γ ≤ τ/4)
     (hN : n ≤ γ*b.N) (hx : ValidCounts b x) (hy : ValidCounts b y) :
     let a := D.passage q (proportions b x) (proportions b y)
-    exp (-(b.N:ℝ)*(a+η)) ≤ D.byTime b y n x ∧
-    D.byTime b y n x ≤ D.byTime b y (horizon b γ) x ∧
-    D.byTime b y (horizon b γ) x ≤ exp (-(b.N:ℝ)*(a-η)) := by
+    exp (-(b.N:ℝ)*(a+η)) ≤ D.hitRec b y n x ∧
+    D.hitRec b y n x ≤ D.hitRec b y (horizon b γ) x ∧
+    D.hitRec b y (horizon b γ) x ≤ exp (-(b.N:ℝ)*(a-η)) := by
   let m : Cell d b := ⟨x,mem_countSet.mpr hx⟩
   let l : Cell d b := ⟨y,mem_countSet.mpr hy⟩
   let Q := wChain hD b
   let a := D.passage q (Cell.pt m) (Cell.pt l)
   let H := horizon b γ
-  have hh (i : ℕ) : D.byTime b y i x = Q.hit l i m := byTime_hit hD m l i
+  have hh (i : ℕ) : D.hitRec b y i x = Q.hit l i m := byTime_hit hD m l i
   have hlow : exp (-(b.N:ℝ)*(a+η)) ≤ Q.hit l n m := by
     obtain ⟨k,hk,hr⟩ := h.near _ _ m.simplex l.simplex
     refine le_trans ?_ (Q.hit_mono l hk m)

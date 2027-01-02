@@ -9,12 +9,12 @@ set_option autoImplicit false
 namespace Competing
 variable {d : ℕ}
 
-def Arm.byTime (D : Arm d) (b : Budget) (y : Counts d) : ℕ → Counts d → ℝ
-  | 0, _ => 0
-  | n+1, x =>
-    ∑ w : Draws x (wCounts b x), D.drawWeight w *
-      if destinations w = y then 1 else D.byTime b y n (destinations w)
+-- The identical first-entry equations have two canonical elaborations.
+-- Joint shares waitTo's matcher in Competing.Control. Positive introduces
+-- byTime first in Solutions.PositivePassage. Only the common estimates
+-- and approximation interface are needed below the two endpoints.
 
+attribute [local instance] Competing.tv._proof_1 in
 def stepEstimates (D : Arm d) (C : ℚ) : Prop :=
   0 < C ∧
   (∀ q ∈ Set.Ioo (0 : ℝ) 1, ∀ x y, simplex x → simplex y →
@@ -35,19 +35,5 @@ def effectivePassage (input : ℕ) (S : Set ℝ) (D : Arm d) (approx modulus : P
   ∀ η : ℚ, 0 < η → ∃ δ : ℚ, 0 < δ ∧ Prints modulus (input, nameQ η) (nameQ δ) ∧
     ∀ q ∈ S, ∀ q' ∈ S, ∀ x y x' y', simplex x → simplex y → simplex x' → simplex y' →
       |q-q'| + tv x x' + tv y y' < δ → |D.passage q x y - D.passage q' x' y'| ≤ η
-
-/-- The constants work for every grid pair, even off the supplied quota band.
-The anchored estimate uses any designated site and any suitable representative. -/
-def passageBound (D : Arm d) (S : Set ℝ) (η : ℚ) (n₀ N₀ : ℕ) (γ δ : ℚ) : Prop :=
-  0 < γ ∧ 0 < δ ∧ ∀ q ∈ S, ∀ b : Budget, N₀ ≤ b.N →
-    (|b.alpha-q| < δ → ∀ x y, ValidCounts b x → ValidCounts b y →
-      let H := ⌊Real.exp ((γ : ℝ) * b.N)⌋₊
-      let cost := D.passage q (proportions b x) (proportions b y)
-      Real.exp (-(b.N : ℝ)*(cost+η)) ≤ D.byTime b y n₀ x ∧
-      D.byTime b y n₀ x ≤ D.byTime b y H x ∧
-      D.byTime b y H x ≤ Real.exp (-(b.N : ℝ)*(cost-η))) ∧
-    ∀ E, D.orbit q E → ∀ z ∈ E, ∀ y, ValidCounts b y →
-      tv (proportions b y) z ≤ d / (b.N : ℝ) →
-      ∀ x, simplex x → |D.passage q x (proportions b y) - D.between q {x} E| ≤ η
 
 end Competing

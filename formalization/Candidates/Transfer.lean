@@ -10,7 +10,7 @@ open Filter Topology
 namespace Competing.Candidate
 
 variable {d : ℕ}
-
+attribute [local instance] Competing.Construction.ξ._proof_1 Competing.Construction.ξ._proof_2 in
 def transferData (C : Construction d) : Prop :=
   C.arm.good ∧ C.D.bounded ∧ C.J.nontrivial ∧ 0 < C.L ∧ C.sigma.PosDef ∧
   StrictMonoOn C.ξ C.J.closed ∧ Set.BijOn C.ξ C.J.closed (Set.Icc (3/5) (4/5)) ∧

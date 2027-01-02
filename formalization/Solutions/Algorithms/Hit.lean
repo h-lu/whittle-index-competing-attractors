@@ -23,26 +23,26 @@ def hitCheck (A : RationalArm d) (y : Pop d b) (n : ℕ) (l : List ℚ) :=
     hitVal l (t.val+1) x = hitStep A y (hitVal l t.val) x a
 
 theorem hitStep_eq {x : Pop d b} {a : Move b} (ha : ordered x a)
-    {v : Pop d b → ℚ} (hv : ∀ z, (v z:ℝ) = A.real.byTime b (counts y) n (counts z)) :
-    (hitStep A y v x a : ℝ) = A.real.byTime b (counts y) (n+1) (counts x) := by
+    {v : Pop d b → ℚ} (hv : ∀ z, (v z:ℝ) = A.real.hitRec b (counts y) n (counts z)) :
+    (hitStep A y v x a : ℝ) = A.real.hitRec b (counts y) (n+1) (counts x) := by
   have he : activeCounts x a = wCounts b (counts x) :=
     active_eq_of_order Fin.val Fin.val_injective fun i hi j hj =>
       ha i j (by simpa [act]) (by simpa [act])
-  rw [Arm.byTime,← he]
+  rw [Arm.hitRec,← he]
   have ht := A.real.step_draw_test x a
-    (fun m => if m = counts y then 1 else A.real.byTime b (counts y) n m)
+    (fun m => if m = counts y then 1 else A.real.hitRec b (counts y) n m)
   simp only [smul_eq_mul] at ht
   rw [← ht]
   simp only [hitStep,Rat.cast_sum,Rat.cast_mul,cast_stepQ,apply_ite (Rat.cast : ℚ → ℝ),
     Rat.cast_one,hv]
 
 theorem hitCheck.sound (h : hitCheck A y n l) (x : Pop d b) :
-    (hitVal l n x : ℝ) = A.real.byTime b (counts y) n (counts x) := by
-  suffices ∀ t ≤ n, ∀ z, (hitVal l t z : ℝ) = A.real.byTime b (counts y) t (counts z) from
+    (hitVal l n x : ℝ) = A.real.hitRec b (counts y) n (counts x) := by
+  suffices ∀ t ≤ n, ∀ z, (hitVal l t z : ℝ) = A.real.hitRec b (counts y) t (counts z) from
     this n le_rfl x
   intro t ht
   induction t with
-  | zero => intro z; rw [(h z).1,Rat.cast_zero,Arm.byTime]
+  | zero => intro z; rw [(h z).1,Rat.cast_zero,Arm.hitRec]
   | succ t ih =>
     intro z
     obtain ⟨a,ha,he⟩ := (h z).2 ⟨t,ht⟩

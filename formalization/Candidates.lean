@@ -1,6 +1,6 @@
 module
 public import Candidates.Joint
-public import Candidates.Passage
+public import Candidates.Hitting
 public import Candidates.Rates
 public import Candidates.WellFormed
 

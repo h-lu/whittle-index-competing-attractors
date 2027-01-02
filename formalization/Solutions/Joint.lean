@@ -1,5 +1,5 @@
 module
-public import Solutions.Positive
+public import Solutions.Integrated.PositiveTheory
 public import Solutions.SameArm
 
 /-! The full principal aggregate, with general positive theory and one simultaneous fixed-arm witness. -/

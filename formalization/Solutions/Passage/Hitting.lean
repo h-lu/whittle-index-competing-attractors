@@ -111,13 +111,21 @@ def Arm.wChain (hD : D.Stochastic) (b : Budget) : FinChain (Cell d b) where
     rw [sum_coe_sort _ (D.countStep x.val (wCounts b x.val))]
     exact count_sum hD x.valid.wip_feasible
 
+/-- The first-entry recursion used inside the shared finite-chain proofs.
+Both endpoints prove equality by unfolding with their literal byTime. -/
+def Arm.hitRec (D : Arm d) (b : Budget) (y : Counts d) : ℕ → Counts d → ℝ
+  | 0, _ => 0
+  | n+1, x =>
+    ∑ w : Draws x (wCounts b x), D.drawWeight w *
+      if destinations w = y then 1 else D.hitRec b y n (destinations w)
+
 theorem Arm.byTime_hit (hD : D.Stochastic) (x y : Cell d b) (t : ℕ) :
-    D.byTime b y.val t x.val = (wChain hD b).hit y t x := by
+    D.hitRec b y.val t x.val = (wChain hD b).hit y t x := by
   induction t generalizing x with
   | zero => rfl
   | succ t ih =>
-    rw [byTime,← count_test D x.valid.wip_feasible
-      (fun k => if k = y.val then 1 else byTime D b y.val t k),
+    rw [hitRec,← count_test D x.valid.wip_feasible
+      (fun k => if k = y.val then 1 else hitRec D b y.val t k),
       ← sum_coe_sort,FinChain.hit]
     refine sum_congr rfl fun z _ => ?_
     simp only [wChain,ih,Subtype.val_inj]

@@ -4,7 +4,7 @@
 
 This project formalizes the principal results of Haibo Lu’s [90-page paper](../Whittle-Competing-Attractors.pdf) at [revision 220002b0](https://github.com/h-lu/whittle-index-competing-attractors/tree/220002b0a758e865cb82f1a7be7ec1f5f75bb36f), [Zenodo 25864782](https://doi.org/10.5281/zenodo.25864782) and [Hexagon 2701.00486v1](https://hexagonmath.org/2701.00486v1).
 
-The [theorem index](STATEMENT-CORRESPONDENCE.tsv) lists 31 exact closed proofs. Each `Competing.Solution.proves_x` has type `Competing.Candidate.x`. The [model](Competing) and [statements](Candidates) retain their original names and quantifiers. [Solutions.Checked](Solutions/Checked.lean) imports the proof groups. The [aggregate statements](Candidates.lean) separate the principal and supporting obligations.
+The [theorem index](STATEMENT-CORRESPONDENCE.tsv) lists 31 exact closed proofs. Each `Competing.Solution.proves_x` has type `Competing.Candidate.x`. The [model](Competing) and [statements](Candidates) retain their original names and quantifiers. [Solutions.Checked](Solutions/Checked.lean) brings all 31 results into one environment. The [aggregate statements](Candidates.lean) separate the principal and supporting obligations.
 
 | Group | Count | Scope | Proofs | Standalone challenge | Config |
 |---|---:|---|---|---|---|
@@ -46,6 +46,8 @@ import Solutions.Checked
 #check Competing.Solution.proves_supporting
 #print axioms Competing.Solution.proves_fixedArm
 ```
+
+Use `Solutions.Positive` separately from `Solutions.Checked` and `Solutions.Joint`. The standalone Positive challenge defines `Arm.byTime` first. The joint challenge defines `Arm.waitTo` first, so Lean reuses its pattern matcher for `Arm.byTime`. The two import paths keep the same equations and proof texts for Lemma 3.4 and `positiveTheory`. Each proves `Arm.byTime_eq_hitRec` by unfolding both recursions and applying reflexivity. To build both paths, run `lake build Solutions.Positive Solutions.Checked`.
 
 A full `lake build` also builds the seven independent challenges in [Validation](Validation). They import only Mathlib and contain 31 explicitly marked comparison placeholders. Those warnings are expected. Every proof is supplied separately in [Solutions](Solutions), which imports no challenge. Load challenge and solution modules in separate environments because they deliberately give the same declarations the same names.
 

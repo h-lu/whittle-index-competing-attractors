@@ -47,7 +47,7 @@ def effectiveIntervals (C : Construction d) : Prop :=
       ∃ I : Segment, I.nontrivial ∧ I.closed ⊆ C.I.closed ∧ make p = I.code ∧
         ∀ B : Sizes, full B → (∀ᶠ n in atTop, (B n).alpha ∈ I.closed) →
           ∀ ι : Starts d, acc (gapSeq C.D ι B) = targetInterval a
-
+attribute [local instance] Competing.tv._proof_1 in
 /-- The same positive c as in the permanent comparison controls the ratio.
 Both its denominator and the upper bound on the gap are essential. -/
 def permanentRecovery (C : Construction d) : Prop :=
