@@ -1,7 +1,7 @@
 name: Lean formal verification
 on:
   push:
-    branches: [lean-comparator-recheck-20270102]
+    branches: [main]
     paths: ['formalization/**', '.github/workflows/lean.yml', 'README.md', 'LICENSE', 'PAPER-LICENSE', 'LICENSE-SCOPE.md']
   pull_request:
     paths: ['formalization/**', '.github/workflows/lean.yml', 'README.md', 'LICENSE', 'PAPER-LICENSE', 'LICENSE-SCOPE.md']
@@ -18,6 +18,9 @@ jobs:
           - config: formalization/Config/Positive.json
             metadata: formalization/metadata/Positive/formalization.yaml
             request: wca4e8a32adc
+          - config: formalization/Config/Foundations.json
+            metadata: formalization/metadata/Foundations/formalization.yaml
+            request: wca91451f6ae
           - config: formalization/Config/Transfer.json
             metadata: formalization/metadata/Transfer/formalization.yaml
             request: wca960d85b6b

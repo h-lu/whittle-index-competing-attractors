@@ -1,43 +1,54 @@
-[![Lean verification](https://github.com/h-lu/whittle-index-competing-attractors/actions/workflows/lean.yml/badge.svg?branch=lean-principal-results-20270102)](https://github.com/h-lu/whittle-index-competing-attractors/actions/workflows/lean.yml)
+[![Lean CI](https://github.com/h-lu/whittle-index-competing-attractors/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/whittle-index-competing-attractors/actions/workflows/lean.yml?query=branch%3Amain)
 
 # Competing attractors and the asymptotic optimality of Whittle's index policy
 
 **Haibo Lu · Shanghai Institute of Technology**
 
-[Zenodo DOI](https://doi.org/10.5281/zenodo.25864782) · [Hexagon preprint](https://hexagonmath.org/2701.00486v1) · [Read the preprint (PDF)](Whittle-Competing-Attractors.pdf) · [Complete source and reproducibility archive](artifacts/whittle-article-final.zip) · [LaTeX source](article/manuscript/whittle.tex) · [Reproduction guide](article/supplement/README.md)
+[Paper (90 pages)](Whittle-Competing-Attractors.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25864782) · [Hexagon](https://hexagonmath.org/2701.00486v1) · [Source and reproduction archive](artifacts/whittle-article-final.zip) · [Lean proofs](formalization/)
 
-## Lean 4 proofs
+## Research background
 
-The [formalization](formalization/README.md) gives **31 locally checked proofs**. The [theorem index](formalization/STATEMENT-CORRESPONDENCE.tsv) links each exact proposition to its proof, standalone challenge and CI group. The badge above tracks the [official verification workflow](https://github.com/h-lu/whittle-index-competing-attractors/actions/workflows/lean.yml).
+[Whittle's index policy (1988)](https://doi.org/10.2307/3214163) replaces the control of a large population of restless bandits with a priority ranking of single-arm states. It is computationally attractive, but its long-run efficiency can depend on the global dynamics of the population. Existing asymptotic optimality theory, including the [exponential-convergence work of Gast, Gaujal and Yan](https://arxiv.org/abs/2012.09064v1), motivates the question beyond a single attracting equilibrium.
 
-| Scope | Results |
-|---|---|
-| 8 main theorems | 1.1, 1.2, 2.1, 3.6, 4.2, 7.1, 8.1 and 8.2 |
-| 9 numbered supporting results | Lemmas 2.2, 2.3, 3.3 and 3.4, Propositions 3.1 and 4.3, Corollaries 3.7, 3.8 and 6.1 |
-| 4 aggregates | `positiveTheory`, `fixedArm`, `principal`, `supporting` |
-| 10 further clauses | `finiteLaw`, `populationLaw`, `positiveEvaluation`, `minimaExist`, `modelChecks`, `compilation`, `queueLaw`, `rootComparison`, `slackCriterion`, `strictCertificates` |
+## Research question
 
-[One common witness](formalization/Solutions/SameArm.lean) supplies a single arm for the accumulation intervals, both $\Pi^0_3$-completeness results and the intervention-frequency tradeoff. The formal gap compares Whittle’s value with the hard-budget optimum. An intervention counts one date when the active counts by state differ from Whittle’s. See the [exact scope and build instructions](formalization/README.md) for the hypotheses and limits.
+Consider $N$ identical finite-state arms, simultaneous transitions, and a hard quota of exactly $K$ activations at each date. Let $G_{N,K}$ be the per-arm long-run average reward gap between the best feasible causal policy and Whittle's policy. For rational $q=K/N$, can we determine if $G_{N,Nq}\to0$ as the population grows? What happens when competing attractors have equal exponential stationary rates? If the index policy is suboptimal, how rarely must its priorities be changed to recover the loss?
 
-## Problem and motivation
+The time average is taken at each finite population size before the population limit.
 
-This paper studies the large-population optimality of Whittle's index policy for identical finite-state restless bandits with simultaneous transitions and a hard per-date activation quota. It compares the long-run average reward of the index policy to the best feasible causal policy, taking the time average at each finite population size before passing to the population limit. The question is how the stationary mass of competing recurrent orbits determines optimality, particularly when their exponential stationary rates tie.
+## Main results
 
-## Main contributions
+1. **Positive theory (Theorems 2.1, 3.6 and Corollaries 3.7–3.8).** A uniform square-root bound compares the hard-budget optimum with the single-arm relaxation. Under the stated positivity and recurrence hypotheses, stationary exponential rates are effectively computable; strict tree-cost comparisons give terminating certificates. At a strictly split fixed point, exponential accuracy is equivalent to that point being the sole minimizing orbit.
+2. **Sharp impossibility and classification (Theorems 1.1–1.2, 4.2).** A single fixed positive rational, strictly indexable arm with distinct indices realizes the prescribed family of gap accumulation intervals by varying only the rational quota. Both asymptotic optimality and convergence of Whittle's reward are $\Pi^0_3$-complete under computable many-one reductions, even with this fixed-arm restriction.
+3. **Recovery frontier (Theorems 7.1, 8.1–8.2).** For the same constructed arm, the attainable reward gain is characterized at each allowed intervention frequency. Adjacent-priority changes on an exponentially small fraction of dates recover the asymptotic gap and attain the leading hard-budget cost, with matching return-time and reciprocal-frequency exponents.
 
-- **Benchmark and positive criteria (Theorem 2.1, Proposition 3.1, Theorem 3.6, Corollaries 3.7–3.8).** A uniform square-root comparison to the single-arm relaxation, a limiting occupation criterion, and computable stationary exponential rates under the stated hypotheses. Strict comparisons among tree costs give terminating certificates. At a strictly split fixed point, exponential decay of the gap to the hard-budget optimum is equivalent to the fixed point being the sole minimizing orbit.
-- **A fixed-arm impossibility and classification result (Theorems 1.1–1.2 and 4.2).** For a single fixed finite, positive rational, strictly indexable arm with distinct indices, varying only a rational quota yields precisely the stated family of accumulation intervals for the optimality gap. Vanishing of the gap and convergence of Whittle's reward are each $\Pi^0_3$-complete under computable many-one reductions.
-- **Recovery by changing priorities (Theorems 7.1, 8.1–8.2).** For the constructed arm, the best attainable gain is characterized at every allowable intervention frequency. The result includes the leading unavoidable binomial cost of the hard quota and the common exponent of the return time and reciprocal intervention frequency.
+The key distinction is that strict stationary-rate comparisons are decidable through finite certificates, whereas equal-rate competition may encode computationally irreducible behavior.
 
-## Scope and limitations
+## Main methods
 
-The positive stationary comparison assumes the specified positivity, rationality, strict indexability, distinct indices, and finite chain recurrence conditions; Theorem 2.1 uses its own irreducibility and aperiodicity hypotheses. The equality of stationary rates is not a universal finite test. The impossibility theorem is existential for one large finite arm; it does not imply hardness for every tie or for any prescribed small arm. Every finite-size chain in that construction remains exactly computable. Recovery results apply to the constructed arm on their specified quota intervals, and intervention frequency counts dates rather than individual arm reassignments. No complete transition matrix of the large arm has been enumerated. The literature comparison is not a claim of exhaustive priority.
+- **Occupation relaxation and coupling:** relate the single-arm linear relaxation, hard-quota optimum, and stationary occupation measure; prove a quantitative relaxation gap and a criterion based on mass outside optimal actions.
+- **Stationary large deviations:** use the multinomial entropy action, positive-length passage costs, and directed spanning-tree costs to compare the stationary probabilities of recurrent orbits.
+- **Computability reduction:** encode computable sequences in a fixed finite rational arm via piecewise-affine population dynamics and effective transfer estimates, preserving positivity, strict indexability and distinct indices.
+- **Priority intervention:** use a trigger rule and barrier/return-time estimates to obtain matching reward and intervention-frequency bounds.
 
-The article supplement exercises selected finite ingredients with exact integer and rational arithmetic. The Lean proofs are separate from these numerical examples. The article is a preprint.
+The results do not assert undecidability for every restless bandit or every rate tie. The impossibility and recovery results concern the constructed arm; the positive criteria have the hypotheses in the paper. Finite population chains remain exactly computable.
 
-## Reproduce
+## Lean formalization
 
-The complete original article package is also unpacked in [article/](article/README.md). Check the repository files and then build and reproduce from the article directory:
+**31 exact results** verified through seven independent CI groups.
+
+| Scope | Formalized results |
+| --- | --- |
+| 8 main theorems | 1.1, 1.2, 2.1, 3.6, 4.2, 7.1, 8.1, 8.2 |
+| 9 numbered supporting results | Lemmas 2.2, 2.3, 3.3, 3.4; Propositions 3.1, 4.3; Corollaries 3.7, 3.8, 6.1 |
+| 4 aggregate statements | Positive theory, common fixed arm, principal and supporting results |
+| 10 additional clauses | Finite and population laws, effective evaluation, extrema, model checks, compilation and queue laws, relaxation comparison, slack and strict certificates |
+
+The [exact theorem correspondence](formalization/STATEMENT-CORRESPONDENCE.tsv) identifies every proposition, proof and CI configuration. [Formalization details and scope](formalization/README.md). The workflow checks the Lean default kernel, Con-Ron and NanoDa under the pinned Palomar-standard profile.
+
+## Reproduction and license
+
+The [complete article](article/README.md) includes the LaTeX source and deterministic finite computations. Verify checksums and build from the article directory:
 
 ```sh
 sha256sum -c SHA256SUMS
@@ -47,15 +58,6 @@ sh build.sh
 python3 -B supplement/reproduce.py
 ```
 
-Requirements: a POSIX shell, a recent full TeX Live distribution, and Python 3.10 or newer. No external data, network service, or random seed is needed. A different TeX distribution or font set may change the rebuilt PDF. The published preprint is 90 A4 pages (main text ends on page 38).
+The computational checks supplement the analytic proofs. The paper is [CC BY 4.0](PAPER-LICENSE); original code is [Apache-2.0](LICENSE). [License scope](LICENSE-SCOPE.md) · [Third-party notices](formalization/NOTICE).
 
-[Author's scope and checks](article/checks/self-audit.md) · [Related-work notes](article/checks/literature.md) · [Finite calculation output](article/supplement/results.json)
-
-## Related work
-
-This manuscript is distinct from [Sharp asymptotic losses and optimality gaps of Whittle index policies at singular equilibria](https://github.com/h-lu/whittle-index-singular-equilibrium), which studies different rate phenomena. The present paper is focused on competing attractors, the stationary-rate tie, and priority intervention.
-
-## License
-
-The paper, its author-created source and reproduction materials retain [CC BY 4.0](PAPER-LICENSE).
-The Lean software is licensed under [Apache-2.0](LICENSE). See [license scope](LICENSE-SCOPE.md) and the [third-party notices](formalization/NOTICE).
+Related but distinct: [Whittle index policies at singular equilibria](https://github.com/h-lu/whittle-index-singular-equilibrium).
