@@ -1,8 +1,23 @@
+[![Lean verification](https://github.com/h-lu/whittle-index-competing-attractors/actions/workflows/lean.yml/badge.svg?branch=lean-principal-results-20270102)](https://github.com/h-lu/whittle-index-competing-attractors/actions/workflows/lean.yml)
+
 # Competing attractors and the asymptotic optimality of Whittle's index policy
 
 **Haibo Lu · Shanghai Institute of Technology**
 
 [Zenodo DOI](https://doi.org/10.5281/zenodo.25864782) · [Hexagon preprint](https://hexagonmath.org/2701.00486v1) · [Read the preprint (PDF)](Whittle-Competing-Attractors.pdf) · [Complete source and reproducibility archive](artifacts/whittle-article-final.zip) · [LaTeX source](article/manuscript/whittle.tex) · [Reproduction guide](article/supplement/README.md)
+
+## Lean 4 proofs
+
+The [formalization](formalization/README.md) gives **31 locally checked proofs**. The [theorem index](formalization/STATEMENT-CORRESPONDENCE.tsv) links each exact proposition to its proof, standalone challenge and CI group. The badge above tracks the [official verification workflow](https://github.com/h-lu/whittle-index-competing-attractors/actions/workflows/lean.yml).
+
+| Scope | Results |
+|---|---|
+| 8 main theorems | 1.1, 1.2, 2.1, 3.6, 4.2, 7.1, 8.1 and 8.2 |
+| 9 numbered supporting results | Lemmas 2.2, 2.3, 3.3 and 3.4, Propositions 3.1 and 4.3, Corollaries 3.7, 3.8 and 6.1 |
+| 4 aggregates | `positiveTheory`, `fixedArm`, `principal`, `supporting` |
+| 10 further clauses | `finiteLaw`, `populationLaw`, `positiveEvaluation`, `minimaExist`, `modelChecks`, `compilation`, `queueLaw`, `rootComparison`, `slackCriterion`, `strictCertificates` |
+
+[One common witness](formalization/Solutions/SameArm.lean) supplies a single arm for the accumulation intervals, both $\Pi^0_3$-completeness results and the intervention-frequency tradeoff. The formal gap compares Whittle’s value with the hard-budget optimum. An intervention counts one date when the active counts by state differ from Whittle’s. See the [exact scope and build instructions](formalization/README.md) for the hypotheses and limits.
 
 ## Problem and motivation
 
@@ -18,7 +33,7 @@ This paper studies the large-population optimality of Whittle's index policy for
 
 The positive stationary comparison assumes the specified positivity, rationality, strict indexability, distinct indices, and finite chain recurrence conditions; Theorem 2.1 uses its own irreducibility and aperiodicity hypotheses. The equality of stationary rates is not a universal finite test. The impossibility theorem is existential for one large finite arm; it does not imply hardness for every tie or for any prescribed small arm. Every finite-size chain in that construction remains exactly computable. Recovery results apply to the constructed arm on their specified quota intervals, and intervention frequency counts dates rather than individual arm reassignments. No complete transition matrix of the large arm has been enumerated. The literature comparison is not a claim of exhaustive priority.
 
-The mathematical arguments are in the paper. The accompanying code exercises selected finite ingredients using exact integer and rational arithmetic; it is not a proof of the asymptotic or computability results. The paper is a preprint, not a claim of external journal acceptance. There is no Lean formalization in this release.
+The article supplement exercises selected finite ingredients with exact integer and rational arithmetic. The Lean proofs are separate from these numerical examples. The article is a preprint.
 
 ## Reproduce
 
@@ -42,4 +57,5 @@ This manuscript is distinct from [Sharp asymptotic losses and optimality gaps of
 
 ## License
 
-The article, its author-created source, and accompanying materials are released under [CC BY 4.0](LICENSE.md). The AI-use statement is included in the paper on page 38.
+The paper, its author-created source and reproduction materials retain [CC BY 4.0](PAPER-LICENSE).
+The Lean software is licensed under [Apache-2.0](LICENSE). See [license scope](LICENSE-SCOPE.md) and the [third-party notices](formalization/NOTICE).

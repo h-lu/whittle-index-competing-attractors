@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Validation.Joint",
+  "solution_module": "Solutions.Joint",
+  "theorem_names": [
+    "Competing.Solution.proves_principal"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

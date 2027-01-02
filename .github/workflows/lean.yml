@@ -1,0 +1,47 @@
+name: Lean formal verification
+on:
+  push:
+    branches: [main, lean-principal-results-20270102]
+    paths: ['formalization/**', '.github/workflows/lean.yml', 'README.md', 'LICENSE', 'PAPER-LICENSE', 'LICENSE-SCOPE.md']
+  pull_request:
+    paths: ['formalization/**', '.github/workflows/lean.yml', 'README.md', 'LICENSE', 'PAPER-LICENSE', 'LICENSE-SCOPE.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  comparator:
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - config: formalization/Config/Positive.json
+            metadata: formalization/metadata/Positive/formalization.yaml
+            request: wca4e8a32adc
+          - config: formalization/Config/Foundations.json
+            metadata: formalization/metadata/Foundations/formalization.yaml
+            request: wca91451f6ae
+          - config: formalization/Config/Transfer.json
+            metadata: formalization/metadata/Transfer/formalization.yaml
+            request: wca960d85b6b
+          - config: formalization/Config/Spectrum.json
+            metadata: formalization/metadata/Spectrum/formalization.yaml
+            request: wcabb2dad3aa
+          - config: formalization/Config/Recovery.json
+            metadata: formalization/metadata/Recovery/formalization.yaml
+            request: wca89e842a14
+          - config: formalization/Config/SameArm.json
+            metadata: formalization/metadata/SameArm/formalization.yaml
+            request: wca1e520abd1
+          - config: formalization/Config/Joint.json
+            metadata: formalization/metadata/Joint/formalization.yaml
+            request: wcacf82e584c
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: ${{ matrix.request }}
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: ${{ format('{{"project_path":"formalization","comparator_config_path":"{0}","formalization_metadata_path":"{1}","authorization_relationship":"I am a responsible author or maintainer"}}', matrix.config, matrix.metadata) }}

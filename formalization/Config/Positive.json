@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Validation.Positive",
+  "solution_module": "Solutions.Positive",
+  "theorem_names": [
+    "Competing.Solution.proves_theorem2_1",
+    "Competing.Solution.proves_lemma2_2",
+    "Competing.Solution.proves_lemma2_3",
+    "Competing.Solution.proves_proposition3_1",
+    "Competing.Solution.proves_lemma3_3",
+    "Competing.Solution.proves_lemma3_4",
+    "Competing.Solution.proves_theorem3_6",
+    "Competing.Solution.proves_corollary3_7",
+    "Competing.Solution.proves_corollary3_8",
+    "Competing.Solution.proves_positiveTheory",
+    "Competing.Solution.proves_rootComparison",
+    "Competing.Solution.proves_slackCriterion",
+    "Competing.Solution.proves_strictCertificates"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

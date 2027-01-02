@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Validation.SameArm",
+  "solution_module": "Solutions.SameArm",
+  "theorem_names": [
+    "Competing.Solution.proves_fixedArm"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

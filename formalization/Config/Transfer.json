@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Validation.Transfer",
+  "solution_module": "Solutions.Transfer",
+  "theorem_names": [
+    "Competing.Solution.proves_theorem4_2",
+    "Competing.Solution.proves_proposition4_3"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

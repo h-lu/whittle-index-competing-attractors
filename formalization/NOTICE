@@ -1,0 +1,32 @@
+Whittle index policy with competing attractors
+Copyright 2027 Haibo Lu, Shanghai Institute of Technology.
+The original Lean software is licensed under Apache-2.0. See LICENSE.
+
+Mathematical source
+Haibo Lu, Competing attractors and the asymptotic optimality of Whittle's index policy, 2027.
+https://doi.org/10.5281/zenodo.25864782
+https://hexagonmath.org/2701.00486v1
+https://github.com/h-lu/whittle-index-competing-attractors/tree/220002b0a758e865cb82f1a7be7ec1f5f75bb36f
+The 90-page paper, author-created source and reproduction materials retain
+CC BY 4.0. See ../PAPER-LICENSE and https://creativecommons.org/licenses/by/4.0/.
+The statements, proofs and explanatory material translate and reorganize the
+mathematics in Lean with OpenAI Codex assistance. The article is unchanged.
+
+Adapted software
+Whittle singular equilibrium — formal verification
+Copyright 2026 Haibo Lu, Shanghai Institute of Technology.
+Original Lean software is licensed under Apache-2.0. Developed with OpenAI Codex assistance.
+https://github.com/h-lu/whittle-index-singular-equilibrium/tree/60100149fdb02d7a2eef502eab1a5b07cbbf93ff/formalization
+
+Competing/Core.lean and corresponding standalone definitions adapt selected
+finite-model definitions and the cardinality proof for topK. See
+audit/CORE-ORIGINS.tsv. The selected finite-chain, control and population
+proofs in Solutions/Reuse carry change notices. reports/reuse.tsv identifies
+source ranges and the checksums of the original and adapted files. Changes
+include trimming, import and namespace changes, and renamed declarations.
+The upstream license and notice are unchanged in licenses/Whittle-Apache-2.0.txt
+and licenses/Whittle-NOTICE.txt. References in the upstream notice refer to
+the upstream project. Its Sampling.lean and OpenAI transport code are excluded.
+
+Lean, Mathlib and the other dependencies retain their upstream terms.
+See audit/DEPENDENCIES.tsv for repositories, revisions and license digests.

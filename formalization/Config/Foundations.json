@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Validation.Foundations",
+  "solution_module": "Solutions.Foundations",
+  "theorem_names": [
+    "Competing.Solution.proves_finiteLaw",
+    "Competing.Solution.proves_populationLaw",
+    "Competing.Solution.proves_positiveEvaluation",
+    "Competing.Solution.proves_minimaExist",
+    "Competing.Solution.proves_modelChecks",
+    "Competing.Solution.proves_compilation",
+    "Competing.Solution.proves_queueLaw",
+    "Competing.Solution.proves_supporting"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

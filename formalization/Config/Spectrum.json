@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Validation.Spectrum",
+  "solution_module": "Solutions.Spectrum",
+  "theorem_names": [
+    "Competing.Solution.proves_theorem1_1",
+    "Competing.Solution.proves_theorem1_2",
+    "Competing.Solution.proves_corollary6_1"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

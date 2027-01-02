@@ -1,0 +1,72 @@
+version: v0.4
+project:
+  name: Competing attractors and the asymptotic optimality of Whittle's index policy — Simultaneous
+    fixed-arm witness
+  description: A single finite positive rational strictly indexable arm with distinct indices satisfies
+    the eleven joint clauses. The arm precedes the quota, program, schedule, start and intervention-frequency
+    choices.
+  authors:
+  - Haibo Lu
+  responsible_maintainers:
+  - Haibo Lu
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.OC
+  - math.PR
+  - math.LO
+  msc2020:
+  - 90C40
+  - 60J10
+  - 03D30
+sources:
+- title: Competing attractors and the asymptotic optimality of Whittle's index policy
+  authors:
+  - Haibo Lu
+  type: paper
+  relationship: formalizes
+  id: https://doi.org/10.5281/zenodo.25864782
+  location: https://github.com/h-lu/whittle-index-competing-attractors/blob/220002b0a758e865cb82f1a7be7ec1f5f75bb36f/Whittle-Competing-Attractors.pdf
+  license: CC-BY-4.0
+  note: 90-page manuscript, Hexagon 2701.00486v1. Paper locations and the exact Lean types are indexed
+    in STATEMENT-CORRESPONDENCE.tsv.
+related_formalizations:
+- id: https://github.com/h-lu/whittle-index-singular-equilibrium/tree/60100149fdb02d7a2eef502eab1a5b07cbbf93ff/formalization
+  relationship: adapts
+  note: Selected finite-model definitions and proofs under Apache-2.0. See NOTICE and reports/reuse.tsv.
+status:
+  scope: A single finite positive rational strictly indexable arm with distinct indices satisfies
+    the eleven joint clauses. The arm precedes the quota, program, schedule, start and intervention-frequency
+    choices.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  notes: Counts concern proofs. The independent challenge contains explicitly marked comparison placeholders.
+  main_results:
+  - declaration: Competing.Solution.proves_fixedArm
+    file: Solutions/SameArm.lean
+    sorry_count: 0
+    comparator_config: Config/SameArm.json
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.36.0 and pinned Mathlib. Local Lean and independent kernel checks.
+  notes: AI-assisted formalization, independent AI review of the statement scope and local proof checking.
+alignment:
+  namespace: Competing.Solution
+  challenge_module: Validation.SameArm
+  solution_module: Solutions.SameArm
+  statements:
+  - source: fixedArm — One witness for all eleven fixed-arm clauses
+    lean: Competing.Solution.proves_fixedArm
+    module: Solutions.SameArm
+    proposition: Competing.Candidate.fixedArm
+    status: proved
+review:
+  status: Independent AI review of the frozen statements and local verification of the proofs.
+  notes: Every declared theorem has the literal type of the corresponding audited proposition. The
+    linked workflow reports the status of protected verification.

@@ -1,0 +1,133 @@
+version: v0.4
+project:
+  name: Competing attractors and the asymptotic optimality of Whittle's index policy — Finite laws
+    and effective coding
+  description: The labelled finite-state model, population laws, effective evaluation and minima,
+    program compiler and queue law are checked individually and in the model and support aggregates.
+  authors:
+  - Haibo Lu
+  responsible_maintainers:
+  - Haibo Lu
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.OC
+  - math.PR
+  - math.LO
+  msc2020:
+  - 90C40
+  - 60J10
+  - 03D30
+sources:
+- title: Competing attractors and the asymptotic optimality of Whittle's index policy
+  authors:
+  - Haibo Lu
+  type: paper
+  relationship: formalizes
+  id: https://doi.org/10.5281/zenodo.25864782
+  location: https://github.com/h-lu/whittle-index-competing-attractors/blob/220002b0a758e865cb82f1a7be7ec1f5f75bb36f/Whittle-Competing-Attractors.pdf
+  license: CC-BY-4.0
+  note: 90-page manuscript, Hexagon 2701.00486v1. Paper locations and the exact Lean types are indexed
+    in STATEMENT-CORRESPONDENCE.tsv.
+related_formalizations:
+- id: https://github.com/h-lu/whittle-index-singular-equilibrium/tree/60100149fdb02d7a2eef502eab1a5b07cbbf93ff/formalization
+  relationship: adapts
+  note: Selected finite-model definitions and proofs under Apache-2.0. See NOTICE and reports/reuse.tsv.
+status:
+  scope: The labelled finite-state model, population laws, effective evaluation and minima, program
+    compiler and queue law are checked individually and in the model and support aggregates.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  notes: Counts concern proofs. The independent challenge contains explicitly marked comparison placeholders.
+  main_results:
+  - declaration: Competing.Solution.proves_finiteLaw
+    file: Solutions/Finite.lean
+    sorry_count: 0
+    comparator_config: Config/Foundations.json
+  - declaration: Competing.Solution.proves_populationLaw
+    file: Solutions/Finite.lean
+    sorry_count: 0
+    comparator_config: Config/Foundations.json
+  - declaration: Competing.Solution.proves_positiveEvaluation
+    file: Solutions/PositiveEvaluation.lean
+    sorry_count: 0
+    comparator_config: Config/Foundations.json
+  - declaration: Competing.Solution.proves_minimaExist
+    file: Solutions/Minima.lean
+    sorry_count: 0
+    comparator_config: Config/Foundations.json
+  - declaration: Competing.Solution.proves_modelChecks
+    file: Solutions/Foundations.lean
+    sorry_count: 0
+    comparator_config: Config/Foundations.json
+  - declaration: Competing.Solution.proves_compilation
+    file: Solutions/Compilation.lean
+    sorry_count: 0
+    comparator_config: Config/Foundations.json
+  - declaration: Competing.Solution.proves_queueLaw
+    file: Solutions/QueueLaw.lean
+    sorry_count: 0
+    comparator_config: Config/Foundations.json
+  - declaration: Competing.Solution.proves_supporting
+    file: Solutions/Foundations.lean
+    sorry_count: 0
+    comparator_config: Config/Foundations.json
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.36.0 and pinned Mathlib. Local Lean and independent kernel checks.
+  notes: AI-assisted formalization, independent AI review of the statement scope and local proof checking.
+alignment:
+  namespace: Competing.Solution
+  challenge_module: Validation.Foundations
+  solution_module: Solutions.Foundations
+  statements:
+  - source: finiteLaw — Whittle population and count laws, limits and finite model checks
+    lean: Competing.Solution.proves_finiteLaw
+    module: Solutions.Finite
+    proposition: Competing.Candidate.finiteLaw
+    status: proved
+  - source: populationLaw — Total mass, reward bounds and priority policy laws
+    lean: Competing.Solution.proves_populationLaw
+    module: Solutions.Finite
+    proposition: Competing.Candidate.populationLaw
+    status: proved
+  - source: positiveEvaluation — Effective evaluations for positive rational inputs
+    lean: Competing.Solution.proves_positiveEvaluation
+    module: Solutions.PositiveEvaluation
+    proposition: Competing.Candidate.positiveEvaluation
+    status: proved
+  - source: minimaExist — One-step entropy and finite tree and orbit extrema
+    lean: Competing.Solution.proves_minimaExist
+    module: Solutions.Minima
+    proposition: Competing.Candidate.minimaExist
+    status: proved
+  - source: modelChecks — Finite law, population law, positive evaluation and minima
+    lean: Competing.Solution.proves_modelChecks
+    module: Solutions.Foundations
+    proposition: Competing.Candidate.modelChecks
+    status: proved
+  - source: compilation — Program translation with computable padding
+    lean: Competing.Solution.proves_compilation
+    module: Solutions.Compilation
+    proposition: Competing.Candidate.compilation
+    status: proved
+  - source: queueLaw — Computability, harmonic increments and interval preservation
+    lean: Competing.Solution.proves_queueLaw
+    module: Solutions.QueueLaw
+    proposition: Competing.Candidate.queueLaw
+    status: proved
+  - source: supporting — Conjunction of modelChecks, compilation and queueLaw
+    lean: Competing.Solution.proves_supporting
+    module: Solutions.Foundations
+    proposition: Competing.Candidate.supporting
+    status: proved
+review:
+  status: Independent AI review of the frozen statements and local verification of the proofs.
+  notes: Every declared theorem has the literal type of the corresponding audited proposition. The
+    linked workflow reports the status of protected verification.

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Validation.Recovery",
+  "solution_module": "Solutions.Recovery",
+  "theorem_names": [
+    "Competing.Solution.proves_theorem7_1",
+    "Competing.Solution.proves_theorem8_1",
+    "Competing.Solution.proves_theorem8_2"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
